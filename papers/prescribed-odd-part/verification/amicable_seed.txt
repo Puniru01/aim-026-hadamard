@@ -1,0 +1,4 @@
+Python 3.12.16
+python -B checks/amicable_seed.py
+
+All order-16 and order-8 identities passed.

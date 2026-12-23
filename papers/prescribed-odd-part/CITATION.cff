@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the relevant working paper by title and version."
+title: "Real Hadamard orders with a prescribed odd part"
+authors:
+  - name: "Puniru"
+version: "1.0"
+date-released: 2026-12-23
+repository-code: "https://github.com/Puniru01/aim-026-hadamard"
+url: "https://github.com/Puniru01/aim-026-hadamard/tree/v1.0/papers/prescribed-odd-part"
+abstract: "AI-assisted mathematical working paper. Circulated for review."

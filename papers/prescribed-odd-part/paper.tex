@@ -1,0 +1,1097 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs,graphicx,xcolor,fancyhdr}
+\usepackage[left=25mm,right=25mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{23,54,89}
+\definecolor{accent}{RGB}{12,96,101}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=accent,citecolor=ink,pdfauthor={Puniru},bookmarksnumbered=true}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}\sffamily Puniru\quad / \quad Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily A\quad / \quad v1.0}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{1em}\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{4em}\tolerance=1600
+\clubpenalty=8000\widowpenalty=8000\displaywidowpenalty=8000
+\raggedbottom
+\newsavebox{\formula}
+\newcommand{\fitformula}[2]{\sbox{\formula}{$\displaystyle #2$}\ifdim\wd\formula>#1\typeout{WIDE FORMULA \the\wd\formula\space at \the\inputlineno}\resizebox{#1}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\newcommand{\piece}[2]{\clearpage\phantomsection\label{part:#1}\pdfbookmark[1]{Part #1. #2}{piece:#1}\noindent{\color{accent}\sffamily\bfseries PART #1}\par\nobreak\noindent{\color{ink}\Large\bfseries #2\par}\medskip}
+\newcommand{\subhead}[1]{\section*{\color{ink}#1}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH NOTE \quad / \quad A \quad / \quad 23 DECEMBER 2026}\par
+\vspace{8pt}\noindent{\color{ink}\LARGE\bfseries Real Hadamard orders with a prescribed odd part\par}\vspace{5pt}
+\noindent Puniru \hfill \textit{Working paper, version 1.0}\par
+\vspace{7pt}\hrule\vspace{8pt}
+\noindent\textbf{Abstract.} Given a positive odd integer $q$, we give a construction of order $2^e q$ with $e=O(1+\log^* q)$. Composite factors and a final additive step control the recursion. A transfer from sign polynomials gives amicable skew and symmetric matrices with the same asymptotic exponent bound.
+\par\noindent\textbf{Reading guide.} Parts II and III give the distribution estimates used in Part I. Part IV treats amicable pairs. Part V supplies packet definitions and the first correction argument. A constant exponent remains open here.
+\par\medskip
+\noindent\hyperref[part:I]{I.\enspace Linear iterated logarithm in the exponent of two for real Hadamard orders}\hfill\pageref{part:I}\par
+\noindent\hyperref[part:II]{II.\enspace Rough factors that can be built at small cost}\hfill\pageref{part:II}\par
+\noindent\hyperref[part:III]{III.\enspace Additive representations by products of primes in a single short range}\hfill\pageref{part:III}\par
+\noindent\hyperref[part:IV]{IV.\enspace From a full sign polynomial to an amicable pair, with polynomial overhead}\hfill\pageref{part:IV}\par
+\noindent\hyperref[part:V]{V.\enspace A base-two iterated-log bound with no Riemann hypothesis}\hfill\pageref{part:V}\par
+\vfill
+\noindent{\small\textbf{Status.} This AI-assisted manuscript is circulated for scrutiny. It has not undergone external peer review or formal verification. References to sections and equation numbers are local to each part unless a different part is specified. Source comparisons and the scope of the checks accompany the manuscript.}
+\piece{I}{Linear iterated logarithm in the exponent of two for real Hadamard orders}
+\textbf{Theorem.} There is an absolute constant $C$ such that every positive odd integer $q$ admits a real Hadamard matrix of order $2^e q$ with
+\begin{equation*}
+\fitformula{\linewidth}{
+e\le C(1+\log^* q).
+}
+\end{equation*}
+In fact every positive integer $q$ admits a packet of exact length $q$ and log-width at most $C(1+\log^* q)$. Here $\log^*$ counts base-two logarithms to reach at most two. Consequently the gaps between consecutive real Hadamard orders near $x$ are at most $2^{O(\log^* x)}$.
+
+The matrix inputs are the packet operations of \href{https://hexagonmath.org/pdf/2612.00445v3}{Kolpakov}. In log-width plus one, multiplication of lengths with an extra doubling costs the maximum, and a join costs the sum. The base-three approach of Kolpakov and the \href{https://hexagonmath.org/pdf/2612.00583v1}{base-two approach of Kline} recurse on small prime factors of several summands. See also \hyperref[part:V]{our unconditional base-two version (Part V)}. Here we abandon recursion on primes. Instead we construct a large supply of \textbf{composite factors} by adding one cheaply available number to a product at each scale. Their prime divisors need no certificates. A sieve and a Fourier estimate preserve enough multiplicative distribution under this operation for a three-summand argument at the root. The cost along each step below the root increases by a constant. A second change in the removal of powers of two ensures the same bound for exact lengths.
+
+The bound is unconditional. The constants and the finite starting range are very large. It does not supply the exponent two or a construction at a particular unresolved order. Section 5 gives a matching order of growth for the packet rules as a formal construction system.
+
+\subhead{1. Costs and scales}
+
+For definitions and notation for the packet operations see \hyperref[part:V]{Base two, \S{}1 (Part V)}. With cost equal to log-width plus one, the rules are
+\begin{equation*}
+\fitformula{\linewidth}{
+1\text{ at cost }2,\qquad
+ (a,b)\mapsto 2ab\text{ at cost }\max(c_a,c_b),\qquad
+ (a,b)\mapsto 2a+b\text{ at cost }c_a+c_b .
+}
+\end{equation*}
+Direct sums pad log-width. Thus doubling is free, every fixed finite initial interval is available, and an arbitrary $s$-bit integer is available exactly at cost $O(s)$ by stripping one binary digit at a time. A packet of cost $w+1$ at length $q$ gives an order $2^w q$ by the Walsh blocks and cyclic shift construction there.
+
+Use natural logarithms in \S{}\S{}1--2 except where a base is specified. Take the constants of \hyperref[part:II]{Rough generators (Part II)}, abbreviated RG, and set
+\begin{equation*}
+\fitformula{\linewidth}{
+L=\log X,\qquad k=\lfloor L/(\log L)^2\rfloor,\qquad Y=X^{1/k}.
+}
+\end{equation*}
+At each scale $X$ above a fixed large $X_0$ we will have an admissible probability law as defined in RG. Each integer $m$ in its support has a packet of length $2^f m$ with
+\begin{equation*}
+\fitformula{.90\linewidth}{
+0\le f\le\frac{1}{64}\log_2 X,\qquad
+              \text{cost}\le C_1(1+\log^* X).
+}\tag{1}
+\end{equation*}
+
+Stop descending to $Y$ if $Y<X_0$, or at a fixed larger base cutoff needed for the RG implication. This stopping range of $X$ is bounded since $Y\to\infty$. Use the starting law there, whose points are available exactly for a bounded cost. The number of descending steps from $X$ is at most $\log^* X+O(1)$. In fact with $t=\log_2 X$ the new bit parameter is at most $C_2(\log_2 t)^2$. Starting with $t\le u^3$, this is at most $(\log_2 u)^3$ for sufficiently large $u$, so compare successively with the cubes of iterated logarithms. Also along any such chain the sum of $1/\log\log X$ over nonterminal scales can be made arbitrarily small by increasing $X_0$. Indeed $\log\log Y\le \frac12\log\log X$ for sufficiently large $X$. Thus the starting loss $\epsilon/4$ and all the increments (3) of RG have total at most $\epsilon$.
+
+Induct upwards. Integers in the new support are $m=Z+B$, with $Z$ a product of $k$ points at scale $Y$ and $B$ one of $3\cdot2^j,2\cdot3^h$ in $[X/30,X/10]$. The shifts have packet cost bounded absolutely with excess exponent at most $(\log_2 X)/1024$ when $X$ is large. For powers of three, group the factors into blocks of 4096 and a remainder, use exact packets for each fixed possibility and use the product rule, with a single doubling for the leading factor two if needed.
+
+If all incoming packets have $f\le b_Y\log_2 Y$, the product has excess at most $b_Y\log_2 X+k-1$. Align the terms to make $2^F m$ by the join
+\begin{equation*}
+\fitformula{\linewidth}{
+2(2^{F-1}Z)+2^F B .
+}
+\end{equation*}
+We can use $F=\max(f_Z+1,f_B)$, with $f_Z,f_B$ the available excesses. Thus one can take $b_X=\max(b_Y,1/1024)+k/\log_2 X$. With starting value zero this is at most $1/64$ by the same summability, increasing $X_0$ if necessary. The cost grows by at most a constant per step since only the shift incurs an additional cost. This proves (1).
+
+\subhead{2. Three products at the root}
+
+We prove that if the incoming law at $Y$ is admissible, \textbf{every} $n\in[X/2,X]$ has a representation
+\begin{equation*}
+\fitformula{.90\linewidth}{
+n=Z_1+Z_2+c_3 Z_3,\qquad
+     c_3=\begin{cases}1& n\text{ odd},\\2& n\text{ even},\end{cases}
+}\tag{2}
+\end{equation*}
+where each $Z_i$ is a product of $k$ elements of its support. This is the ternary argument of \hyperref[part:III]{Prime Products, \S{}\S{}3--6 (Part III)}, abbreviated PP, with different multiplicative inputs. We specify the changes to the proof and bounds.
+
+Take $\nu=\delta/1000$, $D=X^\nu$, and use the same weight $\Phi$ and sums
+\begin{equation*}
+\fitformula{\linewidth}{
+F_c(\theta)=\sqrt k\,\mathbb E[\Phi(Z/X)e(cZ\theta)],
+                  \qquad e(t)=\exp(2\pi it).
+}
+\end{equation*}
+In the measure of PP \S{}2 use
+\begin{equation*}
+\fitformula{\linewidth}{
+d\mu_\chi(t)=\sqrt k\big(|P_\chi(t)|^{k/2}+X^{-\delta/12}\big)\,dt.
+}
+\end{equation*}
+We have the bound $\ll H^{.03}$ in PP (2) for $H\le X^{2\nu}$ by RG (6), since the added term costs $O(\sqrt{k}H^3 X^{-\delta/12})$. Nonprincipal mass at fixed conductor and bounded height tends to zero by RG (1). At conductor one the Gaussian approximation PP (3) holds with variance $\sigma^2$ of the incoming log variable, in the sense that the discrepancy against any fixed continuous test function on a compact interval around zero tends to zero uniformly. This is RG (16) or its Taylor argument. The variance stays in $[c,b^2]$, where $c$ is the constant of RG (1). Equivalently one may pass to a convergent subsequence of variances in the limiting argument.
+
+To check PP (5), for $q\le D$ call a position bad if its sample is not a unit modulo $q$. By RG (5) the probability of more than $k/2$ such positions is $\le 2^k\Delta^{k/2}\le X^{-.4\delta}$, negligible even after multiplication by $q$. For $l\le k/2$ bad positions the good-position polynomial raised to $k-l$ has modulus
+\begin{equation*}
+\fitformula{\linewidth}{
+\ll |P_{\chi^*}(t)|^{k/2}+X^{-\delta/12}
+}
+\end{equation*}
+for the inducing primitive character $\chi^*$. Use RG (5) and split according to $|P_{\chi^*}(t)|\ge Y^{-\delta/4}$ exactly as for RG (7). In PP (6) the gcd factor is handled by
+\begin{equation*}
+\fitformula{\linewidth}{
+\mathbb E(Z,q)\le\sum_{d\mid q}d\Pr[d\mid Z]\ll q^{.002}.
+}
+\end{equation*}
+Indeed $d$ must have all prime factors greater than $Y^\delta$. Assign each prime occurrence to a position, in at most $k^{\Omega(d)}$ ways. A nonempty assignment of product $d_i$ to one position costs probability $\le C Y^\epsilon/d_i$ by counting multiples and the point bound. Hence $d\Pr[d\mid Z]\le (CkY^\epsilon)^{\Omega(d)}$, and $\Omega(d)\le\log d/(\delta\log Y)$. Use $\log k=o(\log Y)$, $\epsilon=\delta^2/10^6$, and the divisor bound. These estimates, with PP (6), prove the coefficient estimate PP (5). For every fixed $q$ the exact principal coefficient PP (7) holds as the support consists of units for sufficiently large $X$.
+
+Use the same disjoint major arcs and smooth weights as PP \S{}4. The joint integral and kernel estimate PP (8)--(9) apply unchanged, with the height truncated at $X^{2\nu}$ since this exceeds $D$ by a fixed power. Summing over numerators trivially for the three summands, grouping by the least common multiple of the three conductors, gives PP (10)--(11). In particular the dyadic bound in units of $1/X$ is
+\begin{equation*}
+\fitformula{\linewidth}{
+O(Q^{-1/2+.015}T^{-1/2}(2\max(Q,T))^{.09})
+}
+\end{equation*}
+for modulus scale $Q$ and height scale $T$. It is summable. Thus the principal limits at fixed modulus give the major integral
+\begin{equation*}
+\fitformula{\linewidth}{
+\frac{1}{X}\left[(2\pi\sigma^2)^{-3/2}J(n/X)
+      \cdot 2\prod_{\ell>2\ {\rm prime}}
+                      \left(1-\frac{c_\ell(n)}{(\ell-1)^3}\right)+o(1)\right],
+}
+\end{equation*}
+where $c_\ell$ is the Ramanujan sum and $J$ is the positive slice integral of PP \S{}4 with coefficients $(1,1,c_3)$. The quantity in brackets is bounded below by a positive constant. Here the factor at two follows by parity and $|c_\ell(n)|\le\ell-1$.
+
+For the minor arcs the largest point weights of the two halves are at most $X^{-1/2+\epsilon+o(1)}$ by RG (4), on integers $\le X^{1/2+o(1)}$. The geometric sum proof of PP (13) gives
+\begin{equation*}
+\fitformula{\linewidth}{
+|F_c(\theta)|\le X^{-\nu/2+2\epsilon+o(1)}\ll X^{-\nu/3}
+}
+\end{equation*}
+on the support of the complementary weight. Parseval and RG (4) at $\ell=k$ give $\int |F_c|^2\le X^{-1+2\epsilon+o(1)}$. Since $2\epsilon<\nu/3$, Cauchy--Schwarz bounds the ternary minor contribution by $o(1/X)$. Positivity of the full integral proves (2).
+
+\subhead{3. Controlled extra powers of two}
+
+Return to base-two logs. Let $W(t)$ denote the least cost sufficient for each positive $n<2^t$ if a packet for $2^f n$ is allowed, with $0\le f\le E(n)=\max(0,\lfloor(\log_2 n)/16\rfloor-2)$. For large $n$ apply (2) with $X=n$. By (1), each product is available with excess at most $(\log_2 n)/64+k-1\le E(n)-1$. Double as needed and use
+\begin{equation*}
+\fitformula{\linewidth}{
+2^{E(n)}n=2(2^{E(n)-1}Z_1)+
+                     \big(2(2^{E(n)-1}Z_2)+2^{E(n)}c_3Z_3\big).
+}
+\end{equation*}
+The three costs are added only here. Bounded targets have bounded exact cost. We conclude
+\begin{equation*}
+\fitformula{.90\linewidth}{
+W(t)\ll 1+\log^* t.
+}\tag{3}
+\end{equation*}
+
+\subhead{4. Exact lengths by a second pass of residue correction}
+
+Summing (3) over a descending chain of bit sizes would lose a factor of $\log^*t$. Instead use the first correction to speed up a second one.
+
+First, any odd $s$-bit $h$ is available with excess $\le\lceil\log_2s\rceil$ at cost $O(1+\log^*s)$. This is the first correction in \hyperref[part:V]{Base two, \S{}3 (Part V)} due to Kolpakov. For $s\ge8$ take the largest power of two $R\le s/4$. Starting at $P=1$, for $a=1,2,4,\ldots,R/2$ multiply $P$ by the least positive residue $z$ of $hP^{-1}\bmod 2^{2a}$. Unless $z=1$ write it as $1+2^j u$ with $j\ge a$ and $u$ odd below $2^a$. Since $E(u)\le j-1$ each such factor is exact at cost $\le W(s)+2$. The product has excess $e\le\log_2 R$ and $\log_2P<2R\le s/2$. For $m=(h-P)/2^R>0$ we have $E(m)\le R-1$ since $s<8R$. Thus use
+\begin{equation*}
+\fitformula{\linewidth}{
+2^e h=2(2^{e+R-1}m)+2^e P .
+}
+\end{equation*}
+For $s<8$ take exact packets. The same bound holds for even $h$ by doubling.
+
+Second, the excess can be reduced to $J(s)=C_3+\log^*s$ at cost $O(1+\log^*s)$ for a fixed integer $C_3$. For odd $h$ of sufficiently many bits put $R=1+\lceil\log_2s\rceil$, start at $a=8$ with $P$ the least positive residue of $h\bmod 2^a$, and iterate
+\begin{equation*}
+\fitformula{\linewidth}{
+a'=\min(R,2^{a-1}),\qquad
+       z=\text{least positive residue of }hP^{-1}\bmod 2^{a'},
+       \qquad P\leftarrow Pz,\quad a\leftarrow a'
+}
+\end{equation*}
+until $a=R$. A nontrivial multiplier is $1+2^j u$ with $j\ge a$ (the old value) and $u$ odd of at most $a'-a$ bits. The first pass provides $u$ at excess $\le\lceil\log_2(a'-a)\rceil\le a-1$. Thus each multiplier is available exactly at cost $O(1+\log^*s)$. The product rule takes the maximum of these costs and adds one doubling per multiplication. There are at most $\log^* R+O(1)$ steps since before truncation $a'-2\ge2^{a-2}$. The bit parameters at least double before the last step so $\log_2 P\le3R<s-1$ for sufficiently large $s$. For $m=(h-P)/2^R>0$ use the first pass to get excess $\le R-1$. Use the same displayed join as above with $e$ the excess of $P$. This proves the second bound, taking exact packets for small $s$.
+
+Finally let $q$ be an odd $s$-bit target and $b_0$ its least positive residue modulo $2^{J(s)+1}$. It has an exact packet at cost $O(1+\log^* s)$ by binary digits alone. Unless $q=b_0$, write $q-b_0=2^a h$ with $h$ odd and $a\ge J(s)+1$. By the second pass we obtain $2^{a-1}h$ at the required cost. Joining with $b_0$ finishes the exact construction. Even targets follow by doubling. The gap assertion follows by taking the next multiple of a sufficiently large common power of two above $x$. $\square$
+
+\subhead{5. A lower bound for the construction rules}
+
+The Dirichlet-series monoid argument below also appears in \href{https://doi.org/10.5281/zenodo.25424272}{Neul Siora II, Theorem C}, as found in a subsequent literature check. That work also gives the unconditional base-two bound by a prime-product method. We state the counting obstruction here for relaxed path depth and arbitrary polynomially bounded multiples. The advance in \S{}\S{}1--4 uses recursively generated composite integers.
+
+Here is an elementary limitation even with composite factors, distinct from \href{https://hexagonmath.org/pdf/2612.00583v1}{Kline's prime-certificate lower bound}. Start from any fixed finite collection of positive integers, including 1 and 2. Permit arbitrary multiplication for free and arbitrary addition, counted by the maximum number of additions on a root-to-leaf path. If all odd $q\le X$ can be reached up to a positive integer multiple of size $\le X^{C_4}$, for fixed $C_4\ge1$, then this maximum depth $h$ satisfies
+\begin{equation*}
+\fitformula{\linewidth}{
+h\ge (1-o(1))\log^* X .
+}
+\end{equation*}
+The multiple may depend on $q$. Hence the upper bound on worst-case cost for our packet rules has optimal order of growth in that formal system. This gives no lower bound for actual Hadamard orders.
+
+Let $S_0$ be the multiplicative monoid of the starting integers, and $S_{i+1}$ the monoid generated by $S_i$ and all $a+b$ for $a,b\in S_i$. This includes all outputs at depth at most $i+1$. For $0<s\le1$ put $M_i(s)=\sum_{n\in S_i}n^{-s}$. Counting factorizations with repetition, using $-\log(1-n^{-s})\ll s^{-1}n^{-s}$ for $n\ge2$ and $a+b\ge\sqrt{ab}$, gives
+\begin{equation*}
+\fitformula{\linewidth}{
+M_0(s)\le (C_5/s)^{C_5},\qquad
+ M_{i+1}(s)\le\exp\big(C_5s^{-1} M_i(s/2)^2\big).
+}
+\end{equation*}
+One may first take finite generating subsets and pass to the limit. Choose $s=1/(4C_4)$ and in $h$ iterations bound all factors $C_5/s'$ by $C_5 2^h/s=:A\ge2$. Starting from $U_0\ge\max(A,M_0(s/2^h))$ with $\log U_0=O(h+1)$, iterate $U_{i+1}=\exp(A U_i^2)$. Then $\log^* M_h(s)\le h+O(1+\log^*(h+1))$ since $(U_{i+1})^4\le 2^{U_i^4}$ once $U_0$ is enlarged by a fixed factor.
+
+Even just the primes in $[X/2,X]$ require $\gg_{C_4} X/\log X$ distinct outputs, since an integer $\le X^{C_4}$ has at most $2C_4$ such prime divisors for large $X$. Hence $M_h(s)\gg X^{3/4}/\log X$. Taking iterated logarithms proves the claim. Each join $2a+b$ uses one addition in this relaxed system and each product $2ab$ is free. Path depth is at most the charged packet cost. $\square$
+
+\piece{II}{Rough factors that can be built at small cost}
+This note proves a generator lemma for the packet argument in \hyperref[part:I]{Linear iterated log (Part I)}. No Riemann hypothesis is used. The key is to close an induction on \emph{distributions on integers}, without closing it on their prime divisors. Throughout, $\log$ is natural. Write
+\begin{equation*}
+\fitformula{\linewidth}{
+b=\tfrac12\log 2,\qquad \lambda=10^{-4}.
+}
+\end{equation*}
+There are fixed positive constants $c,\delta,\epsilon$, with $\delta\ll\lambda$ and $\epsilon=\delta^2/10^6$, used below. The starting threshold can be arbitrarily large in terms of these constants.
+
+\subhead{1. The distribution to be propagated}
+
+Call a probability law at scale $X$ admissible with loss $a\le\epsilon$ if it is supported on integers $m$ in $[Xe^{-b},Xe^b]$ having no prime divisor $\le X^\delta$, assigns at most $X^{-1+a}$ to any integer, and has the following properties. With $x=\log(m/X)$,
+\begin{equation*}
+\fitformula{\linewidth}{
+\mathbb E x=0,\qquad \mathbb E x^2\ge c.
+}
+\end{equation*}
+For primitive Dirichlet characters $\chi$ of conductor $r$ (including the character of conductor one),
+\begin{equation*}
+\fitformula{.90\linewidth}{
+|\mathbb E\chi(m)e^{itx}|\le 1-c
+ \quad (r\le X^\lambda,\ |t|\le X^\lambda,\ r>1\ \text{or}\ |t|\ge1).
+}\tag{1}
+\end{equation*}
+
+\textbf{Generator lemma.} At any sufficiently large scale one can start with an admissible law of loss $\epsilon/4$ on unrestricted rough integers. Let
+\begin{equation*}
+\fitformula{\linewidth}{
+L=\log X,\quad k=\lfloor L/(\log L)^2\rfloor,\quad Y=X^{1/k}.
+}
+\end{equation*}
+If an admissible law with loss $a$ is given at $Y$, there is a law at $X$ supported on numbers
+\begin{equation*}
+\fitformula{.90\linewidth}{
+m=m_1\cdots m_k+B,\quad
+ B\in\{3\cdot 2^j,2\cdot 3^h\},\qquad X/30\le B\le X/10,
+}\tag{2}
+\end{equation*}
+where each $m_i$ is in the given support. The two shifts are fixed at this scale, one of each type. This law is admissible with loss
+\begin{equation*}
+\fitformula{.90\linewidth}{
+a+\frac{20}{\delta\log L},
+}\tag{3}
+\end{equation*}
+provided this is at most $\epsilon$. The lower threshold on $X$ in the implication is independent of the incoming law.
+
+The product alone preserves any large multiplicative Fourier coefficients. Translation mixes characters. A translation comparable with the product also supplies curvature in logarithmic coordinates. Two choices suffice to avoid a large common power of two or three in the translation and the conductor. We sieve the translated products to ensure that in subsequent generations individual products have small multiplicities.
+
+\subhead{2. Uniform estimates for the incoming product}
+
+Take independent samples $m_i$ at scale $Y$ and write $Z=\prod_{i=1}^k m_i$. Put
+\begin{equation*}
+\fitformula{\linewidth}{
+P_\chi(v)=\mathbb E\chi(m_1)e^{iv\log(m_1/Y)},\qquad
+ \sigma^2=\mathbb E\log^2(m_1/Y).
+}
+\end{equation*}
+For a product of any $\ell$ samples, $1\le\ell\le k$, the largest point probability is at most
+\begin{equation*}
+\fitformula{.90\linewidth}{
+Y^{-\ell(1-a)}\ell^{2\ell/\delta}
+ \le Y^{-\ell(1-a-3/(\delta\log L))}
+ \le Y^{-\ell(1-2\epsilon)}.
+}\tag{4}
+\end{equation*}
+Indeed there are at most $2\ell/\delta$ prime factors with multiplicity in the product and each occurrence can be assigned to one of $\ell$ positions. Here $\log Y\sim(\log L)^2$. Uniformly for $q\le X$, the probability that an incoming sample is not a unit modulo $q$ is at most
+\begin{equation*}
+\fitformula{.90\linewidth}{
+\Delta=C(\log X)Y^{-\delta+\epsilon}\le Y^{-.9\delta}.
+}\tag{5}
+\end{equation*}
+This follows by counting multiples in the support for each prime divisor of $q$ exceeding $Y^\delta$. In particular $k\Delta$ decays faster than any fixed negative power of $\log X$.
+
+For $1\le H\le X^{.01}$,
+\begin{equation*}
+\fitformula{.90\linewidth}{
+\sum_{\rho\le H}\sum_{\chi\bmod \rho}^{*}
+          \sqrt k\int_{-H}^H |P_\chi(v)|^{k/2}dv\ll H^{.03}.
+}\tag{6}
+\end{equation*}
+The star here means primitive characters. In the box $H\le Y^\lambda$, the part with $\rho>1$ or $|v|\ge1$ is $O_A((\log X)^{-A})$ for every fixed $A$, by (1), since $k/\log Y\to\infty$. At conductor one and $|v|\le1$ the bound $|P_{\bf1}(v)|\le1-c'v^2$ follows from the variance lower bound by squaring and using two independent samples. In particular the contribution here is bounded.
+
+For the larger boxes use the argument of \hyperref[part:III]{Prime Products, \S{}2 (Part III)}. For any unit interval $I$ the two-projection inequality
+\begin{equation*}
+\fitformula{\linewidth}{
+|P_\chi(u)|^2+|P_\chi(v)|^2\le1+|P_{\bf1}(u-v)|\le2-c'(u-v)^2
+ \qquad (u,v\in I)
+}
+\end{equation*}
+gives $\int_I |P_\chi|^{k/4}\ll k^{-1/2}$. Take $\ell=\lceil3\log H/\log Y\rceil$, so $2\ell\le k/4$. Bound the remaining factor on each interval by $\sup_I|P_\chi|^{2\ell}$. Apply Gallagher's hybrid large sieve to the polynomial $P_\chi^\ell$ and its derivative in $v$, using the unit-interval supremum estimate in that note. By (4) the sum of these suprema is
+\begin{equation*}
+\fitformula{\linewidth}{
+\ll(1+\ell)\big(H^3+(e^bY)^\ell\big)Y^{-\ell(1-2\epsilon)}
+ \ll H^{.03}.
+}
+\end{equation*}
+Indeed $\ell\le(3+1/\lambda)\log H/\log Y$ and $\epsilon\ll\lambda$. This proves (6).
+
+We record how to pass to characters on a modulus $q\le X^{2\lambda}$. Write $P_{\xi,q}$ for a character $\xi\bmod q$ induced by $\chi$ of conductor $\rho$. If $|P_\chi|\ge Y^{-\delta/4}$, (5) gives
+\begin{equation*}
+\fitformula{.90\linewidth}{
+|P_{\xi,q}|^k\ll |P_\chi|^{k/2}.
+}\tag{7}
+\end{equation*}
+For the other characters we have
+\begin{equation*}
+\fitformula{.90\linewidth}{
+\sqrt k\int_{-X^{2\lambda}}^{X^{2\lambda}}
+     \sum_{\xi\bmod q:\,|P_\chi(v)|<Y^{-\delta/4}} |P_{\xi,q}(v)|^k\,dv
+                                  \ll X^{-\delta/10}.
+}\tag{8}
+\end{equation*}
+Indeed their individual moduli before taking powers are at most $2Y^{-\delta/4}$. With $\ell=\lfloor k/8\rfloor$, $T=X^{2\lambda}$, $N=(e^bY)^\ell$, the sum of the integrals of $|P_{\xi,q}|^{2\ell}$ over $[-T,T]$ over all characters is
+\begin{equation*}
+\fitformula{\linewidth}{
+\ll \big(qT+N\log(2N)\big)Y^{-\ell(1-2\epsilon)}\le X^\epsilon.
+}
+\end{equation*}
+To see this, expand the square of the polynomial for the product of $\ell$ samples and use character orthogonality. Holding one integer fixed, the equal index costs at most $2T$, and the other indices in its residue class at distances $jq$ cost $O(N/(jq))$ each from integrating the exponential. Apply the maximum point probability (4) to the latter index, sum the probabilities of the former, and include $\varphi(q)$. Extract the other $k-2\ell$ powers to get (8). This per-modulus estimate avoids multiplying an imprimitive approximation error by the number of characters.
+
+\subhead{3. A sieve with prescribed error}
+
+Let $z=X^\delta$ and let $S(n)$ indicate that $n$ has no prime divisor $3<p\le z$. Given a fixed small $\eta>0$, choose $\delta$ sufficiently small depending on $\eta,\lambda$. There are polynomials in divisibility indicators
+\begin{equation*}
+\fitformula{\linewidth}{
+U(n)=\sum_{d\mid n} u_d,\qquad D(n)=\sum_{d\mid n} d'_d,\qquad
+                   0\le U(n)-S(n)\le D(n),
+}
+\end{equation*}
+supported on squarefree $d\le X^\lambda$ composed of these primes, with coefficients bounded by $O(\log\log X)$. For $g(p)=1/(p-1)$ or $1/p$, extended multiplicatively, and \textbf{any} excluded set $E$ of primes, put $V_E(g)=\prod_{3<p\le z,\ p\notin E}(1-g(p))$. We have
+\begin{equation*}
+\fitformula{.90\linewidth}{
+\begin{aligned}
+ V_E(g)&\le \sum_{d:\,(d,E)=1}u_d g(d)\le(1+\eta)V_E(g),\\
+ 0&\le\sum_{d:\,(d,E)=1}d'_d g(d)\le\eta V_E(g).
+ \end{aligned}
+}\tag{9}
+\end{equation*}
+Here $(d,E)=1$ excludes every prime of $E$ from $d$. In particular $V_\varnothing(g)\asymp 1/\log X$ by Mertens' product theorem.
+
+Group the sieve primes into $z^{1/2^{i+1}}<p\le z^{1/2^i}$ for $i\ge0$, omitting empty groups. Each group has $\sum g(p)$ bounded by an absolute constant $C$ by Mertens' theorem. If $N_i$ counts the distinct prime divisors in that group, take
+\begin{equation*}
+\fitformula{\linewidth}{
+U_i=\sum_{j=0}^{s_i}(-1)^j\binom{N_i}{j},\quad
+ D_i=\binom{N_i}{s_i},\quad s_i=s_0+2i
+}
+\end{equation*}
+with $s_0$ large and even. By the alternating binomial identity $0\le U_i-1_{N_i=0}\le D_i$. Take $U=\prod U_i$ and $D=\sum_i D_i\prod_{j\ne i}U_j$ by telescoping. The level is at most $X^{\delta(2s_0+4)}$, and unique group membership gives the coefficient bounds. In the independent Bernoulli model with probabilities $g(p)$, set the excluded probabilities to zero. Then $\mathbb E D_i\le C^{s_i}/s_i!$, while the probability the group is empty is bounded below by an absolute positive constant since $g(p)\le1/4$. Independence across groups and summation of these relative errors give (9) by increasing $s_0$ and then choosing $\delta$ small. We always take $\delta<10^{-8}$.
+
+\subhead{4. Distribution after translation}
+
+Fix either shift $B$ in (2) and $\beta=B/X$. Let $\omega$ be a fixed smooth nonnegative even function supported in $(-b,b)$, positive on an interval around zero, of integral one. Use the weight
+\begin{equation*}
+\fitformula{\linewidth}{
+W_\beta(v)=(1-\beta/v)\omega(\log v),\qquad v=(Z+B)/X,\qquad x=\log v.
+}
+\end{equation*}
+For $f$ from $1,x,x^2,x^3$, define
+\begin{equation*}
+\fitformula{\linewidth}{
+A_B(\chi,t;f)=\sqrt k\,\mathbb E
+     \big[ W_\beta(v) f(x) e^{itx}\chi(Z+B) S(Z+B)\big].
+}
+\end{equation*}
+The primes 2 and 3 are automatically avoided since $Z$ is a unit there and $6\mid B$. In this section $\chi$ is primitive of conductor $r\le X^\lambda$, $|t|\le X^\lambda$, $g(p)=1/(p-1)$, $V=V_\varnothing(g)$, $a_\sigma=1/(\sqrt{2\pi}\sigma)$. Call a shift favorable for $r$ if $(B,r)\le\sqrt{6r}$. At least one is favorable, since the product of the two gcds is at most $6r$.
+
+For $M=\max(1,r,|t|)\le Y^{\lambda/10}$ we will show, for both choices,
+\begin{equation*}
+\fitformula{.90\linewidth}{
+\frac{A_B(\chi,t;f)}{a_\sigma V}
+   = J_r(\chi;B)\frac{V_{E_r}(g)}{V}
+           \int_{\mathbb R}\omega(x) f(x)e^{itx}dx
+                   + O(\eta)+o(1),
+}\tag{10}
+\end{equation*}
+where $E_r$ is the set of primes dividing $r$ and
+\begin{equation*}
+\fitformula{\linewidth}{
+J_r(\chi;B)=\frac1{\varphi(r)}
+                      \sum_{a\bmod r}^{*}\chi(a+B)
+}
+\end{equation*}
+uses the sum over units. At $r=1$ the multiplier is one. For $r>1$ its modulus is at most $1/3$. Locally at a prime power $p^j$ the mean is zero if $p\mid B$ by permutation of the units. If $p\nmid B$, the omitted residue $B\bmod p$ after translation contributes zero for $j>1$ by primitivity. For $j=1$ the mean has modulus $1/(p-1)$ and $p\ge5$. The sieve correction increases this to at most $1/(p-2)$. For $M>Y^{\lambda/10}$ and a favorable shift we will show
+\begin{equation*}
+\fitformula{.90\linewidth}{
+|A_B(\chi,t;f)|/(a_\sigma V)\le O(\eta)+o(1).
+}\tag{11}
+\end{equation*}
+The $O(\eta)$ constants here are absolute for fixed $\omega$ and these polynomials, independently of $\delta$ and $c$. Errors tending to zero can depend on all the fixed parameters.
+
+\subsection*{Fourier estimates}
+
+Temporarily replace $S$ by $U$ or $D$ and include $1_{(Z,r)=1}$. Write $a_d$ for the coefficients of this polynomial. Terms with $(d,r)>1$ vanish because $\chi(Z+B)=0$ when $d\mid Z+B$ there. Otherwise $Z\equiv -B\bmod d$ is a unit condition. Expand this indicator over characters of $d$, with coefficients of modulus $1/\varphi(d)$. Expand $\chi(Z+B)$ on the units of $r$ over characters $\xi\bmod r$. Its coefficient is
+\begin{equation*}
+\fitformula{\linewidth}{
+b_\xi=\frac{1}{\varphi(r)}\sum_{a\bmod r}^{*}\overline{\xi(a)}\chi(a+B),
+ \qquad |b_\xi|\le1.
+}
+\end{equation*}
+For a favorable shift we have
+\begin{equation*}
+\fitformula{.90\linewidth}{
+|b_\xi|\ll r^{-.23}.
+}\tag{12}
+\end{equation*}
+Indeed expand the primitive character by its Gauss sum. The sum over $a$ for each unit frequency is an ordinary Gauss sum of modulus at most $\sqrt r$ times the character of that frequency. Summing over the frequencies leaves a Gauss sum at $B$ of modulus at most $\tau(r)\sqrt{r(B,r)}$. For this last bound, induce from the primitive conductor $s\mid r$ and impose extra coprimality by inclusion-exclusion. Each nonzero term costs $(r/(ds))\sqrt{s}$ with $r/(ds)\mid B$, where $d$ is the inclusion-exclusion divisor. At unit argument only $r/(ds)=1$ can contribute. Dividing by $\sqrt r\,\varphi(r)$ gives (12).
+
+Put $u=\log(Z/X)$ and
+\begin{equation*}
+\fitformula{\linewidth}{
+w_t(u)=W_\beta(e^u+\beta) f(\log(e^u+\beta)) e^{it\log(e^u+\beta)}.
+}
+\end{equation*}
+With transform $\widehat w_t(v')=\int w_t(u)e^{-iv'u}du$,
+\begin{equation*}
+\fitformula{.90\linewidth}{
+|\widehat w_t(v')|\ll(1+|v'|+|t|)^{-1/2}.
+}\tag{13}
+\end{equation*}
+On the fixed compact support the second derivative of $\log(e^u+\beta)$ is bounded below by a positive constant uniformly in $\beta\in[1/30,1/10]$. Apply the second derivative estimate for $|v'|\le 2|t|$, and repeated integration by parts for $|v'|>2|t|$ when $|v'|>1$. Thus we may truncate to $|v'|\le X^{2\lambda}$ with arbitrarily large power saving, even after all sums. Also
+\begin{equation*}
+\fitformula{\linewidth}{
+\widehat w_t(0)=\int\omega(x)f(x)e^{itx}dx
+}
+\end{equation*}
+by the chosen Jacobian. The transforms are uniformly Lipschitz in $v'$ since the support and $L^1$ norms are uniformly bounded.
+
+For each $d$ and pair of characters the integral to estimate after Fourier inversion is
+\begin{equation*}
+\fitformula{.90\linewidth}{
+\frac{\sqrt k}{2\pi}\int \widehat w_t(v') P_{\xi\psi,rd}(v')^k\,dv',
+}\tag{14}
+\end{equation*}
+where $\psi$ is the character modulo $d$. The contributions covered by (8) are negligible since each character modulo $rd$ occurs once for that $d$ and $\sum_d |a_d|/\varphi(d)\ll(\log X)^3$. For the rest use (7) and group by the primitive conductor $\rho$ of $\xi\psi$. Each primitive character has just one lift to $rd$ when $\rho\mid rd$. The sum of the divisor weights is
+\begin{equation*}
+\fitformula{\linewidth}{
+\sum_{\substack{d\le X^\lambda\\ \rho\mid rd}}
+           \frac{|a_d|}{\varphi(d)}
+        \ll (\log X)^3\,\frac{(\rho,r)}{\rho},
+}
+\end{equation*}
+since $\rho/(\rho,r)\mid d$. Consequently on dyadic boxes $\rho\asymp R$, $\max(1,|v'|)\asymp T$ starting at one, the bound from (6), (12), (13) is
+\begin{equation*}
+\fitformula{.90\linewidth}{
+\ll(\log X)^3\, C_r\,\min(1,r/R)\,
+          \max(1,|t|,T)^{-1/2}\,(\max(R,T))^{.03},
+}\tag{15}
+\end{equation*}
+where $C_r=r^{-.23}$ for a favorable shift and $C_r=1$ otherwise. The upper ends of the boxes are within the range of (6), allowing a fixed factor of two.
+
+If $M>Y^{\lambda/10}$ and the shift is favorable, (15) is
+$\ll(\log X)^3\max(M,R,T)^{-.19}$ by considering which argument is largest. This sums to less than any fixed negative power of $\log X$. For $M\le Y^{\lambda/10}$, boxes with $R$ or $T$ above $Y^\lambda/2$ give the same negligible conclusion using $C_r=1$. For the remaining boxes the small-box saving following (6) and (7) eliminates every nonprincipal primitive character. We retain the principal character separately on its full frequency range.
+
+For a principal lift the coprimality restriction in (14) may be removed before Fourier inversion at cost $O(\sqrt k\,k\Delta)$ by (5) and the bounded weight. In the remaining expectation, the integral on $|v'|\le1$ equals
+\begin{equation*}
+\fitformula{.90\linewidth}{
+a_\sigma\widehat w_t(0)+o(1).
+}\tag{16}
+\end{equation*}
+Indeed $P_{\bf1}(v')=1-\sigma^2(v')^2/2+O(|v'|^3)$ with uniform remainder. Scale by $\sqrt k$ and use Gaussian domination and the Lipschitz bound on the transform. This is uniform even if $\sigma$ varies in $[\sqrt c,b]$. The tails $1<|v'|\le Y^\lambda$ vanish by (1), and the remaining tails by (6) and (13). The expression with coprimality removed is identical for every $d$, so the $o(1)$ in (16) multiplies the signed sieve sum.
+
+\subsection*{Finishing the comparison}
+
+In the small range the principal term for either sieve polynomial is
+\begin{equation*}
+\fitformula{\linewidth}{
+\left(a_\sigma\int\omega(x)f(x)e^{itx}dx+o(1)\right)
+           J_r(\chi;B)\sum_{(d,r)=1}\frac{a_d}{\varphi(d)} .
+}
+\end{equation*}
+The remaining errors are smaller than any fixed negative power of $\log X$. In particular, with $r=1$, $t=0$, $f=1$, the weighted contribution of $D$ is at most $(\eta+o(1))a_\sigma V$ by (9). We can therefore replace $U$ by $S$ in all comparisons at this absolute cost, because $|f|\le1$, $W_\beta\ge0$. The discarded nonunits $(Z,r)>1$ in the \textbf{sifted} expectation cost at most $O(\sqrt k\, k\Delta)$ before normalization. This proves (10) by (9) and the multiplier bound there. The large-range estimate for $U$ from (15) and the same nonnegative error bound prove (11).
+
+\subhead{5. Closing the induction and starting it}
+
+Use the two probability laws obtained by normalizing the positive weights in $A_B({\bf1},0;1)$, in equal mixture. With $s^2=\int x^2\omega(x)dx>0$, (10) gives first and second log moments $O(\eta)+o(1)$ and $s^2+O(\eta)+o(1)$. Multiply this mixture by $1+\alpha x$ and normalize again, where $\alpha=-\mathbb E x/\mathbb E x^2$ refers to the unadjusted mixture. This gives mean zero at a change in total variation of $O_\omega(\eta)+o(1)$, with a positive weight throughout the support. The variance stays at least $s^2/2$.
+
+For a nonprincipal character in the small range the absolute expectation in (1) is at most $1/3+O_\omega(\eta)+o(1)$. For a principal character and $|t|\ge1$ in this range use
+\begin{equation*}
+\fitformula{\linewidth}{
+\sup_{|t|\ge1}\left|\int\omega(x)e^{itx}dx\right|<1,
+}
+\end{equation*}
+which follows by strictness at each nonzero frequency, continuity and decay at infinity. For the large range the absolute expectation is at most $1/2+O_\omega(\eta)+o(1)$ by (11) and the trivial bound for the other law. These bounds allow a fixed $c>0$ smaller than half the limiting gaps and half the reference variance, followed by sufficiently small $\eta$, then $\delta,\epsilon$ as above, finally a sufficiently high threshold. In particular the constants in (1) do not deteriorate on iteration.
+
+Each point has weight at most $O(\sqrt k\log X)$ times the maximum point probability of $Z$ by (10) with the trivial character. Applying (4) at $\ell=k$ proves (3). The shift choices in (2) exist by the ratios of successive powers, completing the induction step.
+
+For a starting law at any large scale take weights $\omega(\log(m/X))/m$ on integers coprime to six passing the same sieve $S$. In the unsifted sum with $d\mid m$, a primitive character of conductor $r$ and the factor $f(x)e^{itx}$, the complete-period mean of the arithmetic condition times the character is zero for $r>1$. This follows from the zero character sum on units at any prime power in the conductor, or from vanishing if $(r,d)>1$. For $r=1$ it is $1/(3d)$. Partial summation with period at most $6rd$ has error $O(rd(1+|t|)/X)$, since the real weight has supremum $O(1/X)$ and variation $O((1+|t|)/X)$. The total error with the coefficients above is $O(X^{-1+4\lambda}\log\log X)$. Use (9) with $g(p)=1/p$, bounding the absolute error of replacing $S$ by $U$ with $D$ at $r=1,t=0$. The normalizing mass is $(1+O(\eta)+o(1))V_\varnothing(g)/3$. After division, the principal answer is $\int\omega(x)f(x)e^{itx}dx+O(\eta)+o(1)$ and the nonprincipal answer $O(\eta)+o(1)$. Apply the same mean correction. The point bound $O((\log X)/X)$ suffices for loss $\epsilon/4$. This proves the generator lemma. $\square$
+
+\piece{III}{Additive representations by products of primes in a single short range}
+\textbf{Cross-reference added after the derivation.} \href{https://doi.org/10.5281/zenodo.25424272}{Neul Siora II, dated 19 December 2026} already proposes the same prime-product strategy and the unconditional base-two application. Its Theorem B even permits retaining any fixed proportion strictly above one half, with the product length chosen using the actual mean. We keep the present proof for the extensions to recursively built composite factors. No priority is claimed for this prime-input result.
+
+\textbf{Theorem.} Take a sufficiently large fixed constant $K$ (for example $10^7$) and put
+\begin{equation*}
+\fitformula{\linewidth}{
+k=\left\lfloor\frac{\log X}{K\log\log X}\right\rfloor,
+   \qquad Y=X^{1/k}/\sqrt2,\qquad Y\sim(\log X)^K/\sqrt2 .
+}
+\end{equation*}
+Delete any set of at most $Y/(\log Y)^2$ primes from $[Y,2Y]$. Let $\mathcal U$ consist of products of exactly $k$ remaining primes, repetition allowed. Uniformly for all sufficiently large $X$ the following assertions hold for this choice of the deleted set.
+
+\par\noindent\hangindent=1.5em\makebox[1.5em][l]{\(\bullet\)}All but $O(X^{1-1/4000})$ primes $n\in[X/2,X]$ can be written as $n=u+2v$, $u,v\in\mathcal U$.
+\par\noindent\hangindent=1.5em\makebox[1.5em][l]{\(\bullet\)}Every integer $n\in[X/2,X]$ can be written as $n=u+v+c w$, $u,v,w\in\mathcal U$, with $c=1$ for odd $n$ and $c=2$ for even $n$.
+
+All the products used may be required to be in $[X/20,2X]$. The number of ordered representations by the products themselves is at least $X^{d-1-d/K-o(1)}$ for $d=2,3$ respectively, outside the indicated exceptions. The choice of exceptional primes may depend on the deletion. The hypothesis on its size can be replaced by deletion of $o(Y/\log Y)$ primes, with the threshold depending on the rate.
+
+The impetus is the binary step of \href{https://hexagonmath.org/pdf/2612.00583v1}{Kline, \emph{A base-two iterated-logarithm bound for Hadamard orders}}. That step uses Dirichlet GRH to count unrestricted smooth summands with a filter on their prime factors. We only count products of a prescribed number of primes in a common dyadic interval. This allows the same prime polynomial to appear to a high power, and it is enough to run the Hadamard recursion. Our proof uses no Riemann hypothesis. We make no assertion that the lower bounds here match the count normalized by the number of all smooth integers.
+
+\subhead{1. A probability on primes}
+
+Write $e(v)=\exp(2\pi i v)$ and $b=\tfrac12\log 2$. For a remaining prime $p$ put $z_p=\log(p/X^{1/k})\in[-b,b]$. Assign probability
+\begin{equation*}
+\fitformula{\linewidth}{
+w_p= C_X(1+\alpha_X z_p)/p
+}
+\end{equation*}
+so that $\sum w_p=1$ and $\sum w_p z_p=0$. This is possible with $\alpha_X=o(1)$, $C_X\sim(\log Y)/(2b)$. Indeed before the linear adjustment the normalized $1/p$ weights converge on the logarithmic interval to the uniform distribution by the prime number theorem. The deleted proportion is negligible, so the ratio of the negative first moment to the second moment is $o(1)$. Write $v_0=b^2/3$ for the limiting variance. In particular $w_p\ll(\log Y)/Y$.
+
+For a primitive character $\chi$ of conductor $r$, including the character $\mathbf 1$ of conductor one, define
+\begin{equation*}
+\fitformula{\linewidth}{
+P_\chi(t)=\sum_p w_p\chi(p)\exp(it z_p).
+}
+\end{equation*}
+Let $Z$ be the product of $k$ independent primes with these probabilities and put $p_m=\Pr[Z=m]$. Unique factorization gives
+\begin{equation*}
+\fitformula{.90\linewidth}{
+\max p_m\le k!\left(\frac{C\log Y}{Y}\right)^k
+                           \le X^{-1+1/K+o(1)}.
+}\tag{1}
+\end{equation*}
+This also holds with $k$ replaced by $j$ for either half $j=\lfloor k/2\rfloor,\lceil k/2\rceil$, with exponent $-1/2+1/(2K)+o(1)$ in the final estimate. The products in a half are $X^{1/2+o(1)}$.
+
+\subhead{2. A bound for the mass in conductor and height}
+
+For a primitive character define the positive measure
+\begin{equation*}
+\fitformula{\linewidth}{
+d\mu_\chi(t)=\sqrt{k}\left(|P_\chi(t)|^{k/2}
+                                      +X^{-1/10}\right)dt.
+}
+\end{equation*}
+We will use, uniformly for $1\le L\le X^{.01}$,
+\begin{equation*}
+\fitformula{.90\linewidth}{
+\sum_{r\le L}\ \sum_{\chi\bmod r}^{*}\mu_\chi([-L,L])
+                                      \ll L^{.03}.
+}\tag{2}
+\end{equation*}
+For any fixed $L$ the nonprincipal mass tends to zero. In this range the complex measures $\sqrt{k}\,P_{\mathbf 1}(t)^k\,dt$ converge weakly on $[-L,L]$ to
+\begin{equation*}
+\fitformula{.90\linewidth}{
+\sqrt{2\pi/v_0}\,\delta_0 .
+}\tag{3}
+\end{equation*}
+
+For $L\le(\log Y)^{100}$ the Siegel--Walfisz theorem and partial summation, with a sufficiently large fixed logarithmic saving, show that $P_\chi(t)=o(1)$ uniformly for nonprincipal $\chi$. For the principal character the approximation in the same range is $\sin(bt)/(bt)+o(1)$. The deleted mass is $o(1)$ regardless of $t$ or character. In particular the principal modulus stays bounded away from one for $1\le |t|\le(\log Y)^{100}$. For $|t|\le1$ one has
+\begin{equation*}
+\fitformula{\linewidth}{
+|P_{\mathbf 1}(t)|\le 1-c_0 t^2
+}
+\end{equation*}
+with a fixed $c_0>0$, by expanding the squared modulus and using $1-\cos x\gg x^2$ on $[-2b,2b]$. This proves (2) for these $L$. For (3), set $t=u/\sqrt{k}$ and use the exact zero mean, bounded third moment and limiting variance to obtain convergence of the $k$th power to $\exp(-v_0u^2/2)$ with Gaussian domination in the central range.
+
+To treat larger $L$, first note the uniform unit-interval bound
+\begin{equation*}
+\fitformula{.90\linewidth}{
+\int_I |P_\chi(t)|^{k/4}\,dt\ll k^{-1/2}
+}\tag{4}
+\end{equation*}
+for any interval $I$ of length one. In the probability Hilbert space on the primes, the functions $\exp(it z_p)$ and $\exp(iu z_p)$ are unit vectors with absolute inner product $|P_{\mathbf 1}(t-u)|$. The sum of their rank-one orthogonal projections has operator norm $1+|P_{\mathbf 1}(t-u)|$. Testing on the conjugate character of norm at most one gives
+\begin{equation*}
+\fitformula{\linewidth}{
+|P_\chi(t)|^2+|P_\chi(u)|^2
+               \le 2-c_0(t-u)^2,\qquad t,u\in I.
+}
+\end{equation*}
+The set where $|P_\chi|^2\ge1-\eta$ in $I$ thus has diameter $O(\sqrt\eta)$. Integration of the level sets proves (4).
+
+Take $\ell=\lceil3\log L/\log Y\rceil$ for $(\log Y)^{100}< L\le X^{.01}$. Then $2\ell\le k/4$ for large $X$. By (4) the mass from the polynomial on any such interval is $\ll\sup_I |P_\chi|^{2\ell}$. We use the \href{https://aimath.org/~kaur/publications/u14.pdf}{hybrid large sieve of Gallagher, for example (1.6) here}, in the form
+\begin{equation*}
+\fitformula{\linewidth}{
+\sum_{r\le L}\sum_{\chi\bmod r}^{*}\int_{-T}^T
+      \left|\sum_{n\le B}a_n\chi(n)n^{it}\right|^2dt
+                    \ll (L^2 T+B)\sum_{n\le B}|a_n|^2 .
+}
+\end{equation*}
+For $P_\chi^\ell$ the coefficients before multiplication by the character and common phase are convolution probabilities on $n\le (2Y)^\ell$ with squared sum $\le\ell!(C\log Y/Y)^\ell$ by (1). Differentiating multiplies them by $i\log(n/X^{\ell/k})$ of modulus at most $\ell b$. Summing over unit intervals with integer endpoints meeting $[-L,L]$, the elementary bound $\sup_I |F|^2\le\int_I |F|^2+2\int_I |F F'|$ and the large sieve at $T=L+2$ give
+\begin{equation*}
+\fitformula{\linewidth}{
+\sum_{r\le L}\sum_{\chi\bmod r}^{*}\sum_I
+                 \sup_I |P_\chi|^{2\ell}
+     \ll (1+\ell)\big(L^3+(2Y)^\ell\big)
+                        \ell!(C\log Y/Y)^\ell
+     \ll (1+\ell)(C'\ell\log Y)^\ell .
+}
+\end{equation*}
+For $\ell=1$ this is $O(L^{.02})$. Otherwise $\ell\le6\log L/\log Y$ and $\log(C'\ell\log Y)\le2\log\log X$, so the bound is $\ll L^{.02}$ as well. The $X^{-1/10}$ terms in (2) cost $O(\sqrt{k}X^{-1/10}L^3)$. This proves (2).
+
+\subhead{3. Major arcs and factors dividing the modulus}
+
+Let $\nu=1/1000$, $D=X^\nu$. For $q\le D$, $c=1,2$ and $(a,q)=1$, write
+\begin{equation*}
+\fitformula{\linewidth}{
+\mathbb E\left[(Z/X)^{it} e(acZ/q)\right]
+      =\sum_{\chi\bmod q}\chi(a)\,C_{\chi,c,q}(t).
+}
+\end{equation*}
+For $\chi$ induced by a primitive character $\chi^*$ of conductor $r\mid q$, we claim
+\begin{equation*}
+\fitformula{.90\linewidth}{
+\sqrt{k}\,|C_{\chi,c,q}(t)|\,dt
+         \ll q^{-1+.005}\sqrt r\, d\mu_{\chi^*}(t) .
+}\tag{5}
+\end{equation*}
+The factor $\sqrt r$ instead of $\sqrt q$ matters for summing over induced characters.
+
+For every integer $m$ the additive character coefficient at $\chi$ satisfies
+\begin{equation*}
+\fitformula{.90\linewidth}{
+\left|\frac1{\varphi(q)}\sum_{a\bmod q}^{*}
+                      \chi(a)e(am/q)\right|
+            \ll_\epsilon q^{-1+\epsilon}\sqrt r\,(m,q).
+}\tag{6}
+\end{equation*}
+Indeed impose coprimality by inclusion-exclusion at primes of $q$ absent from $r$. Each remaining complete sum at modulus $q/d$ divisible by $r$ vanishes unless $q/(dr)\mid m$, and otherwise costs at most $(q/(dr))\sqrt r$ by the primitive Gauss sum. Use the divisor and totient bounds. The star on sums over residues denotes units.
+
+In the product $Z$ let $l$ positions contain primes dividing $q$, with product $Z_b$, and write $Z=Z_b Z_g$. For fixed bad positions and their values, multiplication by the unit $Z_g$ in the sum for the coefficient, which uses $\overline{\chi(a)}$, leaves the factor $\chi(Z_g)$. Thus the unnormalized expectation from the other positions is the $(k-l)$th power of
+\begin{equation*}
+\fitformula{\linewidth}{
+P_{\chi,q}(t)=\sum_{p\nmid q}w_p\chi^*(p)\exp(it z_p).
+}
+\end{equation*}
+It has modulus at most one and differs from $P_{\chi^*}(t)$ by at most $O((\log X)/Y)$. For $l\le k/2$ this gives
+\begin{equation*}
+\fitformula{\linewidth}{
+|P_{\chi,q}(t)|^{k-l}
+       \ll |P_{\chi^*}(t)|^{k/2}+X^{-1/5}.
+}
+\end{equation*}
+In fact if $|P_{\chi^*}(t)|\ge Y^{-1/2}$, the relative change in its $k/2$ power in modulus is bounded by $\exp(O(k(\log X)/\sqrt Y))$. Otherwise use $(2Y^{-1/2})^{k/2}$.
+
+The gcd in (6) costs at most $2(Z,q)$. Its expectation obeys
+\begin{equation*}
+\fitformula{\linewidth}{
+\mathbb E (Z,q)\le\sum_{d\mid q} d\Pr[d\mid Z]
+         \le \sum_{\substack{d\mid q\\p\mid d\ \Rightarrow\ p\in[Y,2Y]}}
+                             (C k\log Y)^{\Omega(d)}
+                     \ll q^{.002}.
+}
+\end{equation*}
+To see this assign the required prime occurrences to positions in at most $k^{\Omega(d)}$ ways, bounding each $w_p$ by $C(\log Y)/p$. Use $\Omega(d)\le\log d/\log Y$ in this sum, $\log(C k\log Y)\le2\log\log X$ and the divisor bound. The omitted case $l>k/2$ has probability at most $2^k(C\log X/Y)^{k/2}\le X^{-.4}$ and even multiplication by $q$ here is harmless. Combining these bounds proves (5).
+
+For fixed $q$ and sufficiently large $X$ we have $Y>q$. The principal coefficient in that case is exactly
+\begin{equation*}
+\fitformula{.90\linewidth}{
+C_{\chi_0,c,q}(t)=\frac{c_q(c)}{\varphi(q)}
+                              P_{\mathbf 1}(t)^k,\qquad
+         c_q(c)=\sum_{a\bmod q}^* e(ac/q).
+}\tag{7}
+\end{equation*}
+
+\subhead{4. A joint integral on a major arc}
+
+Let $d=2$ with $(c_1,c_2)=(1,2)$, or $d=3$ with $(c_1,c_2,c_3)=(1,1,c)$ as in the theorem. Fix a nonnegative smooth $\Phi$ supported inside $[1/20,2]$ equal to one on $[1/10,1]$. Take
+\begin{equation*}
+\fitformula{\linewidth}{
+F_c(\theta)=\sqrt{k}\ \mathbb E\big[\Phi(Z/X)e(cZ\theta)\big]
+}
+\end{equation*}
+and on the circle take disjoint arcs $\theta=a/q+\lambda/X$ with $q\le D$, $(a,q)=1$, $|\lambda|\le 2D$. On each use weight $\omega(\lambda/D)$ for a fixed smooth $0\le\omega\le1$ supported on $[-2,2]$ and equal to one on $[-1,1]$. Let $\mathfrak M$ be the resulting weight, zero off the arcs. Put $z=n/X$.
+
+By Fourier inversion in $\log v$ the integral on an arc of
+$\mathfrak M(\theta)e(-n\theta)\prod_i F_{c_i}(\theta)$ is
+\begin{equation*}
+\fitformula{.90\linewidth}{
+\frac{e(-na/q)}{X(2\pi)^d}
+ \int_{\mathbb R^d}\mathcal K_z(\mathbf t)
+       \prod_{i=1}^d\left(\sum_{\chi_i\bmod q}
+                  \chi_i(a)\sqrt k\, C_{\chi_i,c_i,q}(t_i)\right)
+                                        d\mathbf t,
+}\tag{8}
+\end{equation*}
+where
+\begin{equation*}
+\fitformula{\linewidth}{
+\mathcal K_z(\mathbf t)
+   =\int_\mathbb R \omega(\lambda/D)e(-z\lambda)
+        \prod_i\left(\int_0^\infty
+              \Phi(v) v^{-it_i} e(c_i\lambda v)\frac{dv}v\right)d\lambda .
+}
+\end{equation*}
+Here and below $z\in[1/2,1]$. We have the uniform estimate
+\begin{equation*}
+\fitformula{.90\linewidth}{
+|\mathcal K_z(\mathbf t)|
+                   \ll (1+\max |t_i|)^{-1/2}.
+}\tag{9}
+\end{equation*}
+To see this integrate first in $\lambda$, obtaining the kernel $D\widehat\omega(D(z-w))$ at $w=\sum c_i v_i$, with $\widehat\omega(\xi)=\int\omega(t)e(-\xi t)\,dt$. Its $L^1$ norm in $w$ is bounded. At fixed $w$ integrate on the slice, allowing two variables to vary while fixing any others, and including a variable of maximal frequency. The oscillatory phase in natural radians up to sign is $t_i\log v_i+t_j\log((w'-c_i v_i)/c_j)$ for the remaining total $w'$. On the support all variables are bounded above and away from zero. When the two frequencies have the same sign the absolute second derivative is bounded below by a constant times $\max |t_i|$, so the second derivative integral bound applies. For opposite signs the first derivative has this lower bound, and integration by parts applies since the second derivative is $O(\max|t_i|)$. The cutoffs, Jacobian and reciprocal factors are uniformly smooth there. This proves (9).
+
+For bounded $\mathbf t$ the kernel converges uniformly to the corresponding slice integral at $w=z$, since $\int\widehat\omega=1$. Specifically at $\mathbf t=0$ its limit is
+\begin{equation*}
+\fitformula{\linewidth}{
+J(z)=\int_{v_d=(z-\sum_{i<d}c_i v_i)/c_d>0}
+            \frac1{c_d}\prod_i \frac{\Phi(v_i)}{v_i}
+                                      \,dv_1\cdots dv_{d-1}.
+}
+\end{equation*}
+This has a uniform positive lower bound, as all $v_i=z/\sum c_i$ lie strictly within the region of positivity. Finally (8) may be truncated to $\max|t_i|\le X^{.01}$ at error smaller than any power of $X^{-1}$, even after summing the arcs. For a larger $|t_i|$ the inner integral in that variable decays faster than any power of $|t_i|$ by integration by parts, since $D=X^{.001}$. The other bounded ranges and the sums over residues or characters cost only fixed powers of $X$.
+
+\subhead{5. Summing numerators and moduli}
+
+In the binary case $n$ is prime larger than all the moduli, so
+\begin{equation*}
+\fitformula{\linewidth}{
+\left|\sum_{a\bmod q}^*e(-na/q)\prod_i \chi_i(a)\right|
+                 \le \sqrt q .
+}
+\end{equation*}
+This is the ordinary imprimitive Gauss-sum bound at a unit argument. In the proof of (6) only $q/(dr)=1$ can then contribute, using the conductor of the product. In the ternary case take the trivial bound $q$. In either case the bound is $q^{(d-1)/2}$.
+
+Group the moduli into dyadic ranges $Q\le q<2Q$ and similarly let $T$ be the dyadic range of $\max(1,\max_i |t_i|)$. For fixed primitive characters with conductors $r_i$, put $r_*=\operatorname{lcm}_i r_i$. Each character has just one lift at each multiple of its conductor. Summing the bounds from (5) and the numerator estimate over this range of $q$ costs, in addition to the product of the measures,
+\begin{equation*}
+\fitformula{.90\linewidth}{
+\ll Q^{-(d+1)/2+.005d}\frac{Q}{r_*}\prod_i\sqrt{r_i}
+                  \ll Q^{-1/2+.005d}.
+}\tag{10}
+\end{equation*}
+Indeed $r_*\le 2Q$ whenever there is a contributing modulus, and $\prod_i\sqrt{r_i}\le r_*^{d/2}$. Thus the repetition of a character at multiples of its conductor is accounted for even in the terms where the summand is not a unit modulo $q$.
+
+By (9), (10) and (2), the resulting contribution to (8) after summing all primitive characters and all arcs in these two dyadic ranges, in units of $1/X$, is at most
+\begin{equation*}
+\fitformula{.90\linewidth}{
+O\big(Q^{-1/2+.005d} T^{-1/2}
+                          (2\max(Q,T))^{.03d}\big).
+}\tag{11}
+\end{equation*}
+In (2) one may cap the height and conductor at the truncation limits in the last dyadic block. This bound is summable over both dyadic parameters. Consequently it suffices to take limits at fixed modulus and bounded height. This argument uses the cancellation in a single \textbf{joint} integral over the arc, including the binary case.
+
+At fixed modulus and bounded height only the principal characters remain up to $o(1)$ by (2), (5) and the vanishing statement following (2). Use (3), (7) and the uniform convergence of $\mathcal K_z$ there. We obtain
+\begin{equation*}
+\fitformula{.90\linewidth}{
+X\int_{\mathbb R/\mathbb Z}\mathfrak M(\theta)e(-n\theta)
+                      \prod_i F_{c_i}(\theta)\,d\theta
+    =(2\pi v_0)^{-d/2} J(z)\,\mathfrak S(n)+o(1),
+}\tag{12}
+\end{equation*}
+uniformly in the targets and allowed deletions. Here
+\begin{equation*}
+\fitformula{\linewidth}{
+\mathfrak S(n)=\sum_{q=1}^\infty
+             c_q(-n)\prod_i\frac{c_q(c_i)}{\varphi(q)} .
+}
+\end{equation*}
+For the binary limit at fixed $q$ we can equivalently replace $c_q(-n)$ by $\mu(q)$ (Möbius function), because $n$ is a prime tending to infinity. Extending back to all $q$ in the displayed formula costs $o(1)$: the Euler factor at $n$ differs from the replacement by $O(1/n)$. For the ternary sum the convergence is uniform by the bound $|c_q(-n)|\le q$ and squarefree support.
+
+For both series the Euler factor at two is $2$, by the indicated parity of $n$ and the $c_i$. At an odd prime $l$ the factor is
+\begin{equation*}
+\fitformula{\linewidth}{
+1+\frac{(-1)^d c_l(n)}{(l-1)^d}.
+}
+\end{equation*}
+For $d=2$ and $l\ne n$, $c_l(n)=-1$, and the factor at $n$ is greater than one. For $d=3$ use $|c_l(n)|\le l-1$. Thus in both cases $\mathfrak S(n)$ has a uniform positive lower bound. In particular the real part of the left side of (12) is bounded below by a fixed positive constant.
+
+\subhead{6. Minor arcs and exceptions}
+
+On the support of $1-\mathfrak M$ we have
+\begin{equation*}
+\fitformula{.90\linewidth}{
+|F_c(\theta)|\ll X^{-\nu/3}
+                                     \qquad(c=1,2).
+}\tag{13}
+\end{equation*}
+Indeed Dirichlet approximation to $\theta$ with denominator bound $\lceil2X/D\rceil$ gives a reduced approximation $a/q$ of error at most $1/q^2$ with $D<q\le\lceil2X/D\rceil$, by the definition of the major arcs. The corresponding approximation to $c\theta$ has reduced denominator $q'\asymp q$ and error at most $2/(q')^2$.
+
+Split the product into its two halves from \S{}1. Smooth Mellin inversion of $\Phi$ has bounded absolute integral and separates the two factors. Each resulting sum apart from $\sqrt{k}$ has the form
+\begin{equation*}
+\fitformula{\linewidth}{
+\sum_{u\le U,v\le V} a_u b_v e(c\theta u v),
+          \quad U,V\le X^{1/2+o(1)},\quad
+          |a_u|,|b_v|\le X^{-1/2+1/(2K)+o(1)}.
+}
+\end{equation*}
+Taking the coefficient bounds out, the remaining unit-bounded sum has squared modulus at most
+\begin{equation*}
+\fitformula{\linewidth}{
+\ll U V\left(U+\sum_{1\le j\le V}\min(U,\|jc\theta\|^{-1})\right)
+ \ll U V\big(U+(1+V/q')(U+q'\log(2q'))\big).
+}
+\end{equation*}
+The first bound is Cauchy--Schwarz and the geometric sum estimate. For the second split into intervals of length at most $q'/5$, where the phases have circular separation at least $1/(2q')$. This proves (13) since $1/K<\nu/6$.
+
+By Parseval and (1), $\int |F_c|^2\le X^{-1+1/K+o(1)}$. Thus the ternary integral with $1-\mathfrak M$ instead of $\mathfrak M$ is $o(1/X)$ uniformly by (13) and Cauchy--Schwarz. In the binary case
+\begin{equation*}
+\fitformula{\linewidth}{
+\int |(1-\mathfrak M) F_1 F_2|^2
+                            \ll X^{-1-2\nu/3+1/K+o(1)} .
+}
+\end{equation*}
+Hence the minor contribution at integer frequencies has modulus smaller than half the positive lower bound from (12) divided by $X$, outside $O(X^{1-\nu/4})$ integers, by Bessel's inequality. This controls the exceptions among primes as claimed. The full integral is the weighted count of the required representations, bounded below by a positive constant times $1/X$ for the successful targets. Each tuple of products has weight at most $X^{-d+d/K+o(1)}$ by (1). This proves the theorem. $\square$
+
+\piece{IV}{From a full sign polynomial to an amicable pair, with polynomial overhead}
+\textbf{Theorem.} Suppose $A(z)$ is a square real polynomial matrix of size $k=2^w$, with a full sign matrix at each coefficient $0,\ldots,a-1$ and no other coefficients, and
+\begin{equation*}
+\fitformula{\linewidth}{
+AA^*=kaI,\qquad A^*=A(z^{-1})^\top .
+}
+\end{equation*}
+There is an amicable pair of order
+\begin{equation*}
+\fitformula{\linewidth}{
+16 k^{11}(2a+1).
+}
+\end{equation*}
+Thus, for every positive odd $q$, an amicable pair exists at some order $2^e q$ with
+\begin{equation*}
+\fitformula{\linewidth}{
+e=O(1+\log^*q).
+}
+\end{equation*}
+By an amicable pair of order $n$ we mean a skew Hadamard matrix $I+S_0$ and a symmetric Hadamard matrix $W_0$ with $(I+S_0)W_0^\top=W_0(I+S_0)^\top$. Equivalently $S_0^\top=-S_0$, $S_0^2=-(n-1)I$, $W_0=W_0^\top$, $W_0^2=nI$, $S_0W_0+W_0S_0=0$, and both $I+S_0,W_0$ are sign matrices.
+
+\subsection*{Context}
+
+We use the nilpotent construction of \href{https://arxiv.org/pdf/2612.27940}{Verma, \S{}\S{}3.1--3.3, Table 3.1}. His tensor construction attaches distinct anticommuting matrices to individual complementary sequences. \href{https://doi.org/10.5281/zenodo.25424272}{Neul Siora VI, Theorem A} gives a symmetric construction directly from a two-coloured packet, at order $8k(2a+1)$. The key here is a disjoint array of four scaled partial isometries that encodes one \textbf{pair of row and column bits}. Tensoring these arrays passes the full matrix multiplication identity through to a skew-compatible polynomial. We need only a single nilpotent factor after that step. This allows $O(\log k)$ extra powers of two for the pair and does not need the two colours once the sign polynomial is given.
+
+\subhead{1. Two finite inputs}
+
+Use the explicit sign arrays of the integer certificate (see \texttt{checks/amicable\_seed.py}). All identities in this section are finite integer equalities checked there. Lower case letters below normalize matrices to simplify norm bookkeeping.
+
+\par\noindent\hangindent=1.5em\makebox[1.5em][l]{\(\bullet\)}In dimension 16 use Verma's matrices $U,P,C,F$. The skew matrix $U$ has zero diagonal, signs elsewhere and $U^2=-15I$. The matrices $P,C,F$ have sign entries. Put $p=P/4$, $c=C/4$, $\phi=F/\sqrt{32}$. Then $p,c$ are commuting symmetric orthogonal matrices. Each of $p,c,\phi$ anticommutes with $U$. Also $p\phi=\phi p$, $c\phi=-\phi c$, and
+\begin{equation*}
+\fitformula{.90\linewidth}{
+\phi^2=0,\qquad
+ \phi\phi^\top=\Pi_0=(I-pc)/2,\qquad
+ \phi^\top\phi=\Pi_1=(I+pc)/2 .
+}\tag{1}
+\end{equation*}
+The \textbf{separate} projection formulas in (1) matter. They can be checked as $FF^\top=16I-PC$, $F^\top F=16I+PC$.
+\par\noindent\hangindent=1.5em\makebox[1.5em][l]{\(\bullet\)}In dimension eight take $V,B,H,S$ in the certificate. Here $V$ is skew with signs off the diagonal and $V^2=-7I$. The sign matrices $B,H,S$, normalized to $b=B/\sqrt8$, $h=H/\sqrt8$, $s=S/\sqrt8$, are orthogonal and anticommute with $V$. The matrix $b$ is symmetric and anticommutes with both $h,s$. Moreover
+\begin{equation*}
+\fitformula{.90\linewidth}{
+hs^\top=-sh^\top.
+}\tag{2}
+\end{equation*}
+For reproducibility these last four matrices are given by their rows below, in order $V,B,H,S$, with dots for zeros.
+
+
+\begin{verbatim}
+.+++++++  -++-++-+  ++-++-+-  ---+++--
+-.-+-+-+  +++-+-+-  +-++++--  --+-++++
+-+.--++-  ++---+++  ---+-++-  -++--+--
+--+.--++  ----+-++  ----+---  +----+-+
+-+++.---  ++-++--+  +-+---+-  ++--+++-
+---++.+-  +-+----+  ++---+--  ++++++-+
+-+--+-.+  -+++--++  -++-+++-  -+--+--+
+--+-++-.  +-++++++  +---++++  -+-+-+++
+\end{verbatim}
+
+
+
+One way to find the order-eight data is to fix $V$, solve the linear system of symmetric matrices anticommuting with it, enumerate signs in free coordinates and retain Hadamard matrices $B$. For a selected $B$, repeat with the two anticommutation equations for unknown sign matrices and seek a pair satisfying (2). Only the displayed witness is needed.
+
+\subhead{2. Four disjoint operators}
+
+First define four matrices of order 16:
+\begin{equation*}
+\fitformula{\linewidth}{
+L_{00}=p\Pi_0,\quad L_{11}=p\Pi_1,\quad
+ L_{01}=\phi,\quad L_{10}=\phi^\top .
+}
+\end{equation*}
+Each commutes with $p$ and anticommutes with $U$. Their initial projections are $\Pi_j$ and final projections $\Pi_i$ for $L_{ij}$. They satisfy
+\begin{equation*}
+\fitformula{.90\linewidth}{
+L_{ij} L_{uv}^\top=\delta_{jv}E_{iu},\qquad
+       E_{00}+E_{11}=I,
+}\tag{3}
+\end{equation*}
+where $E_{ii}=\Pi_i$, $E_{01}=p\phi$, $E_{10}=E_{01}^\top$. This follows directly from (1) and commutation with $p$. The diagonal pair $(p-c)/2,(p+c)/2$ has disjoint supports covering the square with entries of magnitude $1/4$. The other two matrices have full support with entries of magnitude $1/\sqrt{32}$.
+
+To put the four operators on disjoint supports while retaining (3), take
+\begin{equation*}
+\fitformula{\linewidth}{
+X=\phi+\phi^\top,\qquad Y=\phi-\phi^\top,\qquad
+ D_0=X\otimes h,\qquad D_+=Y\otimes(h+s)/\sqrt2,\qquad
+ D_-=Y\otimes(h-s)/\sqrt2.
+}
+\end{equation*}
+The matrices $X,Y$ are orthogonal by (1), symmetric and skew respectively, and $XY=-YX$. They have disjoint supports partitioning the square with nonzero magnitudes $1/\sqrt8$. All three $D$ matrices are orthogonal by (2). They partition the square of order 128, with nonzero magnitudes $1/8,1/\sqrt{32},1/\sqrt{32}$ respectively. Crucially,
+\begin{equation*}
+\fitformula{.90\linewidth}{
+D_-=D_0D_+^\top D_0,
+}\tag{4}
+\end{equation*}
+since $XY^\top X=Y$ and $hs^\top h=-s$.
+
+Set $d=16\cdot16\cdot8=2048$. Form
+\begin{equation*}
+\fitformula{\linewidth}{
+M_{ij}=L_{ij}\otimes D_{ij},\qquad
+ D_{00}=D_{11}=D_0,\quad D_{01}=D_+,\quad D_{10}=D_-.
+}
+\end{equation*}
+Their supports partition the square of order $d$ and their nonzero entries all have magnitude $1/32$. By (3)--(4),
+\begin{equation*}
+\fitformula{.90\linewidth}{
+M_{ij}M_{uv}^\top=\delta_{jv} G_{iu},\qquad
+                    G_{00}+G_{11}=I_d.
+}\tag{5}
+\end{equation*}
+Indeed $D_{ij}D_{uj}^\top$ is independent of $j$. In particular for $i=0,u=1$ this says $D_0D_-^\top=D_+D_0^\top$.
+
+The same matrices have the two required symmetries. In unnormalized sign conventions put
+\begin{equation*}
+\fitformula{\linewidth}{
+Q=U\otimes I\otimes I+P\otimes U\otimes I+P\otimes P\otimes V,
+ \qquad R=P\otimes C\otimes B.
+}
+\end{equation*}
+Here $Q$ is skew with signs off the diagonal, as only the summand corresponding to the last differing coordinate survives. The summands anticommute, so $Q^2=-(15+16\cdot15+16^2\cdot7)I=-(d-1)I$. Also $R$ is a symmetric Hadamard matrix, $QR=-RQ$. For all four matrices,
+\begin{equation*}
+\fitformula{.90\linewidth}{
+Q M_{ij}=-M_{ij}Q,\qquad
+                         R M_{ij}=M_{ij} R.
+}\tag{6}
+\end{equation*}
+For the first assertion each local factor of $M_{ij}$ anticommutes with the corresponding skew input and the first two commute with $P$. For the second, the first factor commutes with $P$, the second anticommutes with $C$, and the third anticommutes with $B$. This is why the middle factor of $R$ uses $C$.
+
+\subhead{3. Lifting all matrix indices}
+
+Index $A$ by binary strings $\alpha,\beta$ of length $w$. Put $D=d^w$ and
+\begin{equation*}
+\fitformula{\linewidth}{
+T(z)=32^w\sum_{\alpha,\beta} A_{\alpha\beta}(z)
+                       \bigotimes_{i=1}^w M_{\alpha_i\beta_i}.
+}
+\end{equation*}
+Disjointness makes each of its $a$ coefficients a sign matrix. By (5),
+\begin{equation*}
+\fitformula{\linewidth}{
+T T^*=32^{2w}\sum_{\alpha,\gamma}
+        (AA^*)_{\alpha\gamma}\bigotimes_{i=1}^w G_{\alpha_i\gamma_i}
+       =32^{2w}ka I_D=Da I_D .
+}
+\end{equation*}
+Since $T$ is square, also $T^*T=DaI$. In the same space set
+\begin{equation*}
+\fitformula{\linewidth}{
+Q_w=\sum_{i=1}^w R^{\otimes(i-1)}\otimes Q\otimes I^{\otimes(w-i)},
+ \qquad R_w=R^{\otimes w}.
+}
+\end{equation*}
+All empty tensor products are one and an empty sum is zero. As before $Q_w$ is skew with signs off the diagonal and square $-(D-1)I$, since the summands anticommute and $(d-1)\sum_{i=1}^w d^{i-1}=D-1$. Also $R_w$ is a symmetric Hadamard matrix anticommuting with $Q_w$. By (6),
+\begin{equation*}
+\fitformula{.90\linewidth}{
+Q_w T=-T Q_w,\qquad R_w T=T R_w.
+}\tag{7}
+\end{equation*}
+
+\subhead{4. Closing the odd cycle}
+
+Put $m=16D$ and
+\begin{equation*}
+\fitformula{\linewidth}{
+N=Q_w\otimes I_{16}+R_w\otimes U,\qquad
+ E=R_w\otimes C,\qquad Z(z)=zT(z)\otimes F .
+}
+\end{equation*}
+Then $N$ is skew with signs off the diagonal and square $-(m-1)I$, $E$ is symmetric Hadamard of order $m$, and $NE=-EN$. Equations (1) and (7) give
+\begin{equation*}
+\fitformula{\linewidth}{
+NZ=-ZN,\quad EZ=-ZE,\quad Z^2=0,\quad
+              ZZ^*+Z^*Z=2maI .
+}
+\end{equation*}
+Both anticommutation equations also hold for $Z^*$. On the cycle of order $q=2a+1$ put
+\begin{equation*}
+\fitformula{\linewidth}{
+S_0=N+Z-Z^*,\qquad W_0=E+Z+Z^* .
+}
+\end{equation*}
+Substitute the cyclic shift for $z$, so $*$ becomes transpose. The constant, positive and negative powers occupy disjoint positions covering the cycle. This gives signs for $I+S_0,W_0$, with $S_0$ skew and $W_0$ symmetric. Squaring gives $S_0^2=-(mq-1)I$ and $W_0^2=mqI$. The anticommutator vanishes since $(Z-Z^*)(Z+Z^*)+(Z+Z^*)(Z-Z^*)=2(Z^2-(Z^*)^2)=0$ and the other terms cancel separately. This proves the pair construction.
+
+For any odd $q>1$ take $a=(q-1)/2$ and use the \hyperref[part:I]{exact packet theorem (Part I)}. Multiplying the packet on the right by separate Walsh matrices on the two colour classes produces $A$ as in the hypothesis. Thus $e=4+11w=O(1+\log^*q)$. At $q=1$ use the elementary order-two pair. All larger exponents are also possible by the product of amicable pairs, for example \href{https://arxiv.org/pdf/2612.27940}{Verma, Lemma 2.1}. In particular the gap bound $2^{O(\log^* x)}$ holds even for orders admitting an amicable pair. This construction makes no assertion at exponent two. $\square$
+
+\piece{V}{A base-two iterated-log bound with no Riemann hypothesis}
+\textbf{Cross-reference.} \href{https://doi.org/10.5281/zenodo.25424272}{Neul Siora II, Theorem A} already states this bound by essentially the same method, as found in a later literature check. See \hyperref[part:I]{Linear iterated log (Part I)} for the stronger bound obtained by passing to composite factors.
+
+\textbf{Theorem.} There is an absolute $C$ such that every positive odd $q$ admits a real Hadamard matrix of order $2^e q$ with
+\begin{equation*}
+\fitformula{\linewidth}{
+e\le C\,2^{\log^* q}.
+}
+\end{equation*}
+Here the iterated logarithm is to base two, stopping at two. In fact every positive integer $q$ has an exact packet of length $q$ and log-width at most $C\,2^{\log^* q}$. In particular for every sufficiently large $x$ there is a Hadamard order in $(x,x+2^{O(2^{\log^* x})}]$.
+
+\href{https://hexagonmath.org/pdf/2612.00445v3}{Kolpakov} gave the rate with base three using smooth summands. \href{https://hexagonmath.org/pdf/2612.00583v1}{Kline} derived the base-two rate assuming Dirichlet GRH, by using binary representations below the root and filtering prime factors. We use those packet operations, the same distinction between the root and the primes, and Kolpakov's recovery of the exact length. The change is \hyperref[part:III]{an unconditional representation theorem (Part III)} with a single scale of prime factors throughout each split. In particular the exceptional set can be managed by induction with a \textbf{fixed} smoothness exponent and a \textbf{fixed} threshold on its density. No claim about the status of any proof of GRH is needed.
+
+\subhead{1. Packet rules}
+
+Use base-two logarithms in this note except in the definitions of the real parameters $k,Y$ from Prime Products. Recall the precise form of the rules from Kolpakov, Lemmas 4 and 5. A packet of length $n$ and log-width $w$ is a real polynomial matrix $V(z)=\sum_{i=0}^{n-1}V_i z^i$ of order $2^w$ with
+\begin{equation*}
+\fitformula{\linewidth}{
+V^* V=2n I,\qquad V^*(z)=V(z^{-1})^\top .
+}
+\end{equation*}
+There is a common balanced two-colouring of the indices. In each coefficient every row and column contains one sign in each colour, with all other entries zero. Length one at log-width one is available, and direct sums raise the log-width freely. Two packets of lengths $a,b$ and log-widths $w_1,w_2$ give packets of
+\begin{equation*}
+\fitformula{.90\linewidth}{
+\begin{array}{c|c}
+ \text{length}&\text{log-width}\\ \hline
+      2ab&\max(w_1,w_2)\\
+      2a+b&w_1+w_2+1.
+ \end{array}
+}\tag{1}
+\end{equation*}
+The first rule uses the product with an intermediate delay determined by colour. The second places a doubled first packet around the second, using reversal and separate tensor factors in the two-by-two array. In particular lengths can be doubled for free, and all fixed lengths have finite cost by adding two repeatedly. A packet gives a Hadamard matrix of order $2^w n$: multiply on the right by separate Walsh matrices on the two colours to make every coefficient a sign matrix, and substitute the cyclic shift of order $n$ for $z$. The Gram identity gives orthogonality and the disjoint powers of the shift give signs.
+
+\subhead{2. Induction for prime inputs}
+
+Define
+\begin{equation*}
+\fitformula{\linewidth}{
+E(m)=\max(0,\lfloor(\log m)/16\rfloor-2).
+}
+\end{equation*}
+We first allow a packet for $m$ to have length $2^e m$ for $0\le e\le E(m)$. Denote log-width \textbf{plus one} by cost. Then multiplication takes the maximum of the costs, and the second operation in (1) adds them.
+
+Partition the positive integers above a sufficiently large fixed power of two into dyadic intervals $(X/2,X]$. All smaller primes are declared good and given exact packets. Inductively, for the current interval take $k,Y$ from Prime Products at $X$, and delete all previously declared bad primes from $[Y,2Y]$. We have $2Y<X/2$ for sufficiently large $X$. Declare a prime in the current interval good when it is $u+2v$ with each summand product $u,v$ of $k$ remaining primes. Assign the others to the bad set.
+
+This induction always meets the deletion hypothesis. In every previously processed block with upper endpoint $T$ the number declared bad is at most $C_1 T^{1-1/4000}$, with the same absolute $C_1$ by the uniform binary theorem. The interval $[Y,2Y]$ is covered by at most three such blocks of scale $O(Y)$, allowing the all-good base range. Hence its number of deletions is $O(Y^{1-1/4000})\le Y/(\log Y)^2$ once the initial threshold is sufficiently large. This proves the claim by induction. The ternary theorem with these very same deletions now applies to \textbf{every} integer in the current interval.
+
+For a product $u=p_1\cdots p_k$ used in these representations all $p_i$ are good. Make the initial threshold large enough that $p_i\ge 2^{64}$ and $k\ge 3$ in every non-base step. By (1) the product of the packets has cost at most the maximum cost among the inputs and length $2^f u$ with
+\begin{equation*}
+\fitformula{\linewidth}{
+f\le k-1+\sum_i E(p_i)
+             \le\lfloor(\log u)/16\rfloor-k-1
+             \le E(m)-1 ,
+}
+\end{equation*}
+where $m$ is the integer being represented, since $u\le m$. For $m=u+2v$ double to the common excess $E(m)$ before the second operation in (1). This gives $2^{E(m)}m$ at cost at most twice the maximum cost among the prime inputs. For a ternary representation $m=u+v+c w$, use
+\begin{equation*}
+\fitformula{\linewidth}{
+2^{E(m)}m
+          =2\cdot 2^{E(m)-1}u+
+             \big(2\cdot 2^{E(m)-1}v + 2^{E(m)}c w\big).
+}
+\end{equation*}
+Here $c=1$ or $2$, so the cost is at most three times the maximum cost among the prime inputs.
+
+Every step from a $t$-bit target has child bit lengths at most $B(t)=\lceil C_2\log(2t)\rceil$ for an absolute $C_2$, since $2Y\ll (\log X)^K$ with fixed $K$. Along a path apply a factor of three in the cost bound at most once, followed by factors of two throughout the prime steps. With $t_0=t$ and $t_{i+1}=B(t_i)$ until a fixed large terminal range, the depth $D(t)$ is at most $\log^*t+O(1)$. Indeed for $C_3>2C_2+2$ we have $B(C_3 y)\le C_3\log y$ for large $y$. Compare successively to $C_3$ times the iterated logarithms and enlarge the terminal range if necessary. Thus the least common log-width $W(t)$ for all positive $m<2^t$ with the allowed excess satisfies
+\begin{equation*}
+\fitformula{.90\linewidth}{
+W(t)\ll 2^{D(t)} .
+}\tag{2}
+\end{equation*}
+
+\subhead{3. Exact lengths}
+
+For clarity we give the recovery argument of Kolpakov \S{}4 so the role of the excess is explicit. For odd $h<2^t$ of $s\ge8$ bits let $R$ be the largest power of two at most $s/4$. Starting at $P=1$, repeat for $a=1,2,4,\ldots,R/2$. Given $P\equiv h\bmod 2^a$, take the least positive residue $z$ of $hP^{-1}$ modulo $2^{2a}$ and replace $P$ by $Pz$. If $z\ne1$, write $z=1+2^j u$ with $a\le j<2a$ and $u<2^a$ odd. Since $E(u)\le j-1$, (1) constructs $z$ exactly at log-width $\le W(t)+2$ by inserting the length $2^{j-1}u$ around a singleton. The final product has
+\begin{equation*}
+\fitformula{\linewidth}{
+P\equiv h\bmod 2^R,\quad \log P<2R\le s/2 ,
+}
+\end{equation*}
+and (1) gives a packet for $2^e P$ with $0\le e\le\log R$ at the same common log-width. Take the singleton for the empty list. Now $m=(h-P)/2^R$ is positive and $E(m)\le R-1$ since $s<8R$. Double its packet to length $2^{e+R-1}m$ and insert around $2^eP$. This gives $2^e h$ at log-width at most $2W(t)+3$ with $e\le\lceil\log t\rceil$. For $s<8$ the conclusion follows from $E(h)=0$.
+
+Let $F(t)$ be the least common log-width with no excess. For an odd target $q<2^t$ take its least positive residue $b$ modulo $2^{1+\lceil\log t\rceil}$. It has an exact packet at log-width $\le F(B(t))$. Unless $q=b$, write $q-b=2^a h$ with $h$ odd. The preceding step supplies the length $2^e h$ with $e\le a-1$, so (1) gives $q$ exactly. Even targets follow by doubling. Consequently
+\begin{equation*}
+\fitformula{\linewidth}{
+F(t)\le F(B(t))+2W(t)+4 .
+}
+\end{equation*}
+Summing along the same chain and using (2) yields $F(t)\ll 2^{D(t)}$ by geometric summation. This proves the theorem by taking $t=1+\lfloor\log q\rfloor$. The interval assertion follows by taking the first multiple of a sufficiently large common power of two above $x$ and using the bound for its odd part. $\square$
+
+This is an unbounded function of the odd part. It gives no order-four-times-odd theorem and no full matrix at a particular unresolved order.
+\par\bigskip\noindent{\large\bfseries\color{ink} Sources and further reading}\par
+\par\noindent{\small A. Kolpakov, Hadamard orders in short intervals, v3.\quad \url{https://hexagonmath.org/pdf/2612.00445v3}}
+\par\noindent{\small J. Kline, A base-two iterated-logarithm bound for Hadamard orders, v1.\quad \url{https://hexagonmath.org/pdf/2612.00583v1}}
+\par\noindent{\small Neul Siora I--VI, Advances toward the Hadamard conjecture, collected papers.\quad \url{https://doi.org/10.5281/zenodo.25424272}}
+\par\noindent{\small Conrey, Iwaniec and Soundararajan, Asymptotic large sieve, (1.6).\quad \url{https://aimath.org/~kaur/publications/u14.pdf}}
+\par\noindent{\small H. Verma, Skew and symmetric Hadamard matrices with a prescribed odd part.\quad \url{https://arxiv.org/pdf/2612.27940}}
+\end{document}
