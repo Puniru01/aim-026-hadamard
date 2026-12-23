@@ -1,0 +1,10 @@
+Python 3.12.16
+python -B lines/check.py
+
+q=3 n=156 theta=1+i shift_count=36 full=True
+q=11 n=1948 theta=3+i shift_count=484 full=True
+q=19 n=5788 theta=3+i shift_count=1444 full=False
+q=43 n=29596 theta=2+i shift_count=7396 full=False
+q=59 n=55708 theta=3+i shift_count=13924 full=False
+q=67 n=71836 theta=2+i shift_count=17956 full=False
+q=347 n=1926556 theta=4+i shift_count=1396 full=False

@@ -1,0 +1,5 @@
+Python 3.12.16
+Run in lines/
+python -B -c "import check; check.verify(19, full=True)"
+
+q=19 n=5788 theta=3+i shift_count=1444 full=True

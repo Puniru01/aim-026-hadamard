@@ -1,0 +1,190 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs,graphicx,xcolor,fancyhdr}
+\usepackage[left=25mm,right=25mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{23,54,89}
+\definecolor{accent}{RGB}{12,96,101}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=accent,citecolor=ink,pdfauthor={Puniru},bookmarksnumbered=true}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}\sffamily Puniru\quad / \quad Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily C\quad / \quad v1.0}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{1em}\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{4em}\tolerance=1600
+\clubpenalty=8000\widowpenalty=8000\displaywidowpenalty=8000
+\raggedbottom
+\newsavebox{\formula}
+\newcommand{\fitformula}[2]{\sbox{\formula}{$\displaystyle #2$}\ifdim\wd\formula>#1\typeout{WIDE FORMULA \the\wd\formula\space at \the\inputlineno}\resizebox{#1}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\newcommand{\piece}[2]{\clearpage\phantomsection\label{part:#1}\pdfbookmark[1]{Part #1. #2}{piece:#1}\noindent{\color{accent}\sffamily\bfseries PART #1}\par\nobreak\noindent{\color{ink}\Large\bfseries #2\par}\medskip}
+\newcommand{\subhead}[1]{\section*{\color{ink}#1}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH NOTE \quad / \quad C \quad / \quad 23 DECEMBER 2026}\par
+\vspace{8pt}\noindent{\color{ink}\LARGE\bfseries Joint support of Paley conference matrices over cubic and quintic extensions\par}\vspace{5pt}
+\noindent Puniru \hfill \textit{Working paper, version 1.0}\par
+\vspace{7pt}\hrule\vspace{8pt}
+\noindent\textbf{Abstract.} For the projective quadratic-character conference matrix $C$ over $\mathbb F_q$, we study the smallest union of the supports of $w$ and $Cw$ over nonzero complex vectors $w$. For $q=p^3$ and $p^5$ with $p$ an odd prime, we obtain a lower bound of order $q$ by extracting a divided Hasse coefficient before reduction modulo $p$.
+\par\noindent\textbf{Reading guide.} The matrix includes the point at infinity. The last step concerns eigenfunctions on the finite points. Applications to particular repair problems require additional hypotheses and are outside this note.
+\par\medskip
+\noindent\hyperref[part:I]{I.\enspace A divided Hasse coefficient and linear support over cubic and quintic fields}\hfill\pageref{part:I}\par
+\vfill
+\noindent{\small\textbf{Status.} This AI-assisted manuscript is circulated for scrutiny. It has not undergone external peer review or formal verification. References to sections and equation numbers are local to each part unless a different part is specified. Source comparisons and the scope of the checks accompany the manuscript.}
+\piece{I}{A divided Hasse coefficient and linear support over cubic and quintic fields}
+Let $p$ be any odd prime, $d$ odd, $q=p^d$, and $\chi$ the quadratic character of $\mathbb F_q$ extended by zero. Use $\mathcal X=\mathbb P^1(\mathbb F_q)$, represented by $(x,1)$ and $(1,0)$, and the matrix
+\begin{equation*}
+\fitformula{\linewidth}{
+C_{xy}=\chi(\det(x,y)),\qquad CC^\top=qI,\qquad C^\top=\chi(-1)C.
+}
+\end{equation*}
+Here $\det(x,y)$ uses the representatives. Orthogonality for distinct rows follows by summing the nontrivial character on the ratio of the two independent linear forms.
+
+\textbf{Theorem.} For $d=3,5$, as $p$ runs through odd primes,
+\begin{equation*}
+\fitformula{\linewidth}{
+\min_{0\ne w\in\mathbb C^{\mathcal X}}
+           |\operatorname{supp} w\cup\operatorname{supp} Cw|
+                          \gg_d p^d .
+}
+\end{equation*}
+Consequently every nonzero eigenfunction of the Paley graph (or Paley tournament if $q\equiv3\bmod4$) has support $\gg_d q$.
+
+The proof also gives this bound in any fixed odd degree $d\ge3$ when the small-window primitive pair below has $\beta\le2$, or more generally when the first residue sample has gradient rank at most one through some fixed positive fraction of $p$. Taking a coefficient \textbf{before reduction modulo $p$} absorbs all carry corrections.
+
+\subhead{1. Digit moments}
+
+Suppose along a sequence with $p\to\infty$ there is a joint window of size $s=o(q)$. The space of vectors supported in the window and with image supported there is nonzero, defined over $\mathbb Q$, and $C$-invariant. Choose an integral vector $w$ in it primitive at $p$. Modulo $p$ its image is the restriction of the binary form
+$\sum_y w_y\det(X,y)^{(q-1)/2}$. Since the zero set outside the window has more than $(q-1)/2$ points, this form vanishes identically. Thus $p\mid Cw$. Writing $Cw=p^\beta v$ with $v$ integral primitive at $p$, we have $Cv=\chi(-1)p^{d-\beta}w$ and the same argument gives $\beta<d$. Interchanging the two with a sign if necessary gives
+\begin{equation*}
+\fitformula{\linewidth}{
+Cw=p^\beta v,\qquad 1\le\beta\le(d-1)/2 .
+}
+\end{equation*}
+We may arrange that $0,\infty$ are outside the window by a projective transformation. The change of representatives gives a diagonal sign change and the determinant contributes an overall sign, so these relations persist. On the affine chart write $P_x=(x_i)_{i=0}^{d-1}=(x^{p^i})_i$ with indices cyclic. Set
+\begin{equation*}
+\fitformula{\linewidth}{
+S_j=\{P_x:p^j\nmid v_x\},\qquad S=S_1 .
+}
+\end{equation*}
+In particular $S$ is nonempty. Use the Teichmüller lift $[x]$ to the unramified ring of integers, enlarging the finite residue field to accommodate arbitrary finite lists of coefficients over $k=\overline{\mathbb F}_p$.
+
+If $0\le e\le q-2$ has $L>\beta$ digits at most $u-1$, where $u=(p-1)/2$, then
+\begin{equation*}
+\fitformula{.90\linewidth}{
+\sum_{x\ne0}v_x[x]^e\equiv0\bmod p^{L-\beta}.
+}\tag{1}
+\end{equation*}
+At $e=0$ use the infinity entry of $Cv$. Otherwise multiply $Cw=p^\beta v$ by $[x]^e$ and sum over nonzero finite $x$. For $m=(q-1)/2$, use
+\begin{equation*}
+\fitformula{\linewidth}{
+\chi(x-y)\equiv ([x]-[y])^{mp^{d-1}}\bmod p^d,
+}
+\end{equation*}
+since a principal unit raised to $p^{d-1}$ is one modulo $p^d$. Nonzero columns in the window have $y\ne0,\infty$. A contributing binomial term has indices $i+j=mp^{d-1}$ with $i\equiv -e$, $j\equiv m+e\bmod(q-1)$ by the sum over roots of unity. Here $e\ne m$ since it has a low digit. Folding positive indices cyclically cannot increase their base-$p$ digit sum $\sigma$. The sum of digits for $i$ is thus at least $d(p-1)-\sigma(e)$. In adding $m$ to $e$ cyclically, one carry at most goes into each position and no carry goes out of any of the $L$ low ones. Indeed the usual addition with initial carry zero or one has a choice with final carry equal to the initial one by monotonicity, and $m+e$ is not zero modulo $q-1$. Consequently
+\begin{equation*}
+\fitformula{\linewidth}{
+\sigma(j)\ge \sigma(m)+\sigma(e)-(d-L)(p-1).
+}
+\end{equation*}
+The factorial valuation formula gives at least $L$ powers of $p$ in the binomial coefficient. Division by $p^\beta$ gives (1).
+
+\subhead{2. Integral Hasse-coefficient obstruction}
+
+\textbf{Lemma.} For all sufficiently large $p$ in this sequence, every polynomial $F$ over $k$ of degree at most $p/(100d^2)$ vanishing on $S_{\beta+1}$ has zero gradient at every point of $S$.
+
+Suppose a gradient is nonzero at $z\in S$. Cyclically shifting the variables forward one position while applying Frobenius to the coefficients preserves the vanishing ideal of each sample and shifts the gradient at $z$ with the same field automorphism. Taking a general linear combination we may assume all $\lambda_i=\partial_iF(z)$ are nonzero. Lift the polynomial coefficientwise, preserving degree.
+
+Designate $2\beta+1$ positions as low. Set $\epsilon=1/(8d)$, $b=(\beta+1)p-1$. Choose integers $a_i\ge0$ such that
+\begin{equation*}
+\fitformula{\linewidth}{
+\sum a_i=d(p-1)-b,\qquad
+ a_i\le\begin{cases}
+         (1/2-\epsilon)p & i+1\text{ low},\\
+         (1-\epsilon)p & \text{otherwise}.
+       \end{cases}
+}
+\end{equation*}
+The sum of the caps exceeds the required total by $3p/8+O_d(1)$. Form the integral polynomial
+\begin{equation*}
+\fitformula{\linewidth}{
+B(Y)=\left(1-\prod_i(Y_i-[z_i])^{p-1}\right)
+            \widetilde F(Y)^b \prod_i(Y_i^p-Y_{i+1})^{a_i}.
+}
+\end{equation*}
+Define $T_B(x)=[Z^{(p-1)\mathbf 1}]B([P_x]+Z)$. We claim
+\begin{equation*}
+\fitformula{.90\linewidth}{
+\sum_{x\ne0}v_x T_B(x)\equiv0\bmod p^{\beta+1}.
+}\tag{2}
+\end{equation*}
+
+Indeed for a monomial $Y^n$ the coefficient function is zero if some $n_i<p-1$. Otherwise it equals
+\begin{equation*}
+\fitformula{\linewidth}{
+\prod_i \binom{n_i}{p-1} [x_i]^{n_i-(p-1)} .
+}
+\end{equation*}
+Write $n_i-(p-1)=p\mu_i+r_i$, $0\le r_i<p$. Each $r_i>0$ supplies a factor $p$ from its binomial coefficient, by reduction modulo $p$. Let $j$ count these indices. We need only consider $j\le\beta$. The partial degree bound
+$n_i\le pa_i+b\deg F+(p-1)+a_{i-1}$ implies $\mu_i\le a_i+\epsilon p/2$ for large $p$. The digit exponents of the remaining character before normalizing are $\mu_{i-1}+r_i$ since $[x_i]^p=[x_{i+1}]$. All are below $2p-2$ for large $p$. On cyclic normalization at most one carry enters any digit, so every designated low digit with $r_i=0$ stays below $u$. To see that normalization gives a representative below $q-1$, there is at least one such low digit and hence a break in the carry cycle. Starting just after that break determines all carries. There remain at least $2\beta+1-j$ low digits. Thus (1) supplies the other $\beta+1-j$ factors of $p$, proving (2).
+
+Now evaluate locally in the integral truncated ring modulo all $Z_i^p$. At $P_x\in S_{\beta+1}$ put $f(Z)=\widetilde F([P_x]+Z)$. Its constant is divisible by $p$, so $f^p$ is divisible by $p$ in this ring. After division and reduction, $f^p/p$ starts in degree at least $p$: terms using the constant together with any positive-degree terms have also the mixed multinomial factor $p$, and the pure constant is divisible by $p^p$. The degree-$p$ part is the reduction of $\ell^p/p$ with $\ell$ the integral linear term, the pure powers having been killed in the ring. Hence $f^b$ is divisible by $p^\beta$. Modulo $p$ the quotient starts in degree $b$, with homogeneous term given by the reduction of $\ell^b/p^\beta$.
+
+In the same ring the graph factors at $[P_x]+Z$ reduce to $-Z_{i+1}$. The sum of the indicated degrees is exactly $d(p-1)$, so only the constant of the first factor of $B$ contributes. Modulo $p$ this constant is one at $z$ and zero at every other graph point, since the product is the $(p-1)$st power of a nonzero norm there. For $P_x=z$ let $c_i=p-1-a_{i-1}$. The coefficient $T_B(x)/p^\beta$ reduces to
+\begin{equation*}
+\fitformula{\linewidth}{
+(-1)^{\sum a_i}\frac{b!}{p^\beta\prod c_i!}
+                                          \prod_i\lambda_i^{c_i}\ne0.
+}
+\end{equation*}
+This is a unit since $b<p^2$ and $\lfloor b/p\rfloor=\beta$. Outside $S_{\beta+1}$ the weight already supplies $p^{\beta+1}$. Thus the left side of (2) has valuation exactly $\beta$, a contradiction. This proves the lemma.
+
+In particular the first-derivative obstruction in the earlier Witt calculation is valid in its stated $S_{\beta+1}$ form. Replacing that sample by $S_\beta$ would still leave a term of valuation $\beta$ outside it and is not justified by this proof.
+
+\subhead{3. The primitive layer for $\beta\le2$}
+
+We prove that the gradients at any $z\in S$ of all polynomials through $S$ of degree $\le p/100$ have rank at most one. If the rank is at least two, choose three slots at which the coordinate functionals on this gradient space are pairwise nonproportional. Indeed the cyclic semilinear symmetry above shows none are zero and their parallel classes have equal size. There cannot be exactly two classes since $d$ is odd. Project the gradients to the three chosen slots. A general pair of rows there has all two-by-two minors nonzero, since each such minor is separately attainable. Choose equations producing such a pair.
+
+Group consecutive digits beginning at the three chosen slots, with lengths $g_i$ and $Q_i=p^{g_i}$, $i$ cyclic modulo three. Replace the slot at offset $j$ in group $i$ by $Y_i^{p^j}$. The two equations become $F_1,F_2$ through the projected sample of the graph $Y_i^{Q_i}=Y_{i+1}$. Their separate degrees are at most $Q_i/100$, and their projected gradients are the required ones at the projected point, still denoted $z$. The higher powers have derivative zero. By (1) the weights $\bar v$ annihilate every monomial of separate degrees at most $0.45 Q_i$ on this graph: the final digit of each group is then at most $u-1$ for large $p$, so $L\ge3>\beta$. This is independent of where the cyclic grouping starts.
+
+Take nonnegative $a_i$ summing to $p-1$, as equal as possible. Over $k$ form
+\begin{equation*}
+\fitformula{\linewidth}{
+D(Y)=\left(1-\prod_i(Y_i-z_i)^{Q_i-1}\right)
+        (F_1F_2)^{p-1}\prod_i(Y_i^{Q_i}-Y_{i+1})^{a_i}.
+}
+\end{equation*}
+The coefficient of $Z^{(p-1)\mathbf1}$ in $D(y+Z)$ for a projected sample point $y$ is zero except at $z$, by total degree at the sample and the telescoping product at the front. At $z$ it is nonzero. To see this take the two independent linear terms of the $F_i$ as the first two local coordinates. The third direction is their common kernel, on which all three original coordinate forms are nonzero by the minors. In the truncated ring the first two powers fix their exponents at $p-1$, and the graph factors give a nonzero multiple of the third coordinate to the power $p-1$. A linear change preserves the truncated ideal and its one-dimensional top component.
+
+By the binomial coefficient computation modulo $p$, this coefficient function is the $p$th power of a polynomial of separate degrees at most $\deg_{Y_i}D/p\le0.45Q_i$. Its root therefore separates $z$ in the allowed box, impossible by the nonzero weight there. This proves the rank claim.
+
+\subhead{4. From rank one to a linear bound}
+
+Suppose this primitive rank cap holds through degree $B=\lfloor c p\rfloor$ for some fixed $0<c<1$, regardless of $\beta$. Let $t$ be the first degree of a nonzero equation through $S$. Then $t=o(p)$ by dimension since $s=o(p^d)$. Let $T$ consist of points of $S$ where at least one equation of degree $\le2t$ through $S$ has nonzero gradient. This set is nonempty by differentiating a least-degree equation. Its first degree is still $t$. Otherwise choose a nonzero polynomial $Q$ of degree $<t$ through $T$. On the nonempty subset of $S$ with $Q\ne0$ a least-degree equation has degree at most $t$ and a nonzero gradient somewhere there. Multiplication by $Q$ gives the contradiction to the definition of $T$.
+
+Choose one equation $F$ of degree $\le2t$ through $S$ with nonzero gradient at every point of $T$ by generic linear combination. After a linear change of variables $\partial_1F$ is nonzero there. It vanishes on $S\setminus T$, so multiplying by it transfers the gradient rank cap to $T$ up to degree $B-2t$. Let $H_T(L)$ be the evaluation rank in degree $\le L$. For $L$ any sufficiently small fixed positive fraction of $p$, say $L\le B/2$, we have
+\begin{equation*}
+\fitformula{.90\linewidth}{
+H_T(L)\gg_d t L^{d-1}.
+}\tag{3}
+\end{equation*}
+Here are details. Select a subset of $T$ of size $H_T(t-1)=\binom{t-1+d}d$ admitting interpolation polynomials $J_x$ of degree $\le t-1$ equal to one at $x$ and zero at all other selected points. Put $m=\lfloor L/(8t)\rfloor$. The polynomials
+\begin{equation*}
+\fitformula{\linewidth}{
+J_x^{m+1}\prod_{j=2}^d(Y_j-x_j)^{\nu_j},
+                    \qquad \sum\nu_j\le m
+}
+\end{equation*}
+are independent on $T$. A vanishing relation would still vanish after any sequence of at most $m$ derivations $(\partial_1 F)\partial_j-(\partial_jF)\partial_1$. This follows from the rank cap and the degree bound $(m+1)t+m+2tm\le L$ for large $p$. At a selected point all terms for other points vanish through these orders. Taking derivatives in increasing total order determines the remaining coefficients since the diagonals $(\partial_1F(x))^{|\nu|}\prod \nu_j!$ are nonzero. Counting proves (3).
+
+Take $L=\lfloor p\min(c/4,1/(400d^2))\rfloor$. Every polynomial of degree $\le L$ vanishing on $S_{\beta+1}\setminus\{F=0\}$ must vanish on $T$. Otherwise multiply it by $F$ to contradict \S{}2. Take representatives $J_i$ of a basis of degree-$L/2$ evaluations on $T$ (rounding down). The evaluations of
+\begin{equation*}
+\fitformula{\linewidth}{
+J_i F^j,\qquad 0\le j\le\lfloor L/(4t)\rfloor
+}
+\end{equation*}
+are independent on $S_{\beta+1}\setminus\{F=0\}$. Indeed a relation would also vanish on $T$, so its coefficients with $j=0$ vanish. Divide it by $F$ on that set and repeat. By (3) we now obtain $s\gg_d (L/t)t L^{d-1}=L^d$, a contradiction. This proves the theorem for $d=3,5$ since then $\beta\le2$.
+
+For the graph or tournament, on the finite points its adjacency matrix is $(J-I\pm C_{\rm fin})/2$ according to convention. An eigenfunction with eigenvalue other than the row sum has sum zero and extends by zero to infinity as a conference eigenvector. Eigenfunctions at the row sum are constant by the maximum-modulus principle and connectivity, since the nonzero squares span the additive group by cardinality and generate it as a semigroup. This proves the stated consequence. $\square$
+\par\bigskip\noindent{\large\bfseries\color{ink} Sources and further reading}\par
+\par\noindent{\small Goryainov, Kabanov, Shalaginov and Valyuzhenich, On eigenfunctions and maximal cliques of Paley graphs of square order.\quad \url{https://arxiv.org/abs/1801.00438}}
+\par\noindent{\small Goryainov, Shalaginov and Yip, On eigenfunctions and maximal cliques of generalised Paley graphs of square order.\quad \url{https://arxiv.org/abs/2203.16081}}
+\end{document}

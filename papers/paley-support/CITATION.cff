@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the relevant working paper by title and version."
+title: "Joint support of Paley conference matrices over cubic and quintic extensions"
+authors:
+  - name: "Puniru"
+version: "1.0"
+date-released: 2026-12-23
+repository-code: "https://github.com/Puniru01/aim-026-hadamard"
+url: "https://github.com/Puniru01/aim-026-hadamard/tree/v1.0/papers/paley-support"
+abstract: "AI-assisted mathematical working paper. Circulated for review."

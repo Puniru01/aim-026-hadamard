@@ -1,0 +1,4 @@
+Python 3.12.16 / NumPy 2.3.5
+python -B hermitian/hermitian.py
+
+Hermitian conference 142, full real Hadamard Gram verified at order 1132
