@@ -1,0 +1,675 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs,graphicx,xcolor,fancyhdr}
+\usepackage[left=25mm,right=25mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{23,54,89}
+\definecolor{accent}{RGB}{12,96,101}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=accent,citecolor=ink,pdfauthor={Puniru},bookmarksnumbered=true}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}\sffamily Puniru\quad / \quad Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily B1\quad / \quad v1.0}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{1em}\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{4em}\tolerance=1600
+\clubpenalty=8000\widowpenalty=8000\displaywidowpenalty=8000
+\raggedbottom
+\newsavebox{\formula}
+\newcommand{\fitformula}[2]{\sbox{\formula}{$\displaystyle #2$}\ifdim\wd\formula>#1\typeout{WIDE FORMULA \the\wd\formula\space at \the\inputlineno}\resizebox{#1}{!}{\usebox{\formula}}\else\usebox{\formula}\fi}
+\newcommand{\piece}[2]{\clearpage\phantomsection\label{part:#1}\pdfbookmark[1]{Part #1. #2}{piece:#1}\noindent{\color{accent}\sffamily\bfseries PART #1}\par\nobreak\noindent{\color{ink}\Large\bfseries #2\par}\medskip}
+\newcommand{\subhead}[1]{\section*{\color{ink}#1}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{accent} RESEARCH NOTE \quad / \quad B1 \quad / \quad 23 DECEMBER 2026}\par
+\vspace{8pt}\noindent{\color{ink}\LARGE\bfseries How small can a maximal partial Hadamard matrix be?\par}\vspace{5pt}
+\noindent Puniru \hfill \textit{Working paper, version 1.0}\par
+\vspace{7pt}\hrule\vspace{8pt}
+\noindent\textbf{Abstract.} Let $s(n)$ be the least size of a maximal family of orthogonal sign vectors of length $n$. Its upper envelope over multiples of four up to $X$ has order $\log\log X/\log\log\log X$. We use a bounded-entry integer presentation and a covariance construction for the upper bound, and a divisibility argument for the lower bound.
+\par\noindent\textbf{Reading guide.} Maximality means no sign row can be added. The individual values and leading constant remain open. Parts II and III support Part I. The earlier estimates in Parts IV and V supply the rounding, column realization and lower bound.
+\par\medskip
+\noindent\hyperref[part:I]{I.\enspace The worst possible minimum size of a maximal orthogonal sign family}\hfill\pageref{part:I}\par
+\noindent\hyperref[part:II]{II.\enspace A bounded-entry presentation with a large radix}\hfill\pageref{part:II}\par
+\noindent\hyperref[part:III]{III.\enspace Bounded integer shapes with a prescribed near-isotropic moment}\hfill\pageref{part:III}\par
+\noindent\hyperref[part:IV]{IV.\enspace A doubly logarithmic bound for Stanley's maximal-row problem}\hfill\pageref{part:IV}\par
+\noindent\hyperref[part:V]{V.\enspace How few rows can a maximal real partial Hadamard matrix have?}\hfill\pageref{part:V}\par
+\vfill
+\noindent{\small\textbf{Status.} This AI-assisted manuscript is circulated for scrutiny. It has not undergone external peer review or formal verification. References to sections and equation numbers are local to each part unless a different part is specified. Source comparisons and the scope of the checks accompany the manuscript.}
+\piece{I}{The worst possible minimum size of a maximal orthogonal sign family}
+Let $s(n)$ be the minimum number of rows in a maximal partial real Hadamard matrix of width $n$. Maximal means that no further sign row of length $n$ is perpendicular to all its rows. Write $S(X)=\max_{4\mid n,\ 4\le n\le X}s(n)$. This is the extremal version of \href{https://mathoverflow.net/questions/160530/nonextendable-partial-hadamard-matrices}{Richard Stanley's question}.
+
+\textbf{Theorem.} As $X\to\infty$,
+\begin{equation*}
+\fitformula{\linewidth}{
+S(X)=\Theta\left(\frac{\log\log X}{\log\log\log X}\right).
+}
+\end{equation*}
+In fact for all sufficiently large primes $p$, all $4\mid n$ with $p\nmid n$ and $n\ge p^D$, we have
+\begin{equation*}
+\fitformula{.90\linewidth}{
+s(n)\le D\log p/\log\log p
+}\tag{1}
+\end{equation*}
+for an absolute constant $D$. No leading constant is claimed.
+
+The \hyperref[part:V]{lattice lower bound (Part V)} gives the lower estimate with constant $2-o(1)$ by using $n_m=2\,\mathrm{lcm}(1,\ldots,\lfloor m^{m/2}\rfloor)$ and the largest $m$ with $n_m\le X$. Indeed $\log\log n_{m+1}\sim m\log m/2$. For the upper bound the prime number theorem supplies a missing prime between $(\log n)/2$ and $2\log n$ for all sufficiently large $n$. Thus it suffices to prove (1).
+
+\subhead{Structure of the argument}
+
+We use the ordinary and exceptional columns of \hyperref[part:IV]{Double\_log (Part IV)}, changing the lattice construction and both realizations of group sums. A radix $k$ which is a small power of $\log p$ saves a factor of order $\log\log p$. Multiplication by $k$ can be factored into two bounded-entry operations using a weighing matrix $Q$, with $Q Q^\top=kI$. A bounded-entry matrix alone does not suffice. One must realize an isotropic second moment in its lattice by \textbf{uniformly bounded} integer vectors, and split a prescribed integral sum into bounded vectors of one specified coset. A tensor factor in $Q$ is used for the first problem. Several auxiliary powers spaced a fixed fraction of the way across the digit expansion are used for the second.
+
+Here and below asymptotics are as $p\to\infty$. Constants introduced as fixed, even very large ones, are absolute and all estimates are uniform in $n$. We specify the choices in order. The two companion sections are \hyperref[part:II]{the integer presentation (Part II)} and \hyperref[part:III]{the bounded covariance lemma (Part III)}.
+
+Take $b=8$, and let $R$ be a sufficiently large fixed power of three. Take $k$ a power of three with $k\asymp(\log p)^{1/40}$. Write
+\begin{equation*}
+\fitformula{\linewidth}{
+l=\lfloor\log_k p/b\rfloor,\qquad X_0=k^l.
+}
+\end{equation*}
+Thus $k^{20}=o(l)$, $l=\Theta(\log p/\log\log p)$ and $X_0^b\le p<k^b X_0^b$. Our main coordinate length $G$ is a multiple of $m_Q=(k/R+1)(R+1)$ and is $O(l)$. Let $Q$ be block diagonal with identical blocks $Q_{k/R}\otimes Q_R$, where $Q_s$ is the projective Paley conference matrix over a field of order $s$. For either parity of $(s-1)/2$ one may take finite rows and columns with entries $\chi(x-y)$, the extra row and column with ones off their common diagonal and zero there. The elementary quadratic character autocorrelation gives $Q_s Q_s^\top=sI$. Each row and column of $Q$ has exactly $k$ nonzeros, all signs. Let $T$ shift $e_i$ to $e_{i+1}$ for $0\le i<G-1$ and the last basis vector to zero.
+
+Fix a sufficiently large integer $V$ as in the covariance lemma, $h=4V$, $t=h/2$, $r=p-2$ and $d=n/2$. Our integer presentation gives $g=O(l)$ nonzero odd weights $z_i$ (one is 1), $|z_i|\le p/1000$, with
+\begin{equation*}
+\fitformula{.90\linewidth}{
+h z^\top z\equiv nr\pmod {p^2}.
+}\tag{2}
+\end{equation*}
+It supplies the following matrices for $\Lambda=\{a\in\mathbb Z^g:z^\top a=0\bmod p\}$. Row and column norms below for rectangular matrices mean maximum absolute row and column sums, respectively.
+
+\par\noindent\hangindent=1.5em\makebox[1.5em][l]{\(\bullet\)}The coordinates are $2G$ main positions, a second copy called the mates, and auxiliary positions. The first $2G$ weights are $(u,Q^\top u)$. Write $F$ for a list of integral generators of $\Lambda$, consisting of $J$, $B$ and some extra columns. All entries are bounded by an absolute constant independent of $V$. The row and column norms of $B$ are bounded by such a constant. Each vector of $\Lambda$ of polynomially bounded size in $p$ has an expansion in $F$ of polynomially bounded size. More precisely, if its entries are $O(l^4)$ then the total absolute coefficient sum can be taken to be $o(p)$.
+\par\noindent\hangindent=1.5em\makebox[1.5em][l]{\(\bullet\)}A real projection in coordinates, denoted by $P$ of size $(2G+b)\times g$, has kernel the real span of $B$. Its first $2G$ rows sum each main entry and its mate. The remaining rows are supported on auxiliary coordinates and mates. We have $\|P\|_\infty,\|P^\top\|_\infty\le 4$ and
+\begin{equation*}
+\fitformula{\linewidth}{
+PP^\top=\operatorname{diag}(2I_{2G},(9/8)I_b)+O(l^{-50}),\qquad
+ PJ=\begin{pmatrix}Q&-T&-E\\-I&Q^\top&0\\0&Z&I_b\end{pmatrix}=:M .
+}
+\end{equation*}
+Here $E$ comprises $b$ distinct unit columns, and $Z=O(l^{-50})$. These bounds hold in both row and column norms. On the original main positions $J$ is exactly the first two block rows displayed, on the mates it vanishes, and on auxiliary coordinates its row norm is at most one by using a dedicated copy for each unit input.
+\par\noindent\hangindent=1.5em\makebox[1.5em][l]{\(\bullet\)}There is a zero-one vector $a_*$ supported on the first $G$ positions with $z^\top a_*\equiv d\bmod p$. Put $Y=t z/r-a_*$. In the partition of the $G$ positions into the blocks of $Q$, let $\|\cdot\|_{\rm bl}$ denote the maximum of the sum of absolute values in one block. We have
+\begin{equation*}
+\fitformula{.90\linewidth}{
+P Y=(A,Q^\top U,\xi),\quad U=2tu/r,\quad
+      \|A\|_{\rm bl},\|U\|_{\rm bl}\le t/1000,\quad \xi=o(1).
+}\tag{3}
+\end{equation*}
+The constants in these requirements on $V$ are compatible. The bounds on entries and row norms outside the main block in the presentation do not depend on the particular values of the digits tuning (2).
+
+\subhead{Splitting the exceptional sum}
+
+The group of $h$ rows at coordinate $i$ has common weight $z_i$. The shape of any sign column is the vector of its group sums divided by two. We seek $r$ shapes in $a_*+\Lambda$ of max norm at most $t-2$ with sum $t z$. The sum condition is arithmetically allowed since $z^\top(t z-r a_*)\equiv0\bmod p$ by (2).
+
+Write $(\alpha,\beta,\gamma)=x=M^{-1}PY$. Inverting the first two block rows gives
+\begin{equation*}
+\fitformula{\linewidth}{
+\gamma=\xi-Z\beta,\qquad
+ \beta=U+(kI-T)^{-1}(A+E\gamma+TU),\qquad
+ \alpha=Q^\top(\beta-U).
+}
+\end{equation*}
+All powers of $T$ have block norm at most two as operators, by the equal block lengths. The inverse of $kI-T$ therefore has block norm at most $2/k$ for large $k$. Substitution gives an invertible system (the feedback through $Z$ has norm $o(1)$), $\gamma=o(1)$, and by (3) and the column norm of $Q$,
+\begin{equation*}
+\fitformula{\linewidth}{
+\|\alpha\|_{\rm bl},\|\beta\|_{\rm bl}\le t/80 .
+}
+\end{equation*}
+Since $P(Y-Jx)=0$, choose real $c$ with $Bc=Y-Jx$. Round $rx$ and $rc$ to nearest integers. The residual in $rY$ is an integer element of $\Lambda$ of max norm $O(l)$, by the row norms. Expand it in $F$ with total coefficient sum $o(p)$, incorporating the coefficients of $J,B$ into the rounded vectors. Thus
+\begin{equation*}
+\fitformula{\linewidth}{
+rY=Jx'+Bc'+w
+}
+\end{equation*}
+with integral coefficients, $\|x'-rx\|_1=o(p)$ and $w$ a sum of $o(p)$ signed extra columns.
+
+Distribute $x'$ into $r$ integer vectors $x_j$. Within each block of $\alpha$ or $\beta$ distribute the signed unit contributions cyclically over $j$, in sequence across all coordinates of that block. Each resulting block has absolute sum at most $t/80+2$. Distribute the $\gamma$ entries evenly, so each has magnitude at most one. Distribute the signed columns of $w$ to distinct $j$ as $w_j$. Then $\|Jx_j+w_j\|_\infty\le t/10$ for large fixed $V$. This uses the bounded auxiliary row norm, as well as the block supports of $Q$. Hence $\|Bc'/r\|_\infty\le t/10+\|Y\|_\infty$. Distribute each entry of $c'$ as evenly as possible using floors and ceilings into $c_j$. The row norm bound on $B$ gives
+\begin{equation*}
+\fitformula{\linewidth}{
+a_j=a_*+Jx_j+w_j+Bc_j,\quad
+      \|a_j\|_\infty<t-2,\quad z^\top a_j\equiv d\bmod p,\quad
+      \sum_{j=1}^r a_j=t z.
+}
+\end{equation*}
+Use cyclic allocation within each group to put $t+(a_j)_i$ ones in column $j$ of group $i$ in binary notation, as in Double\_log. The total in that group is $h(r+z_i)/2$, so each row of signs there sums to $z_i$ over the exceptional columns. A signed sum of these $r$ columns and any number of ordinary columns of shapes in $\Lambda$ cannot vanish. The linear functional repeating $z_i$ on the group has values $n\bmod p$ on the exceptions and zero on all ordinary columns, and an odd sum of $r<p$ signs is nonzero modulo $p$.
+
+\subhead{Realizing ordinary shapes exactly}
+
+The \hyperref[part:III]{covariance lemma (Part III)} below gives distributions on integer shapes in $\Lambda$ of max norm at most $t-2$, for all means $m$ and raw second moments $H$ with
+\begin{equation*}
+\fitformula{.90\linewidth}{
+\|m\|_\infty,\quad\|H-VI\|_\infty\le l^{-30}.
+}\tag{4}
+\end{equation*}
+We spell out the application to avoid a basis issue. Put $L=n-r$. Choose group sign row sums $\mu_i$ divisible by four supported at the auxiliary 1, with $|\mu_i|\le4p$ and $z^\top(\mu-z)\equiv0\bmod p$. The ordinary shapes must have sum and second moment sum
+\begin{equation*}
+\fitformula{\linewidth}{
+b_0=t(\mu-z),\qquad H_0=nV I-\sum_{j=1}^r a_j a_j^\top.
+}
+\end{equation*}
+By the same calculation as in Double\_log, $b_0\in\Lambda$, $H_0 z\equiv0\bmod p$, $z^\top H_0 z\equiv0\bmod p^2$ and $\operatorname{diag}H_0\equiv b_0\bmod2$. For instance $z^\top H_0 z\equiv nV\|z\|^2-2dt\|z\|^2+rd^2\bmod p^2$. In a basis $D_0$ of $\Lambda$ consisting of $p e_o$ at the 1 and $e_i-z_i e_o$ elsewhere, the target sums $D_0^{-1}b_0,D_0^{-1}H_0D_0^{-\top}$ are therefore integral and still agree on the diagonal modulo two.
+
+Reserve probability $l^{-40}$ at each labelled shape
+\begin{equation*}
+\fitformula{\linewidth}{
+0,\quad\pm F_i,\quad F_i+F_j\quad(i\le j).
+}
+\end{equation*}
+All have max norm below $t-2$. The target averages $(b_0/L,H_0/L)$ after these reservations and renormalization satisfy (4) for large $p$ and $n\ge p^D$ for a sufficiently large absolute $D$. Indeed there are $O(l^2)$ reservations and the unadjusted errors are $O(\operatorname{poly}(p)/n)$. Compress the distribution for the remainder to $O(l^2)$ shapes by convex Carathéodory, then round counts preserving their total. In basis coordinates both sum errors are polynomially bounded in $p$. First correct the shape sum using $F_i,0$ by the polynomial representation bound. The remaining symmetric error has even diagonal in basis coordinates. It is an integral sum of symmetrized outer products $v w^\top+w v^\top$ of basis columns, with polynomially bounded coefficients, using $v=w$ on the diagonal. Expand these basis columns in $F$. Each elementary symmetrized product of two $F$ columns is realized with zero change to the sum or count by adding $F_i+F_j,0$ and removing $F_i,F_j$. All changes are signed, and for large enough $D$ they leave polynomially large reserves at 0 and every $F_i$.
+
+\subhead{Realizing sign rows}
+
+Apply the last section on realizing sign rows in \hyperref[part:IV]{Double\_log (Part IV)}, using all $F_i$ for the swaps there. To recall the essential points, for each individual row of bits $X_s$ the prescribed ordinary vector $\sum X_s a$ lies in $\Lambda$ since twice it is $b_0$ plus the prescribed ordinary sum of the sign times the shape. The full latter sum should be $d e_i$ in group $i$, and its exceptional contribution pairs with $z$ to $d z_i\bmod p$ by the exceptional row sums. The group aggregates are exactly correct. Uniform sampling within each shape therefore misses each individual target by at most $r$ before rounding. Preserve a list of columns needed for the signed corrections by the evaluation-kernel reservation of Double\_log and compress the rest. Rounding within shapes gives only polynomial errors. Swaps on $0,F_i$ generate $\mathbb Z\oplus\Lambda$ with polynomial coefficients for the single counts and the tracked vectors. Finally the rectangles at shape zero correct all residual pair errors with zero margins. The dimensions and the number of required signed changes are polynomial in $p$, with exponents independent of $n$. Increasing $D$ once more suffices. This gives an orthogonal sign family with $hg=O(\log p/\log\log p)$ rows and the obstruction already proved.
+
+The proof is asymptotic. Even the fixed group size in this method is extremely large. The theorem gives no useful small numerical bound for specific Hadamard orders.
+
+\piece{II}{A bounded-entry presentation with a large radix}
+Part I of \hyperref[part:I]{the worst-case theorem (Part I)}. We prove all assertions of its integer presentation. Every implicit constant is absolute. The parameters $b=8$, $k$, $l$, $X_0$, $Q$, $T$, $V$, $h=4V$, $t=2V$, $r=p-2$, $d=n/2$ are as in the main proof. In this section put
+\begin{equation*}
+\fitformula{\linewidth}{
+X=X_0,\quad H=10^7,\quad
+       P_0\sim H^2 l\ \text{odd},\quad
+       A=\text{largest odd integer}\le p/P_0,\quad
+       s=p-P_0 A,\quad K=3^{\lceil100\log_3 l\rceil}.
+}
+\end{equation*}
+Thus $s$ is positive, even and less than $2P_0$ for large $p$. Write $x_j=X^j$ for $0\le j<b$. In particular $x_0=1$. Any fixed polynomial in $l$ times $x_{b-1}$ is $o(p)$.
+
+\subhead{The main path and its auxiliary inputs}
+
+We construct a list of odd signed integers $u_i$, $0\le i<G$. Its transitions have the form
+\begin{equation*}
+\fitformula{.90\linewidth}{
+k u_i-u_{i+1}\equiv f_i\pmod p,
+}\tag{1}
+\end{equation*}
+where $f_i$ is a bounded-length signed sum of auxiliary weights. We give the last position $u_{G-1}=1$ a final transition to zero, with input $k$.
+
+The following input dictionary is sufficient. All its entries are odd and have absolute value at most $2p/H$ for large $p$.
+
+\par\noindent\hangindent=1.5em\makebox[1.5em][l]{\(\bullet\)}Use the first $C l$ positive odd multiples of each $x_j$, with a fixed constant $C$ large enough for the bounds below. Any coefficient of magnitude at most $C l$ is a sum of at most two signed odd coefficients (or zero). Use also $1+j s$ for $0\le j\le C k$.
+\par\noindent\hangindent=1.5em\makebox[1.5em][l]{\(\bullet\)}Use the positive odd multiples $a A$ for $a\le P_0/H$. Any multiple of $A$ by an integer of magnitude at most $P_0$ is a bounded-length signed sum from this list. For example subtract the largest available multiple repeatedly and express the remainder with at most two terms.
+\par\noindent\hangindent=1.5em\makebox[1.5em][l]{\(\bullet\)}Separately include the successive tripling chains from $x_j$ to $K x_j$. Their top entries will be anchors only. No transition needs a chain entry above the small multiples in the first item.
+
+All but the tripling chains are built from $x_0,\ldots,x_{b-1},A$ by successive additions, subtractions or copying with bounded coefficients. For instance generate odd multiples by adding twice the seed each time and $1+j s$ by adding a bounded-length expression for $s$ in small multiples of 1. Impose also the relation
+\begin{equation*}
+\fitformula{.90\linewidth}{
+P_0 A+s x_0=0\pmod p
+}\tag{2}
+\end{equation*}
+by the same dictionary. A large number of uses of one input is always supplied by a chain of separate copies. In particular, apart from the specified tripling chains one can keep the total absolute occurrences of any one position bounded by a constant for the relations and transitions together. Make as many copies as needed for a fixed list of operations, all counts still $O(l)$. This convention will include mate operations below. The bounds on the lengths and loads may depend on $H$, never on $V$ or the tuning choices.
+
+More precisely, allocate one dedicated copy for \textbf{each signed unit term} of every transition input $f_i$, separating repeats and splitting bounded integer coefficients. This uses $O(l)$ extra coordinates. In the auxiliary rows of $J$ each copy is used just once and each anchor top just once, so the auxiliary row norm of $J$ is at most one. These copies are made from the small inputs, never from the tops of the tripling chains.
+
+Here is a useful connection between any two odd integers $\rho,\sigma$ with $|\rho|,|\sigma|\le 3p/H$. It uses exactly $l$ transitions and all internal values have magnitude at most $A$. Choose $0\le D<A$ with $2D\equiv X\rho-\sigma\bmod 2A$. Expand
+\begin{equation*}
+\fitformula{\linewidth}{
+D=\sum_{j<b} d_j X^j,\qquad
+                d_j=\sum_{i=0}^{l-1} d_{ij} k^{l-1-i}.
+}
+\end{equation*}
+Use ordinary nonnegative digits except that the top digit at each stage may be larger. Since $p<k^b X^b$ we may take all $d_{ij}\le 2k^{b+1}=o(l)$. Starting with $\rho$, take
+\begin{equation*}
+\fitformula{\linewidth}{
+u_{i+1}=k u_i-2\sum_j d_{ij}x_j-2c_i A
+}
+\end{equation*}
+with local indices, reducing to a centered residue modulo $2A$ at internal positions. At the final position take the exact value $\sigma$, allowed by construction. Every $c_i$ is $O(kP_0)$, since the sum using $x_j$ is $o(p)$. Write $c_i=q_iP_0+c'_i$ with $|c'_i|\le P_0$ and $q_i=O(k)$. In (1) replace $c_i A$ by $c'_i A-q_i s$. Both are available using bounded length by the dictionary. Thus large endpoints do not force a large unfolding of $k$ into unary steps.
+
+The path is concatenated as follows, using the connection whenever a new start or return is requested. We call a specified equality of a path position to a bounded-length auxiliary expression a mark.
+
+1. Start at $K$, multiplying exactly by $k$ up to $K X^{b-1}$ in $(b-1)l$ steps. Mark $K x_j$ at positions $jl$ for $0\le j<b$. These are the $b$ anchors.
+2. Return to 1 and multiply by $k$ in the same way up to $X^{b-1}$, marking all $x_j$. Return to 1 and generate $A$ in $l$ steps using the displayed digit expansion for $D=(A-X)/2$, adding the digits twice and using no reductions. This is positive for large $p$. The final value is exactly $A$. Mark both ends and return to 1.
+3. Represent $d\bmod p$ by an even integer of magnitude at most $p$. It is a sum of $2H$ odd integers each of magnitude at most $p/H$ for large $p$, by distributing the even increments. For each summand make a path from 1 to the summand and back to 1. Mark the ends at 1. The indicator of the individual peak positions on these paths, as original main coordinates, is $a_*$.
+4. Put $L=\lfloor\log_k(p/(10H))\rfloor$, $y=\lfloor p/(10H k^L)\rfloor k^L$. We have $p/(20H)\le y\le p/(10H)$ and $k^L\le y<k^{L+1}$. Include the two paths $1+2k^i$ and $1-2k^i$, each for $0\le i<L$, \textbf{twice} each. Start each by connecting from 1, then return to 1 after the path. Their inputs are $k-1$. Mark positions $jl$ along each power path as $1\pm2x_j$, and the ends at 1 of the connecting paths. Also include $1000H^2$ pairs of peaks $1+2y,1-2y$ twice, each individual peak reached from 1 and returned to 1. Mark the ends at 1.
+5. Pad with ones so the length is a multiple of $m_Q$. Mark the last one. The resulting $G$ is $O(l)$, since the number of long paths is fixed.
+
+All successive marks are at distance at most $3l$ for large $p$. For the power paths use $b l-O(1)\le L\le b l+b$ and include the return to 1. The path satisfies
+\begin{equation*}
+\fitformula{.90\linewidth}{
+\|u\|_{\rm bl}\le 5p/H.
+}\tag{3}
+\end{equation*}
+Indeed $m_Q\le 2k=o(l)$. The centered internal values of the connections together cost at most $2k A=o(p)$ per block. Tripling anchors, raw powers of $X$ and small multiples of those are negligible, as is the path to $A$. Isolated large peaks are separated by at least $l$ positions. The contribution along a path of powers is bounded by the last power times a geometric sum plus its length. These estimates give (3) with room to spare. Define $v=Q^\top u$ as \textbf{integers}. These entries are odd since $k$ is odd and $|v_i|\le 5p/H$.
+
+\subhead{Tuning the squared norm}
+
+Use the $2G$ original main weights $(u,v)$ and a mate for each, initially of the same weight. Only mates of the peaks and powers in step 4 may be shifted. A token of value $c$ consists of an auxiliary coordinate of weight $1+2c$ in the unspent state. Spending it on a mate of original weight $w$ replaces the token coordinate by 1 and the mate by $w+2c$. The gain in the total squared norm is
+\begin{equation*}
+\fitformula{\linewidth}{
+4 c(w-1).
+}
+\end{equation*}
+All $c$ are positive odd multiples of 1 or of $A$. For each kind use separate supplies for the regular powers and the large peaks. Use only values from the dictionary. To make the baseline norm independent of choices include enough copies of every input for both token states and for the shift, keeping even unused copies. No coordinates are added or removed after tuning.
+
+For $a=1$ or $A$ use one of the two copies of each pair $1+2z,1-2z$ with $z=k^i$ or $y$. Spending values $a j,a j'$ with $j,j'$ positive odd and $j-j'=2e$ gives gain $16 a e z$. Use neither if $e=0$. The supplies can be fixed as follows.
+
+\par\noindent\hangindent=1.5em\makebox[1.5em][l]{\(\bullet\)}For regular powers allow $0\le e\le k^2$. Use $\lceil100 l/k^2\rceil$ lists of odd $j$ up to $10 k^2+1$. For each nonzero difference the available pairs in the original lists number at least $400 l$. Each used token rules out at most two pairs for any fixed positive difference, and fewer than $2L$ tokens have been used in that kind. Thus greedy choice works. These supplies have $O(l)$ entries, and the shifts here are at most $O(k^2 A)$, crucial for the block sums.
+\par\noindent\hangindent=1.5em\makebox[1.5em][l]{\(\bullet\)}For peaks allow $0\le e\le J_0=\lfloor P_0/(10H)\rfloor$. One list of odd $j$ up to $P_0/H$ for each peak pair suffices. There are a fixed number of such lists.
+
+These gains allow every $16D$ for $0\le D<p^2$. Write $D=D_0+A D_1$ with $0\le D_0<A$ and $D_1\le 2p P_0$. For each digit $D_i$, use the peaks for the quotient by $y$, possible since $1000H^2 J_0\ge 2pP_0/y$ for large $p$. For the remainder below $y<k^{L+1}$ use $L$ digits in radix $k$, allowing the last digit to go up to $k^2$. Hence $h\|z\|^2\equiv n r\bmod p^2$ is possible for the complete weight vector $z$ since $16h$ is a unit for large $p$.
+
+All coordinates of $z$ are odd and of magnitude at most $p/1000$. The shift vector on the mates of $u$ has block norm at most $3p/H$: each regular shift is $O(k^2 A)$, giving $O(k^3 A)=o(p)$ in a block, and large shifts are isolated. The number of positions is $g=O(l)$.
+
+\subhead{Matrices of relations}
+
+An integral column supported at variables and bearing the coefficients of a relation is identified with that relation. Let $B$ consist of the auxiliary generating relations including all copy operations and (2), together with the mate relations (mate minus original minus its shift expressed on the dictionary). The relation (2) uses the actual coefficient $s$ of $x_0$, expressed on the small inputs. Row and column norms are bounded as above. Define $P$ with first $2G$ rows summing corresponding original positions and mates. Its remaining $b$ rows assign formal values to the auxiliary positions, starting with
+\begin{equation*}
+\fitformula{\linewidth}{
+x_j\mapsto e_j/K,\qquad
+                        A\mapsto-s e_0/(P_0 K).
+}
+\end{equation*}
+Use the auxiliary definitions to assign values to all others. Give the original main positions zero and each mate the value of its shift. This annihilates $B$. Conversely elimination of the mates and auxiliary definitions leaves the $2G$ original variables and $b+1$ seeds with just (2) imposed. Hence the real kernel of $P$ is spanned by $B$.
+
+Only the $b$ tripling chains have non-negligible values in the lower part of $P$. Their disjoint contributions to the diagonal are $\sum_{j=0}^{\log_3 K}3^{-2j}=9/8+O(K^{-2})$. Apart from these chains all lower entries are $O(l^3/K)$, including token and mate shifts and all copies. The copy operations from $x_j$ are made at the bottom of a chain. This proves the row and column bounds on $P$ and the asserted estimate on $PP^\top$.
+
+The columns of $J$ are in three sets. The first two have original main parts $\binom{Q}{-I}$ and $\binom{-T}{Q^\top}$. The first set has no auxiliary contribution. Column $i$ of the second has auxiliary contribution $-f_i$, meaning the negative of the chosen dictionary expression in (1). Indeed $Q v=k u$ and $T^\top u$ is the next value with terminal zero. The last $b$ columns are the relations $K x_j-u_{jl}$ at the anchors, each using just the top of its tripling chain. All mate entries of $J$ vanish. This gives $PJ=M$ of the main proof, with $Z$ negligible because the transitions do not use the tops. Include all remaining marks as extra relations, each with a bounded number of terms. Let $F$ be the resulting list including $B,J$.
+
+For $Y=t z/r-a_*$, the top main component of $PY$ is $2t u/r$ plus the scaled mate shifts and minus the indicated peaks. The second is exactly $2t v/r$. The last component is $o(1)$ since weights on the chains are at most $K X^{b-1}=o(p)$ and the other formal values are negligible. Together with (3) and the shift bounds this gives (3) of the main proof for sufficiently large fixed $t$. Here even the total number $2H$ of peaks in $a_*$ is negligible compared to this chosen constant $t$.
+
+\subhead{Integral generation and the small-coefficient estimate}
+
+We detail this point because the convenient square projection $PJ$ need not give an integral lattice basis. Throughout, a factor described as polynomial in $l$ has an absolute exponent. In particular $X^3\operatorname{poly}(l)=o(p)$. First let the integer element of $\Lambda$ to be expanded have max norm $O(l^4)$.
+
+Eliminate the mates and then $v$ using their respective relations. Between marked positions, eliminate backwards using the relation
+\begin{equation*}
+\fitformula{\linewidth}{
+k u_i-u_{i+1}-f_i.
+}
+\end{equation*}
+This costs one column of the second set of $J$ plus a linear combination of the first set with coefficients the corresponding column of $Q^\top$, since $Q Q^\top=kI$. At a marked position substitute its marked expression, independently of the preceding interval. Consequently the total coefficient cost so far and all remaining coefficients are bounded by $X^3\operatorname{poly}(l)$. In this step and below a cost means the sum of the absolute values of all coefficients of original relations used. Expanding any auxiliary definition to the seeds costs only $\operatorname{poly}(l)$: copying and constant increments follow chains of polynomial length, and the only growing powers needed for the auxiliary definitions are bounded by $K$. This leaves
+\begin{equation*}
+\fitformula{\linewidth}{
+c A+\sum_{j<b} a_j x_j .
+}
+\end{equation*}
+By (2) reduce $c$ to a remainder of magnitude at most $P_0$.
+
+There are short derivations, each costing $X\operatorname{poly}(l)$, of the relations
+\begin{equation*}
+\fitformula{\linewidth}{
+x_{j+1}=X x_j,\qquad A=\sum_{j<b} d'_j x_j,\qquad
+       d'_j=O(X\operatorname{poly}(l)).
+}
+\end{equation*}
+For the first use two successive marks on the unscaled path of powers. For the second use the path to $A$ in step 2. These paths use exact integer inputs, with $A=X+2\sum d_j X^j$ in that construction. Thus we can eliminate the reduced coefficient of $A$ at cost $X\operatorname{poly}(l)$. The remaining combination of $x_j$ has actual integer value $m p$, with
+\begin{equation*}
+\fitformula{\linewidth}{
+|m|\le X^2\operatorname{poly}(l),
+}
+\end{equation*}
+by $p\ge X^b$ and $x_j\le X^{b-1}$. Subtract $m$ times the expression for $p$ given by (2) with the same substitution for $A$, now interpreted on the $x_j$. Its derivation costs $X\operatorname{poly}(l)$ per copy. The resulting coefficients are bounded by $X^3\operatorname{poly}(l)$ and the value is zero over the integers.
+
+Carry from the lowest position upwards in radix $X$. At each step the current coefficient is divisible by $X$, by the exact zero identity. Each carry is at most $X^2\operatorname{poly}(l)$, so the relations $x_{j+1}=X x_j$ again cost only $X^3\operatorname{poly}(l)$ in all. This completes the expansion with total cost $o(p)$. The same elimination with arbitrary polynomial initial size in $p$ gives polynomial cost in $p$, and with arbitrary integral coefficients it still gives an expansion. All columns of $F$ belong to $\Lambda$ by construction. This proves integral generation and all the asserted bounds.
+
+\piece{III}{Bounded integer shapes with a prescribed near-isotropic moment}
+Part II of \hyperref[part:I]{the worst-case theorem (Part I)}. We use the matrices $P,J,M,B,E,Z,Q,T$ of the \hyperref[part:II]{integer presentation (Part II)} and the main proof. All norms on single entries below are absolute values. On vectors the max norm is used unless specified. On matrices the norm denoted by $\infty$ is maximum absolute row sum.
+
+\textbf{Lemma.} Fix the power of three $R$ sufficiently large, and then fix the integer $V$ sufficiently large. For all large $p$, given a real mean $m$ and a symmetric real raw second moment $H$ satisfying
+\begin{equation*}
+\fitformula{\linewidth}{
+\|m\|_\infty,\ \|H-VI\|_\infty\le l^{-30},
+}
+\end{equation*}
+there is a probability distribution on shapes $a\in\Lambda$ with those moments and with $\|a\|_\infty\le 2V-2$.
+
+We first sample integer coefficients of $J$ to determine the projection exactly. The key bound is on the sum of absolute coefficients \textbf{in each block} of $Q$. A further random vector in $\ker P$ and a rounding step will give the specified moments in all coordinates.
+
+\subhead{1. Projected moments and matrix estimates}
+
+Reserve the rounding covariance and put
+\begin{equation*}
+\fitformula{\linewidth}{
+S=H-mm^\top-BB^\top/4,\qquad D=P S P^\top .
+}
+\end{equation*}
+These are positive definite for large enough $V$ since $B$ has bounded row and column norms independent of $V$, and $P$ has full row rank. We seek an integer vector $x=(\alpha,\beta,\gamma)$ with mean and raw second moment
+\begin{equation*}
+\fitformula{.90\linewidth}{
+m_x=M^{-1}P m,\qquad H_x=M^{-1}P(H-BB^\top/4)P^\top M^{-\top}.
+}\tag{1}
+\end{equation*}
+In the notation of the main proof let
+\begin{equation*}
+\fitformula{\linewidth}{
+W=\begin{pmatrix}Q&-T\\-I&Q^\top\end{pmatrix},\qquad
+ L=W^{-1}\binom E0,\qquad
+ D_*=W^{-1}W^{-\top},\qquad \tau=9V/8.
+}
+\end{equation*}
+The inverse on inputs $(a,d)$ is given by
+\begin{equation*}
+\fitformula{\linewidth}{
+\beta=N(a+Qd),\qquad\alpha=Q^\top\beta-d,\qquad N=(kI-T)^{-1}.
+}
+\end{equation*}
+In particular $N$ has row and column norms at most $1/(k-1)$, $W^{-1}$ has those norms $O(k)$, and each entry of $L$ is bounded by $2/k$. Setting $Z=0$ in $M$ gives an inverse with these same $O(k)$ norm bounds, in view of its block form with $L$ in the final column block. The perturbation $Z=O(l^{-50})$ keeps these bounds by the Neumann series. Since $PB=0$, (1) and the estimate on $PP^\top$ give, entrywise,
+\begin{equation*}
+\fitformula{.90\linewidth}{
+m_x=O(l^{-25}),\qquad
+ H_x=\begin{pmatrix}
+      2V D_*+\tau LL^\top&\tau L\\
+      \tau L^\top&\tau I_b
+       \end{pmatrix}+O(l^{-25}).
+}\tag{2}
+\end{equation*}
+The constants in this error can depend on the fixed choices of $V,R$.
+
+We record more precise block estimates on $D_*$. For matrices on the first two sets of variables use the norm
+\begin{equation*}
+\fitformula{\linewidth}{
+\|Y\|_*=\max_I \sum_J\|Y_{I,J}\|_{\rm op}
+}
+\end{equation*}
+where $I,J$ range over full blocks of size $m_Q$ in the corresponding sets, and the operator norm is Euclidean. This norm is submultiplicative. Both $T$ and $T^\top$ have norm at most 2, while $Q,Q^\top$ have norm $\sqrt k$. Direct multiplication gives
+\begin{equation*}
+\fitformula{\linewidth}{
+D_{*,\beta\beta}=(k+1)NN^\top,\qquad
+ D_{*,\alpha\beta}=Q^\top(I+T)NN^\top,\qquad
+ D_{*,\alpha\alpha}=Q^\top N(I+TT^\top/k)N^\top Q .
+}
+\end{equation*}
+For the last identity expand the inverse expression for $\alpha$ and insert $I=Q^\top Q/k$. Since $kN=I+O(1/k)$ in the block norm and likewise for its transpose,
+\begin{equation*}
+\fitformula{.90\linewidth}{
+k^2 D_*= k I+
+   \begin{pmatrix}0&Q^\top(I+T)\\(I+T^\top)Q&0\end{pmatrix}+Y,
+ \qquad \|Y\|_*=O(1).
+}\tag{3}
+\end{equation*}
+Here the implied constant is independent of $R$. In particular all off-diagonal entries of $k^2 D_*$ are absolutely bounded and the diagonal entries are $k+O(1)$.
+
+A cluster consists of $R+1$ consecutive positions within one block in the tensor partition $Q_{k/R}\otimes Q_R$. Each block contains $k/R+1$ clusters. Between any two clusters in a single block a submatrix of $Q^\top$ has operator norm at most $\sqrt R$. A shifted cluster meets at most two clusters. Thus $Q^\top(I+T)$ costs at most $3\sqrt R$ per cluster pair and touches at most two full column blocks in a full block row. The transpose has the same bounds.
+
+We use a sampling fact twice. From a set of size $m_0$ one can sample a random subset with common inclusion probability $a$, pairwise independent indicators and size at most $\lceil m_0 a\rceil+1$. Indeed prescribe a random size of mean $m_0 a$ and second factorial moment $m_0(m_0-1)a^2$, then take a uniform subset of that size. The distribution on adjacent integers minimizes the second moment at the given mean, so gives no more than the binomial target. The mixture of 0 and $\min(m_0,\lceil m_0a\rceil+1)$ at the same mean gives at least the target. Interpolation works. Thinning the retained entries independently allows any individual probabilities up to $a$.
+
+\subhead{2. Realizing the last coordinates}
+
+First use a very small amount of probability to enter the mean and the errors in cross entries involving the last $b$ variables in (2). For a desired mean at coordinate $i$ use its absolute value as mass at the appropriately signed $e_i$. For an off-diagonal error $\delta$ involving $\gamma$ use total mass $|\delta|$ split evenly between the two signs of $e_i+\operatorname{sgn}(\delta)e_j$. These account for the desired mean, the off-diagonal $\gamma,\gamma$ entries and the deviations from $\tau L$ in the other cross entries involving $\gamma$. The mass and all diagonal costs are $O(l^{-23})$.
+
+For each $\gamma_j$ the remaining raw diagonal is $t_j=\tau+O(l^{-23})$. Take $c=\lceil10\sqrt{b\tau}\rceil$. With probability $t_j/c^2$ take $\gamma=c e_j$ up to a uniform sign. Use disjoint events over $j$. On this event take the first $2G$ positions up to the same sign to have entries in $0,\pm1$, with conditional means
+\begin{equation*}
+\fitformula{\linewidth}{
+c(\tau/t_j)L_{ij}
+}
+\end{equation*}
+before the common sign. This is done using the sampling fact with $a=3c/k$ independently in each block and thinning to the absolute values of these means, then applying the required individual signs. The number used per block is at most $6c+2$. Distinct entries are pairwise independent before the common sign.
+
+These events supply precisely the remaining cross moments and last diagonals. On distinct main coefficient entries $i,h$ they contribute $\sum_j(\tau^2/t_j)L_{ij}L_{hj}$, differing from $(\tau LL^\top)_{ih}$ by $O(l^{-23})$. On a main diagonal their cost is at most $2b\tau/(c k)$. The total probability used so far is below $1/4$. Use probability $1/2$ for the next step and put the unused mass at zero. On that step set $\gamma=0$. The required \textbf{conditional} raw moment matrix $D'$ on the first $2G$ coordinates satisfies
+\begin{equation*}
+\fitformula{.90\linewidth}{
+\frac{3.9V}k\le D'_{ii}\le\frac{4.1V}k,\qquad
+              D'_{ij}=4V(D_*)_{ij}+O(l^{-23})\quad(i\ne j).
+}\tag{4}
+\end{equation*}
+Here we used (3), the factor two from the probability $1/2$, and took $V$ sufficiently large before taking $p$ large. It remains to realize (4) with zero mean.
+
+\subhead{3. Realizing the main coordinates}
+
+Fix an integer amplitude $a_0=10^6$ and set $F_0=4V/a_0^2$. We take $V$ large enough that $F_0\ge 10R$. Within each block choose clusters by the sampling fact with probability $\pi=2 F_0/k$, independently between blocks. At most $5 F_0/R$ clusters per block are chosen for large $p$. In each selected cluster retain the positions independently with probabilities
+\begin{equation*}
+\fitformula{\linewidth}{
+d_i=D'_{ii}/(\pi a_0^2)\in[0.4,0.6].
+}
+\end{equation*}
+For two distinct positions the joint retention probability $p_{ij}$ is $\pi d_i d_j$ in the same cluster, $\pi^2d_i d_j$ otherwise. On retained positions we want centered signs of conditional pair correlations
+\begin{equation*}
+\fitformula{\linewidth}{
+\rho_{ij}=D'_{ij}/(a_0^2 p_{ij}).
+}
+\end{equation*}
+Multiplying these signs by $a_0$ and placing zeros elsewhere would yield all of (4).
+
+We prove such signs exist for \textbf{every} retention set of the stipulated size per block. For that set write $\rho$ for the symmetric matrix with these off-diagonal entries and zero diagonal. The following uniform bounds hold, with absolute constants in all leading estimates:
+\begin{equation*}
+\fitformula{.90\linewidth}{
+\max_{i,j}|\rho_{ij}|\le C/F_0+o(1),\quad
+  \|\rho\|_\infty\le C+o(1),\quad
+  \|\rho\|_{\rm op}\le C/\sqrt R+o(1).
+}\tag{5}
+\end{equation*}
+Here the $o(1)$ terms first take $p\to\infty$ with $R,V$ fixed. To see this, within a single cluster (3) and (4) give $O(1/k)$ off the diagonal. Their row norm contribution is $O(R/k)$. Errors $O(l^{-23})$ in (4) cost $o(1)$ even in full row norm after scaling, since $G=O(l)$.
+
+Between distinct clusters the leading matrix is the restriction of $k^2 D_*/(4F_0)$ scaled on each side by the diagonal $1/d_i$, ignoring the within-cluster blocks. The $kI$ in (3) drops out. The other terms have bounded entries. For the row sum, each full target block retains at most $10 F_0$ positions, the displayed cross term in (3) meets at most two target blocks, and for $Y$ we sum its full block norms. This proves the first two estimates. For the operator norm, use the matrix of operator norms of the retained cluster submatrices. From any cluster the cross term costs at most $2(5F_0/R)\cdot 3\sqrt R$ before dividing by $4F_0$ and the bounded diagonal factors. The remainder $Y$ costs at most $(5F_0/R)\|Y\|_*$. Deleting entries by restricting the row and column sets of any submatrix cannot increase its operator norm. The resulting symmetric matrix of cluster norms bounds the operator norm by its largest row sum, by testing the vectors of Euclidean lengths on clusters. This proves (5).
+
+Use a centered Gaussian vector with diagonal 1 and off-diagonal $\sin(\pi_{\rm circ}\rho_{ij}/2)$, where $\pi_{\rm circ}$ denotes the circle constant. This covariance is positive definite. Indeed the off-diagonal part differs from $(\pi_{\rm circ}/2)\rho$ by a matrix of row norm at most $C'(\max|\rho_{ij}|)^2\|\rho\|_\infty$ by Taylor's formula. Choose $R$ large enough for the operator norm of the linear part in (5) to be below $1/3$, then $V$ large enough for the remainder to be below $1/3$ and all $|\rho_{ij}|<1$. For large $p$ this works. The signs of the Gaussian coordinates are centered with the prescribed correlations. This follows by restricting a standard isotropic Gaussian to the plane of two unit directions: the probability of opposite signs is their angle divided by $\pi_{\rm circ}$. Thus the conditional second moment (4) is achieved.
+
+The sum of absolute values in any block on this event is at most $10a_0 F_0=40 V/a_0$. On the other events it is $O(\sqrt V)$ and the last $b$ coefficients are also $O(\sqrt V)$. The row bounds on the auxiliary part of $J$, the blocks in the main part of $J$ and $M$, and the small norm of $Z$ now give
+\begin{equation*}
+\fitformula{.90\linewidth}{
+\|Mx\|_\infty,\ \|Jx\|_\infty\le V/100 .
+}\tag{6}
+\end{equation*}
+For this estimate the coefficients on auxiliary rows on the main event are individually at most $a_0$, so any fixed bound on the auxiliary row sum is absorbed by taking $V$ larger. The constants in (5) controlling the choice of $R$ were independent of $V$.
+
+\subhead{4. Lifting the projection and rounding}
+
+Set $L_0=S P^\top D^{-1}$ and $P_\perp=I-P^\top(PP^\top)^{-1}P$. We have $P L_0=I$ and
+\begin{equation*}
+\fitformula{\linewidth}{
+L_0=P^\top(PP^\top)^{-1}+o(1),\qquad
+                \|L_0\|_\infty\le 5 .
+}
+\end{equation*}
+The error holds in both row and column norm since $PB=0$, $S P^\top=(V I+o(1))P^\top$, and $PP^\top$ is uniformly close to the stated diagonal matrix. The residual covariance
+\begin{equation*}
+\fitformula{\linewidth}{
+S_0=S-L_0 D L_0^\top
+                  = V P_\perp-BB^\top/4+o(1)
+}
+\end{equation*}
+is supported in $\ker P$, meaning $P_\perp S_0 P_\perp=S_0$. Let $U$ be the symmetric positive square root of $VI+(S_0-VP_\perp)$. Its row norm is at most $2\sqrt V$ by the binomial series for large fixed $V$, since $\|BB^\top\|_\infty$ is absolutely bounded. In particular $P_\perp U$ is a covariance factor for $S_0$ and has row norm $O(\sqrt V)$, by the row bounds on $P,P^\top$.
+
+With a vector $\eta$ of independent uniform signs independent of $x$, form
+\begin{equation*}
+\fitformula{\linewidth}{
+w=m+L_0(Mx-Pm)+P_\perp U\eta .
+}
+\end{equation*}
+Then $P w=Mx$, its mean is $m$ and its covariance is $S$ by (1). Also $\|w\|_\infty\le V/4$ by (6) and the row bounds. Choose linearly a real preimage $v$ of $w-Jx$ under $B$, possible since $P(w-Jx)=0$. Round each entry of $v$ independently conditional on $x,\eta$, preserving its mean, with variance exactly $1/4$ and error at most two. The two-point mixture in \hyperref[part:IV]{Double\_log (Part IV)} does this. With $\widehat v$ the rounded vector take $a=Jx+B\widehat v$. It is in $\Lambda$, its max norm is at most $V/4+2\|B\|_\infty\le2V-2$, and the rounding restores precisely the reserved covariance $BB^\top/4$. This proves the lemma.
+
+\piece{IV}{A doubly logarithmic bound for Stanley's maximal-row problem}
+Let $s(n)$ be the minimum size of an inclusion-maximal orthogonal family in $\{-1,1\}^n$, as in \href{https://mathoverflow.net/questions/160530/nonextendable-partial-hadamard-matrices}{Stanley's question}. The \hyperref[part:V]{two-group argument (Part V)} gives an $O(\log n)$ bound. Here we allow a number of groups logarithmic in a missing prime.
+
+\textbf{Theorem.} There are absolute constants $C,K$ such that if $4\mid n$, $p\ge11$ is any prime not dividing $n$ and $n\ge Cp^K$, then
+\begin{equation*}
+\fitformula{\linewidth}{
+s(n)\le C\log p.
+}
+\end{equation*}
+Consequently $s(n)=O(\log\log n)$ as $n\to\infty$ through multiples of four. Together with the converse in the two-group note this gives
+$\max_{4\mid n,\ n\le X}s(n)=(\log\log X)^{1+o(1)}$.
+For the lower direction choose the largest index $m$ whose example fits under $X$ and use the growth estimate for the next index. No asymptotic equivalent is asserted.
+
+All polynomial bounds in $p$ have absolute constants and exponents. The prime number theorem gives a prime $11\le p\le(1+o(1))\log n$ not dividing $n$.
+
+\subhead{A short presentation of a congruence}
+
+Take
+\begin{equation*}
+\fitformula{\linewidth}{
+h=512,\quad t=h/2,\quad r=p-2,\quad N=n/4,\quad d=n/2.
+}
+\end{equation*}
+We need $g=O(\log p)$ positive odd integers $z_i\le p/2$, one of them 1, with
+\begin{equation*}
+\fitformula{.90\linewidth}{
+h\|z\|^2\equiv nr\pmod {p^2}.
+}\tag{1}
+\end{equation*}
+Moreover the lattice $\Lambda=\{a\in\mathbb Z^g:z^\top a=0\bmod p\}$ must have a basis matrix $B$ of bounded maximum absolute row sum and column sum. The following construction gives bounds 12 and 6 respectively.
+
+Begin with 1. Generate the powers $3^j$ for $0\le j\le s=\lfloor\log_3(p/2)\rfloor$ by tripling. Also build a chain from 1 to $p$ with steps $w'=3w+2\epsilon$, $\epsilon\in\{-1,0,1\}$. Going backwards from $p$, use the unique $\epsilon$ making the previous entry integral. It is positive, odd and strictly smaller until 1 is reached. Keep each intermediate entry as a separate coordinate, omitting the terminal $p$. They are at most $(p+2)/3$. Supply the additive inputs by a separate chain of copies of 1, one per step, each copied from the previous one, starting at the initial coordinate.
+
+For each $0\le j<s$ add 400 coordinates, each a copy of either $3^j$ or $3^{j+1}$. For any given power, attach all its copies as one copying chain. Starting with the smaller choices, each switch increases the squared norm by $8\cdot9^j$. The sums $\sum_{j<s} k_j9^j$, $0\le k_j\le400$, cover every integer from 0 to $50(9^s-1)$ by overlapping digit intervals. This endpoint exceeds $p^2-1$ for $p\ge13$ since $3^s>p/6$. For $p=11$, $s=1$ gives $400>120$. As $8h$ is prime to $p$, (1) follows.
+
+Every new coordinate contributes the relation ``new minus its expression in earlier coordinates'' as a column of $B$. Include one final relation for the expression equal to $p$. In the quotient the initial generator remains with just the relation $p=0$, so the columns give a basis of $\Lambda$ of determinant $\pm p$. Each column has absolute sum at most $1+3+2$. Each coordinate appears as output at most once. The initial 1 can feed two triplings, a copy for the additive inputs and a copy for the extra powers. Later coordinates have no larger load, giving the row bound. Entries of the inverse have polynomial size by the cofactor bound $6^{g-1}$.
+
+\subhead{Exceptional columns}
+
+Take $g$ groups of $h$ rows. Repeat $z_i$ on the rows of group $i$ to give $c$. For a sign column $u$ let its shape $a$ be the vector of group sums divided by two. Thus $c^\top u=2z^\top a$. Construct $r$ exceptional columns with
+\begin{equation*}
+\fitformula{.90\linewidth}{
+z^\top a_j\equiv d\pmod p,\qquad \sum_{j=1}^r a_j=t z,\qquad
+ \text{each row of group }i\text{ sums to }z_i\text{ on these columns}.
+}\tag{2}
+\end{equation*}
+All ordinary columns will have shapes in $\Lambda$. This implies maximality because all exceptions give $c^\top u\equiv n\bmod p$, and a sum of $r$ signs is odd of absolute value below $p$.
+
+Choose an integral representative $a_0$ of $z^\top a_0\equiv d$ without size restrictions. By (1), $tz-r a_0=Bv$ for an integral $v$. Distribute each coordinate of $v$ among $r$ integral vectors $v_j$ as evenly as possible, so each entry differs from its mean by less than one. Then $a_j=a_0+Bv_j$ differs in max norm from $tz/r$ by at most 12. Its entries are smaller than $t$ in magnitude since $p/(2(p-2))\le11/18$. In group $i$ column $j$ needs $t+(a_j)_i$ ones in binary notation. Their total is $h(r+z_i)/2$. Allocate each column's ones cyclically to consecutive positions, continuing from the previous column. This gives (2).
+
+\subhead{Ordinary moments and integrality}
+
+Prescribe full sign row sums $\mu_i$ in group $i$, multiples of four. Choose $\mu$ supported at the initial 1 with $|\mu_i|\le4p$ and $z^\top(\mu-z)=0\bmod p$. The $L=n-r$ ordinary shapes must have sum $b$ and sum of outer products $M$ given by
+\begin{equation*}
+\fitformula{.90\linewidth}{
+b=t(\mu-z),\qquad M=NhI-\sum_{j=1}^r a_j a_j^\top.
+}\tag{3}
+\end{equation*}
+These are the group totals necessary for orthogonality.
+
+We have $b\in\Lambda$, $Mz=0\bmod p$ by (2) and $dt=Nh$. Also
+\begin{equation*}
+\fitformula{\linewidth}{
+z^\top Mz\equiv Nh\|z\|^2-2dt\|z\|^2+rd^2\equiv0\bmod p^2
+}
+\end{equation*}
+by (1), since $(z^\top a_j-d)^2$ is a multiple of $p^2$. Thus $M'=B^{-1}MB^{-\top}$ is integral. Indeed replacing the first row of the identity by $z^\top$ is a unimodular transformation taking $\Lambda$ to the lattice with first coordinate divisible by $p$. Division by $p$ in the first row and first column of the transformed moment is allowed by the two divisibilities. The resulting basis differs from $B$ by a unimodular change. Finally $\operatorname{diag}M\equiv b\bmod2$ by (2), (3) and $2\mid t$. As $B$ is invertible modulo two and symmetric diagonals transform linearly over this field,
+\begin{equation*}
+\fitformula{.90\linewidth}{
+\operatorname{diag} M'\equiv B^{-1}b\bmod 2 .
+}\tag{4}
+\end{equation*}
+
+\subhead{Exact realization of the shape moments}
+
+All shapes used below will have max norm at most $t-2$. Write $\|M\|_\infty$ for the maximum absolute row sum on matrices. We first realize any mean $m$ and raw second moment $H=H^\top$ with
+\begin{equation*}
+\fitformula{\linewidth}{
+\|m\|_\infty\le 1/g,\qquad
+                   \|H-128I\|_\infty\le 1
+}
+\end{equation*}
+by a probability distribution on such shapes of $\Lambda$. Set $V=H-mm^\top-BB^\top/4$. Its distance from $128I$ in this norm is at most $1+1+12\cdot6/4=20$. Hence its symmetric positive square root has norm at most $2\sqrt{128}$ by the binomial series. For a uniform sign vector $\eta$ in dimension $g$, put $w=m+V^{1/2}\eta$. Independently round the entries of $B^{-1}w$, conditional on $w$, to integers preserving each mean with variance exactly $1/4$ and error at most 2. Indeed for an input $k+u$ with $k$ integral and $0\le u<1$, mix the mean-preserving two-point rules on $\{k,k+1\}$ and $\{k-1,k+2\}$, whose variances straddle $1/4$. Multiplying the rounded vector by $B$ gives mean $m$, second moment $H$ and max norm at most $1+2\sqrt{128}+24<t-2$.
+
+The target $(b/L,M/L)$ is within $O(\operatorname{poly}(p)/n)$ of $(0,128I)$ in these norms. Reserve mass $1/(10^6 g^4)$ at each shape
+\begin{equation*}
+\fitformula{\linewidth}{
+0,\qquad \pm B_i,\qquad B_i+B_j\quad(i<j)
+}
+\end{equation*}
+where $B_i$ denotes a column of $B$. There are at most $4g^2$ such atoms of max norm at most 12. Subtracting these masses and renormalizing still meets the preceding bounds for large polynomial widths. Realize the remainder by that rule and compress it to $O(g^2)$ atoms by convex Carathéodory. Multiply by $L$ and round counts to adjacent integers preserving their total. The errors in the first and second moments are polynomially bounded even after passage to basis coordinates, by the cofactor estimate.
+
+Repair these errors in basis coordinates using the reserved shapes. A signed change adding $e_i+e_j$ and 0 and removing $e_i,e_j$ changes just the $ij,ji$ pair of entries in the second moment by one. Here $e_i$ is a unit coordinate vector and the additions refer to atoms. Correct each off-diagonal first. For remaining first and diagonal errors $u_i,v_i$ (target minus actual), add $(v_i+u_i)/2$ copies of $e_i$ and $(v_i-u_i)/2$ copies of $-e_i$, deducting $v_i$ copies of 0. These are integers by (4) and the same parity for any integral sample. Negative corrections are allowed since their absolute counts are polynomial in $p$ whereas each initial reserve has size at least $L/(10^6g^4)-1$. This realizes (3) with large reserves still available at 0 and all $B_i$.
+
+\subhead{From shape counts to an actual partial Hadamard matrix}
+
+Let $X_k=(1+u_k)/2$ be the bit of a column at row $k$ of group $i$. On the full array the target single and distinct-pair counts for rows in groups $i,j$ are $n/2+\mu_i/2$ and $N+(\mu_i+\mu_j)/4$ respectively. They are integers. Subtract the actual exceptional columns from every target. The remaining group totals are correct by (3). There is one subtlety. The exceptional columns need not have permutation-invariant pair counts, so uniform sampling on each ordinary shape agrees with the targets \textbf{only in group totals}. For any particular single or pair the difference from the target is bounded by $r$ since it equals the difference of the exceptional contribution from its group average.
+
+We give the integral realization in detail. Track on each row $k$ the ordinary sums $\sum X_k$ and $\sum X_k a$. The latter vector is determined by the prescribed single and pair counts since $a_j$ is the binary size of group $j$ minus $t$. Its target belongs to $\Lambda$. Indeed twice this vector is $b+\sum u_k a$ on the ordinary columns. On the full array the target for $\sum u_k a$ is $d e_i$ by orthogonality. The exceptions contribute a vector with dot product against $z$ congruent to $d z_i$ by (2), so the difference belongs to $\Lambda$. Also $b\in\Lambda$ and $p$ is odd, which proves the claim.
+
+In each group fix a reference row. Swapping a 1 from the reference to another row within one column of shape $a$ adds $(1,a)$ to the tracked sums there and subtracts the same at the reference. Predetermine one such swap for each nonreference row and each shape $0,B_1,\ldots,B_g$. These generate $\mathbb Z\oplus\Lambda$. Thus polynomial errors in the single and pair counts can be corrected at the level of the tracked sums by polynomially many signed swaps, by the inverse bound. The reference rows then follow from the group totals. The remaining pair errors have zero degree within every group and zero row and column sums between groups. Correct them by the rectangles (3) of \hyperref[part:V]{the two-group proof (Part V)} within every group and between every pair of groups. All use shape 0. The proof there applies unchanged because coordinates outside the two swapped pairs are fixed in the four terms of each second difference. The number of representatives and the total absolute coefficients are polynomial in $p$.
+
+For clarity, all swaps and rectangles are formal signed count changes. To ensure availability, reserve their constituent columns on the indicated shapes \emph{before} attempting corrections. On each such uniform shape space the moment space spanned by 1, bits and pair products has dimension $D\le 1+hg+\binom{hg}2$. For a prescribed point $w$ the orthogonal evaluation kernel $K_w$ on this space satisfies $K_w(w)=D$ by transitivity under within-group permutations and $|K_w|\le D$ by Cauchy. Thus replacing uniform law $\nu$ by $(1-K_w/D)\nu+\delta_w/D$ preserves moments and reserves mass at least $1/D$ there. Average over the polynomial list on that shape. Retain the indicated atoms and compress the remainder to $D+1$ atoms by Carathéodory. Compress all other shapes directly. Round within each shape as before. The per-entry errors are bounded by $r$ plus the polynomial total number of atoms. Every requested column has at least $n/\operatorname{poly}(p)-1$ copies. This dominates all signed corrections once $n\ge Cp^K$ with absolute $C,K$. The final nonnegative counts give the required sign rows. Equations (2) and (3) and the congruence obstruction finish the proof.
+
+\subhead{Scope}
+
+The argument uses no existence theorem for square Hadamard matrices and does not require $p$ to lie in a specified progression. The constants were chosen to simplify the proof. The actual row count $hg$ may be impractical. In particular this is not a useful numeric bound at order 3452.
+
+\piece{V}{How few rows can a maximal real partial Hadamard matrix have?}
+Let $s(n)$ be the smallest number of pairwise orthogonal sign rows of length $n$ admitting no further perpendicular sign row. This is \href{https://mathoverflow.net/questions/160530/nonextendable-partial-hadamard-matrices}{Richard Stanley's question}. A square Hadamard matrix qualifies. Finiteness follows by greedy extension regardless of the square existence problem.
+
+\textbf{Theorem 1.} For $4\mid n$ one has $s(n)=O(\log n)$. More precisely, for any prime $p\equiv1\bmod4$ not dividing $n$, put $N=n/4$ and take $p<t<2p$ congruent to $N$ modulo $p$. Whenever $n$ exceeds a fixed polynomial in $p$, there is a maximal array with $4t$ rows. In particular $s(n)$ is bounded on the powers of two and on any set of widths avoiding a fixed prime $1\bmod4$. The resulting uniform upper bound is $(16+o(1))\log n$.
+
+\textbf{Theorem 2.} The function $s(n)$ is unbounded. Infinitely often it is at least $(2-o(1))\log\log n/\log\log\log n$. For every fixed $k$ the set of widths admitting a maximal array of $k$ rows is eventually periodic.
+
+All logarithms are natural. The two estimates in this part are intermediate bounds; Part I closes their order-of-growth gap.
+
+\subhead{An elementary eight-row example}
+
+At every width $8+20j$ take the eight-row Sylvester matrix, ordered so that two columns are constant by halves, of types $(+,+),(+,-)$. All others sum to zero on each half. Append $j$ copies of the following 20-column array. In the first four columns put a single negative in the top half, in each position once, and all positives below. In the next four put all negatives above and a single negative below, in each position once. For the last twelve use the three balanced columns $v$ of a normalized order-four Hadamard matrix. For each $v$ use $(v,v),(v,-v)$ twice, the comma denoting stacking.
+
+The two cross-half Gram contributions from the first eight appended columns cancel. Each four-row diagonal Gram is $4I+4J+4(4I-J)=20I$. The functional with weights 1 above and 2 below kills every appended column modulo 5 but has values $12,-4$ on the two exceptional columns. No signed sum of those two is zero modulo 5. A perpendicular sign row would require such a sum.
+
+\subhead{A column construction for arbitrary residues}
+
+Fix $p,t$ as in Theorem 1, let $h=2t$, and take groups $A,B$ of $h$ rows apiece. For a sign column $u$ write its group sums as $2a,2b$. By Fermat's two-square theorem write $p=x^2+y^2$ with $x,y>0$. Set
+\begin{equation*}
+\fitformula{\linewidth}{
+e=(x,y),\qquad f=(-y,x),\qquad \mathcal L=\mathbb Z e+\mathbb Z f .
+}
+\end{equation*}
+This is exactly the kernel modulo $p$ of $(a,b)\mapsto xa+yb$, by the determinant. Require all but two columns to have $(a,b)\in\mathcal L$. The exceptions are the columns constant by groups $(+,+),(+,-)$ of shapes $(t,t),(t,-t)$. The functional with weights $x,y$ by groups takes values $2t(x+y),2t(x-y)$ on them. Every signed sum is nonzero modulo $p$ since $p\nmid4txy$. It remains to construct the orthogonal rows.
+
+Prescribe row sums $2\delta_A=2(p+1)$ and $2\delta_B=0$ respectively. In binary notation $X_i=(1+u_i)/2$ target the following first and pair counts over the full width
+\begin{equation*}
+\fitformula{.90\linewidth}{
+\sum X_i=n/2+\delta_i,\qquad
+ \sum X_iX_j=N+(\delta_i+\delta_j)/2\qquad(i\ne j).
+}\tag{1}
+\end{equation*}
+These are integral and imply zero sign dot products. The aggregate shape requirements on the ordinary $n-2$ columns after subtracting the exceptions are
+\begin{equation*}
+\fitformula{.90\linewidth}{
+\sum(a,b)=(2pt,0),\qquad
+ \sum a^2=\sum b^2=2t(N-t),\qquad \sum ab=0.
+}\tag{2}
+\end{equation*}
+Indeed the two group sums must have squared norms $hn$ and dot product zero. Conversely (2) gives exactly the group totals of (1) including the two within-group pair totals and the between-group total since the binary sizes are $t+a,t+b$.
+
+Set $T=2t(N-t)/p$, an even integer, $l_2=2\lfloor3T/32\rfloor$, $l_1=T-4l_2$. Use $l_1$ columns on the two shapes $\pm e$ with difference of counts $2tx$, and $l_1$ on $\pm f$ with difference $-2ty$. Use $l_2$ on each pair $\pm 2e,\pm 2f$, equally split. Use shape zero for the remaining $n-2-2(l_1+l_2)$ columns. These choices give (2) since $ee^\top+ff^\top=pI$ and $xe-yf=(p,0)$. Every shape occurs with multiplicity $\gg n$ with absolute constants once $n$ exceeds a fixed polynomial in $p$. Indeed $n/3<T<n$ there, $l_1\ge T/4$, $2(l_1+l_2)\le7T/8+12$ and the imbalances are $O(p^{3/2})$. All group sizes lie in $[2,h-2]$ since $t\ge p+1$ and $p+1-2\sqrt{p-1}\ge2$ for $p\ge5$.
+
+\subhead{From aggregate shapes to exact integer pair counts}
+
+On each shape take the uniform distribution of its binary columns. By invariance under permutations within the two groups, the aggregate totals give (1) in expectation. We describe a finite list of signed changes of counts independent of $n$ at fixed $p,t$. All changes preserve each shape count. Then we ensure the supply of columns needed for the changes.
+
+For each row $i$ track the triple of ordinary sums
+\begin{equation*}
+\fitformula{\linewidth}{
+\left(\sum X_i,\ \sum a X_i,\ \sum b X_i\right).
+}
+\end{equation*}
+They are determined by first and pair counts since $a=\sum_{i\in A}X_i-t$ and likewise for $b$. The last two entries of the target triple belong to $\mathcal L$. For $i\in A$ they are $(t(p+1)+N-2t,0)$, and for $i\in B$ they are $(tp,N-t)$. This follows by expanding (1) and subtracting the two exceptional columns. Both vectors even belong to $p\mathbb Z^2$.
+
+For each group fix a reference row. A swap on a column of shape $(a,b)$ increasing $X_i$ from 0 to 1 and decreasing the reference row from 1 to 0 adds $(1,a,b)$ to the triple at $i$ and subtracts it at the reference. Fix one such swap per nonreference row for each shape $0,e,f$. Their signed integer combinations realize precisely $\mathbb Z\oplus\mathcal L$. Thus any error in the triples can be corrected at every nonreference row. The two reference rows follow by the shape totals. If the initial errors in (1) are polynomially bounded in $p$, the triple errors are too, and so are all swap coefficients by the explicit inverse of the matrix with columns $e,f$.
+
+After these swaps the pair error on each within-group complete graph has zero incident sum at every vertex. The between-group error is an integer matrix with zero row and column sums. All such errors are generated integrally by rectangles
+\begin{equation*}
+\fitformula{.90\linewidth}{
+ij-ik-\ell j+\ell k
+}\tag{3}
+\end{equation*}
+with the two pairs $\{i,\ell\},\{j,k\}$ disjoint, each pair lying in a single group. Each rectangle uses a second difference of four columns of shape zero. Choose one binary one from each pair and fill the remaining slots identically. Taking the alternating sum over the four choices changes only the displayed pair entries. This is possible because both binary group sizes at shape zero are $t$.
+
+For the between-group matrix eliminate all entries outside a reference row and column using (3). Within one group reserve vertices $u,v$. For every edge $ij$ outside them eliminate it by $ij-iv-uj+uv$. The remaining coefficients at $iu,iv$ are opposite. The zero degrees at $u,v$ force the $uv$ coefficient to vanish and the coefficients at $iu$ to sum to zero. Transfer these to a common nonreserved vertex with rectangles. These procedures use polynomial total absolute coefficients if the input errors are polynomial.
+
+Finally predetermine the swap and rectangle representatives above. Their constituent columns form a list of polynomial size in $p$. On a uniform shape space let $V$ be spanned by 1, the single coordinates and the pair products, of dimension $d\le1+2h+\binom{2h}2$. For any prescribed column $z$, the evaluation kernel $K_z(w)=\sum_{\alpha=1}^d v_\alpha(z)v_\alpha(w)$ of an orthonormal basis for the uniform probability measure has $K_z(z)=d$ by transitivity and the mean diagonal. Hence $|K_z|\le d$ by Cauchy. Replacing uniform measure $\mu$ by
+\begin{equation*}
+\fitformula{\linewidth}{
+(1-K_z/d)\mu+\delta_z/d
+}
+\end{equation*}
+preserves all these moments and gives mass at least $1/d$ at $z$. Average the distributions over all listed columns of that shape. This supplies mass at least inverse polynomial at every requested column. Retain those point masses and compress the remaining measure, if nonzero, to at most $d+1$ atoms by convex Carathéodory in the moment coordinates. For shapes needing no reserves just compress the uniform law.
+
+Multiply by the prescribed count for the shape, round counts down, then round up the required number of fractional counts to maintain the total. Errors in each moment are bounded by the total number of atoms, polynomial independently of $n$. Consequently the signed corrections consume at most polynomially many copies, while every reserved atom has at least $n/\operatorname{poly}(p)-1$ copies available. This proves nonnegative integral realization for all sufficiently large polynomial widths. All polynomial bounds here have absolute exponents and constants.
+
+The prime number theorem in the progression $1\bmod4$ gives $\sum_{p\le X,\ p\equiv1(4)}\log p\sim X/2$. Thus some prime of that class up to $(2+o(1))\log n$ does not divide $n$. This proves Theorem 1.
+
+\subhead{A converse by the column lattice}
+
+For an $m$-row array normalize its first row to all ones by column negations. Put $D=\lfloor m^{m/2}\rfloor$, $B=10\,2^m (m+1)^2 D^2$. Suppose
+\begin{equation*}
+\fitformula{\linewidth}{
+2\,\mathrm{lcm}(1,\dots,D)\mid n,\qquad n>m2^m B .
+}
+\end{equation*}
+Column types occurring at least $B$ times span $\mathbb R^m$. Otherwise a unit normal would see total squared projection at most $m2^m B<n$, contrary to the row Gram. Choose $m$ independent such types as columns of $H$ and put $d=|\det H|\le D$. Each entry of $H^{-1}$ is bounded by $D$ by the cofactor formula, including $m=1$.
+
+The total column sum is $n e_1$. Select initially the floor of half the copies of each type. The discrepancy from $n e_1/2$ is at most $2^m$ per coordinate. In $\mathbb Z^m/H\mathbb Z^m$ the target is zero since $2d\mid n$. From the selected columns one may discard at most $d-1$ to make the selected sum zero in this quotient. Indeed choose a shortest sublist giving the original residue. Its partial sums, including zero, must be distinct. The remaining discrepancy lies in $H\mathbb Z^m$ and its coordinates have size at most $2^m+D$. Adjust the selected counts of the $m$ basis types using $H^{-1}$ times that discrepancy. At most $mD(2^m+D)$ adjustments per type are needed, less than the available margins $\lfloor B/2\rfloor-D$. Giving the selected columns one sign and the others the opposite gives a perpendicular sign row.
+
+Take $m\to\infty$, $n=2\,\mathrm{lcm}(1,\dots,D)$, so the same argument works for every row count up through $m$. The prime number theorem gives $\log n\sim D$ and hence the stated lower estimate. For periodicity at fixed row count, type multiplicities are nonnegative integers satisfying linear Gram equations. Existence of a perpendicular sign row is an existential system of linear equations and inequalities for the selected counts between zero and the multiplicities. Quantifying the multiplicities and negating this last predicate gives a Presburger definition of the admissible widths, hence eventual periodicity. This argument supplies no small period by itself.
+
+\subhead{Status}
+
+Author's proof. The prime number theorem for fixed progressions, Fermat's two-square theorem, convex Carathéodory and the classical semilinearity theorem for Presburger sets are the only outside inputs beyond elementary linear algebra. No priority claim is made.
+\par\bigskip\noindent{\large\bfseries\color{ink} Sources and further reading}\par
+\par\noindent{\small R. Stanley, Nonextendable partial Hadamard matrices, MathOverflow 160530.\quad \url{https://mathoverflow.net/questions/160530/nonextendable-partial-hadamard-matrices}}
+\par\noindent{\small J. H. Beder, Conjectures about Hadamard matrices (1998).\quad \url{https://www.sciencedirect.com/science/article/abs/pii/S0378375898000202}}
+\par\noindent{\small Bulutoglu and Kaziska, A counterexample to Beder{\char39}s conjectures about Hadamard matrices (2009).\quad \url{https://doi.org/10.1016/j.jspi.2009.02.003}}
+\end{document}
