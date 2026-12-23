@@ -1,0 +1,312 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\e}{\mathrm e}
+\title{A long auxiliary order and the deficit exponent $40/61$}
+\author{Puniru}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}\label{main}
+For every $\epsilon>0$ and all sufficiently large multiples
+$n$ of four, every integer $m$ with
+\[
+ C\frac{\log\log n}{\log\log\log n}\le m\le n-n^{40/61+\epsilon}
+\]
+is the number of rows of a maximal partial Hadamard matrix
+of width $n$. The constant $C$ is absolute. Consequently
+$n-R(n)\ll_\epsilon n^{40/61+\epsilon}$, where $R(n)$
+is the largest number of orthogonal sign rows of length $n$.
+\end{theorem}
+
+The auxiliary orders in~\cite{AC} give two benefits.
+The longest coordinate can be varied alone to meet a
+condition on the fractional part of a quotient. The
+remaining free order then gives sufficiently many distinct
+quotients for the prime step, via only a second moment.
+
+\section{The quotient}
+
+Let $Q$ tend to infinity, let $K\le\log Q$ be a power of
+two and put
+\[
+ G_0=256K,\qquad c=G_0-1,\qquad
+ N=Q^{6-\delta},\qquad X=N/Q^2,\qquad \beta=34/21,
+ \quad 0\le\delta\le4/21-\epsilon_0
+\]
+for any fixed sufficiently small $\epsilon_0>0$.
+
+\begin{lemma}\label{quotient}
+For any integer $h_*$, odd integer $a_*$ and fixed closed
+positive intervals $I,J$ of nonzero length, there exist
+integers $b,r,h$ and a prime $\pi$ with
+\[
+\begin{gathered}
+ Q^\beta\le b\le2Q^\beta,\qquad
+ Q^{1-\beta/2}/\sqrt c\le r\le2Q^{1-\beta/2}/\sqrt c,\qquad
+ b,r\equiv-1\bmod G_0,\\
+ h\equiv h_*\bmod8K,\qquad \pi\equiv a_*\bmod32K,\\
+ Z=\frac{N}{4bcr^2+2},\qquad
+ Q^\delta(Z-h)\in I,\qquad Q^2\log(\pi/Z)\in J.
+\end{gathered}
+\]
+\end{lemma}
+
+\paragraph{Choice of the integers.}
+For each $r$ in the given range and class, fix
+$0<|j|\le Q^{\delta+\lambda}$ with $\lambda>0$ sufficiently
+small depending on $\epsilon_0$. Write $\e(v)=\exp(2\pi i v)$.
+By Bourgain's exponent pair
+$(13/84+\zeta,55/84+\zeta)$ for arbitrary fixed
+$\zeta>0$~\cite[Theorem 6]{Bo}, uniformly in $r,j$ we have
+\[
+ \left|\sum_{b}\e(jZ/(8K))\right|
+   \ll Q^{\beta/2+13(4+\lambda)/84+o(1)}
+   = Q^{\beta-4/21+13\lambda/84+o(1)} .
+\]
+Indeed on writing $b=G_0v-1$ the phase is a constant
+times $(v-\theta)^{-1}$ with $|\theta|\le1$ and
+$v\asymp Q^\beta/G_0$. Each fixed derivative thus has
+the corresponding monomial approximation with relative
+error $O(1/v)$. The phase scale $|j|X/(8K)$ ranges
+between $Q^{4-\delta-o(1)}$ and $Q^{4+\lambda}$.
+As usual powers $Q^{o(1)}$ in these estimates permit
+$O_\zeta(Q^\zeta)$ for each fixed $\zeta>0$.
+
+For a nonnegative smooth bump $\psi$ of positive integral
+inside $I$, sum the periodic weight
+$\sum_{h\equiv h_*\ (8K)}\psi(Q^\delta(Z-h))$ over $b$.
+Its mean is $Q^{-\delta}\int\psi/(8K)$, the absolute
+Fourier sum is bounded and the tail for
+$|j|>Q^{\delta+\lambda}$ is $O(Q^{-10})$ by repeated
+integration by parts. Thus the mean dominates by the
+exponential sum estimate, and the weight is bounded.
+Collect all eligible pairs $(b,r)$, and retain one pair
+for each distinct $d=4bcr^2+2$. Each multiplicity is
+$Q^{o(1)}$ by the divisor bound. The resulting set
+$\mathcal A$ of integers $d\asymp Q^2$ has size
+\begin{equation}\label{size}
+             A\ge Q^{1+\beta/2-\delta-o(1)}
+                       \ge Q^{34/21-o(1)} .
+\end{equation}
+
+\paragraph{Sampling.}
+Put $Z_d=N/d$. For any multiset $\mathcal Z$ of
+$\rho=\sigma'+i\gamma$ with $0\le\sigma'\le\sigma\le1$,
+$|\gamma|\le T$ and $O(\log^C Q)$ elements per unit
+interval in $\gamma$, we have
+\begin{equation}\label{sample}
+ \sum_{\rho\in\mathcal Z}
+     \left|\sum_{d\in\mathcal A}Z_d^{\rho-1}\right|
+ \ll X^{\sigma-1}|\mathcal Z|^{1/2}
+                   (T+Q^2)^{1/2} A^{1/2}\log^C Q .
+\end{equation}
+Here and below $C$ on logarithms denotes an absolute
+constant, allowed to increase. Indeed for
+$D(t)=\sum_{d\in\mathcal A,\ d\le v} d^{-it}$ with any
+cutoff $v$, expanding the second moment over
+$|t|\le T+1$ bounds it by $O((T+Q^2\log Q)A)$, using
+$|\log(d/d')|\gg|d-d'|/Q^2$. The derivative costs at most
+two further powers of $\log Q$. Bounding a point value of
+$|D|^2$ by a constant times the integral of $|D|^2+|D'|^2$
+within distance one proves the sampled second moment
+bound. Partial summation removes $Z_d^{\sigma'-1}$ with a
+factor $O(X^{\sigma-1})$ in the second norm by the triangle
+inequality; its derivative is $O(X^{\sigma-1}/Q^2)$
+uniformly. Cauchy gives~\eqref{sample}.
+
+
+\section{Zeros at small conductor}
+
+We record the two changes to the density arguments
+of~\cite{UA,EX}. For any primitive character of conductor
+at most $(\log T)^2$, $T$ sufficiently large, let
+$N_\chi(\sigma,T)$ count its nontrivial zeros with real
+part at least $\sigma$ and $T\le|\gamma|\le2T$, including
+multiplicity. We use
+\begin{equation}\label{density}
+ N_\chi(\sigma,T)\ll
+ \begin{cases}
+ T^{1.902(1-\sigma)+o(1)},&0.86\le\sigma\le0.925,\\
+ T^{1.8(1-\sigma)}\log^C T,&0.925\le\sigma\le1 .
+ \end{cases}
+\end{equation}
+
+For the first line use the zero detector in Section 3
+of~\cite{UA} with $b=0.47$, $\nu=0.634$. In detail the
+truncation at $T^b$ has error $O(T^{-0.001})$ at a zero
+since $13/84-0.47\cdot0.36<-0.014$ by~\cite{Bo}.
+Multiplication by the M\"obius polynomial of length
+$T^{0.001}$ costs at most $T^{0.001(1-\sigma)+o(1)}$.
+Raise the detected segment of scale $V$ to the least
+positive power $k$ with $V^k\ge T^\nu$. Then
+$k\ge2$ is bounded, and $V^k\le T^\omega$ with
+$\omega=\max(2b+0.002,3\nu/2)=0.951$. Removing the real
+powers and applying the classical large-value estimate
+as there yields
+\[
+ N_\chi(\sigma,T)\ll T^{o(1)}
+    \big(T^{2\omega(1-\sigma)}+T^{1+\nu(4-6\sigma)}\big).
+\]
+Indeed the same coefficient and multiplicity bounds hold
+for these fixed parameters. Now
+$1+0.634(4-6\cdot0.86)=0.26456<1.902\cdot0.14$,
+which suffices throughout the range.
+
+For the second line use the proof of (2) in~\cite{EX}
+with its truncation $T^{3/5}$ and multiplier $T^{3/20}$
+unchanged. Raise a detected segment of scale $V$ to the
+least positive power $k$ with $L=V^k\ge T^{0.45}$. Thus
+$k\le4$ and $L\le T^{0.90}$. For two ordinates differing
+by $t$, replace the scalar product bound there by
+\[
+             \ll L/(1+|t|)+L^{1/2}T^{13/84+\zeta}.
+\]
+After partial summation this follows for $|t|\le L$ by
+the first derivative bound (trivial for $|t|\le1$).
+For $L<|t|\le1000 L$ the second derivative bound costs
+$O(\sqrt L)$, and otherwise use~\cite[Theorem 6]{Bo}
+for the logarithmic phase on $[L,2^kL]$.
+The same Cauchy argument for the number $R$ of zeros
+assigned to that segment gives
+\[
+  R^2L^{2\sigma}\ll L\log^C T
+                 (RL+R^2 L^{1/2}T^{13/84+\zeta}).
+\]
+As $0.45(2\cdot0.925-1.5)=0.1575>13/84$, the second
+term is absorbed for fixed sufficiently small $\zeta$.
+Only logarithmic losses remain in the bound
+$R\ll L^{2(1-\sigma)}\log^C T$ and in summing it over
+segments. This proves~\eqref{density}.
+
+\section{The prime step}
+
+As in~\cite{CP,EX}, for $D=32K$ and a nonnegative smooth
+bump $W$ of positive integral inside $J$, put
+\[
+ \mathcal P=\sum_{d\in\mathcal A}\frac{Q^2}{Z_d}
+    \sum_{l\equiv a_*\ (D)}
+        \Lambda(l)W(Q^2\log(l/Z_d)),\qquad
+ V(s)=\int W(v)\exp(sv/Q^2)\,dv ,
+\]
+where $\Lambda$ is the von Mangoldt function. The explicit
+formula there gives
+\[
+ \varphi(D)\mathcal P
+   =V(1)A-\sum_{\chi\bmod D}\overline{\chi(a_*)}
+         \sum_{\rho_{\chi^*}} V(\rho_{\chi^*})
+             \sum_{d\in\mathcal A} Z_d^{\rho_{\chi^*}-1}
+            +o(A).
+\]
+The zeros are those of the inducing primitive characters,
+and $Z_d\asymp X$ suffices for the formula and truncation.
+Use $|\gamma|\le Q^{2.01}$, and split into dyadic heights
+with upper endpoint $T$ including a bottom group
+$|\gamma|\le2$. Group real parts in strips of width at
+most $1/\log Q$ with upper endpoint $\sigma$, cutting
+also at $0.86,0.925$. All real parts at most $1/2$ are
+grouped with $\sigma=1/2$. The rapid decay
+$V(\rho)\ll_j(1+|\gamma|/Q^2)^{-j}$ absorbs any fixed
+powers of $1+T/Q^2$.
+
+For $\sigma\le0.86$ apply~\eqref{sample} with the classical
+density estimate of exponent $2.41$ recalled in~\cite{CP}
+and the local count at $\sigma=1/2$. By~\eqref{size} the
+error from a group divided by $A$ is
+\[
+       \ll Q^{4/21-(4-\delta-2.41)(1-\sigma)+o(1)}.
+\]
+Here $(80/21-2.41)0.14>0.195>4/21$, giving a fixed saving.
+For all larger $\sigma$ bound the sum over $d$ trivially
+by $O(AX^{\sigma-1})$. At heights $T\le Q^{3/2}$ the
+same classical density estimate gives the count
+$\ll Q^{3.615(1-\sigma)}\log^C Q$.
+At higher heights the conductor is at most
+$(\log(T/2))^2$ for large $Q$, so~\eqref{density} yields
+weighted counts of size at most
+\[
+ \begin{cases}
+      Q^{3.804(1-\sigma)+o(1)},&0.86<\sigma\le0.925,\\
+      Q^{3.6(1-\sigma)}\log^C Q,&0.925<\sigma\le1 .
+ \end{cases}
+\]
+The first estimate saves a fixed power since
+$3.804<80/21$ and $1-\sigma\ge0.075$. In the remaining
+estimates with only logarithmic losses, each nonempty
+group saves all powers of the logarithm by the zero-free
+region and small-height discussion in~\cite{CP}, since
+$X\ge Q^{80/21}$.
+
+Summing over the groups proves
+$\varphi(D)\mathcal P\sim(\int W)A>0$. Each individual
+interval has length $O(X/Q^2)=O(\sqrt X)$, so higher
+prime powers are negligible as in~\cite{EX}. This proves
+Lemma~\ref{quotient}.
+
+
+\section{Application}
+
+Consider $m$ above the interval of~\cite{PI}, choosing
+the exponent loss there sufficiently small. Use its
+word bound and choice of $k,g,K$ and its reduction
+$n=aN$ with $a=o(\log n)$ a power of two and
+$N\equiv4\bmod8$; the large-two-part case is unchanged.
+Put
+\[
+              y=1-m/n,\qquad Q=100/\sqrt y .
+\]
+For the remaining range of Theorem~\ref{main} we have
+$n^{1/6+\epsilon_1}\le Q\le100n^{21/122-\epsilon/2}$
+for some fixed $\epsilon_1>0$, assuming $\epsilon$
+sufficiently small. Thus $N=Q^{6-\delta}$ with
+$0\le\delta\le4/21-\epsilon_0$ for fixed $\epsilon_0>0$.
+These parameters satisfy the range in~\cite{AC} with
+$\eta=\epsilon_0$, since $\beta=34/21$.
+
+Use Lemma~\ref{quotient} with $h_*=d_0+B_0+B_1$,
+$a_*=-4B_0-1$ as in~\cite{PI}, and
+\[
+        I=[10^{-6},1.5\cdot10^{-6}],\qquad
+        J=[10^{-7},10^{-6}].
+\]
+The adjustments in~\cite{AC} preserve these classes.
+Put $t=4bcr^2$, $s_0=\pi+1$, $s_1=N-th-s_0$.
+As $4Q^2\le t\le32Q^2$, the remainder $N-(t+2)h$
+lies between $4\cdot10^{-6}N/Q^4$ and
+$4.9\cdot10^{-5}N/Q^4$, whereas
+$0<s_0-Z<3\cdot10^{-7}N/Q^4$ and $Z-h=o(N/Q^4)$.
+Hence $s_0,s_1\ge h$ and
+\[
+         (1.9-o(1))N/t\le N-ts_j\le(2+o(1))N/t .
+\]
+Indeed $N-tZ=2Z$ and $32^2\cdot5\cdot10^{-5}<0.1$.
+Both $s_j\equiv-4B_j\bmod32K$ by $t\equiv4\bmod32K$
+and the stated classes. The first is a Paley order and
+the second is a multiple of $g$, hence a Hadamard order
+by the same input as in~\cite{PI}. Finally
+$40000\le ty\le320000$ gives
+$10000ah\le a th-m\le400000ah$ for sufficiently large
+$n$. The theorem of~\cite{AC} proves Theorem~\ref{main}.
+
+The result is asymptotic and depends on the external inputs
+of the cited notes. It makes no assertion of a full matrix
+at an unresolved order.
+
+\begin{thebibliography}{9}
+\bibitem{PI} AIM 026, Stage XXXIV, General,
+\texttt{Power\_Interval.tex}.
+\bibitem{AC} AIM 026, Stage XXXIV, General,
+\texttt{Auxiliary\_Cores.tex}.
+\bibitem{UA} AIM 026, Stage XXXIV, General,
+\texttt{Unequal\_Quotient.tex}.
+\bibitem{EX} AIM 026, Stage XXXIV, Maximum,
+\texttt{Exponent\_79\_119.md}.
+\bibitem{CP} AIM 026, Stage XXXIV, Maximum,
+\texttt{Coupled\_primes.md}.
+\bibitem{Bo} J. Bourgain, \emph{Decoupling, exponential sums
+and the Riemann zeta function}, Theorem 6,
+\url{https://arxiv.org/pdf/1408.5794}.
+\end{thebibliography}
+\end{document}

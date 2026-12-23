@@ -1,0 +1,449 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\one}{\mathbf1}
+\newcommand{\Had}{\mathsf H}
+\newcommand{\cD}{\mathcal D}
+\title{All sufficiently large admissible maximal row counts at a common width}
+\author{Puniru}
+\date{}
+\begin{document}
+\maketitle
+
+Call a matrix with pairwise orthogonal sign rows maximal if no other
+sign row is orthogonal to it. We write $\cD(N)$ for the set of
+deficits $N-m$ of maximal $m$-row matrices at width $N$, including
+zero if a full matrix exists. Put
+\[
+          \cD_*=\{0,8,12\}\cup\{14,15,16,\ldots\}.
+\]
+\begin{theorem}\label{main}
+There are absolute positive integers $C,N_0,K_0$ such that
+\[
+   \cD_*\cap[0,N-C]\subseteq\cD(N)
+             \qquad(N=2^K N_0,\ K\ge K_0).
+\]
+\end{theorem}
+
+Thus along a sequence of successive doublings, all sufficiently
+large row counts whose deficits belong to $\cD_*$ occur at once
+at each width. Different counts use different matrices.
+The bound $C$ here is very large and no optimality is claimed.
+The theorem strengthens the simultaneous range in
+Nowicki--Eve~\cite[IV, collected p.~53]{IV}, where a multiple of
+$\sqrt N$ replaces $C$. We use the finite theorem from the companion
+note~\cite{common} only with two fixed odd factors and ordinary
+classical full orders. In particular the exponent preprint used in
+a different corollary there is unnecessary for Theorem~\ref{main}.
+
+The main issue is to vary a small maximal row count at fixed width.
+Orthogonally adjoining even one row is impossible. We construct a
+maximal matrix whose row space can instead be included in two larger
+orthogonal sign row spaces by replacing a row. Their two increments
+are coprime. A construction by independent choices in tensor factors
+then produces entire intervals of row counts.
+
+\section{Low degree moments on an affine congruence}
+
+Fix an odd prime $p$ and an integer $s\ge1$. For $r\in\{\pm1\}^s$ set
+\[
+    F(r)=c_0+\sum_{i=1}^s c_i r_i,\qquad
+    \mathcal Z=\{r:F(r)=0\bmod p\},
+\]
+where all $c_i$ are integers and $c_i\ne0\bmod p$ for $i\ge1$.
+Suppose every residue occurring among $c_1,\ldots,c_s$ occurs at
+least $5p$ times. For $d=1,2$ use a linear functional $\mu$ on
+polynomials of degree at most $d$ on the cube, always reducing
+$r_i^2=1$. Signed integer counts on $\mathcal Z$ act on polynomials
+by summing evaluations with those counts.
+\begin{lemma}\label{lattice}
+A functional $\mu$ is realized by signed integer counts on $\mathcal Z$
+if and only if the following conditions hold.
+\begin{enumerate}
+\item Its values on the squarefree monomials of degree at most $d$
+in $e_i=(1+r_i)/2$ are integral (including the constant).
+\item $\mu(F)\equiv0\bmod p$.
+\item For $d=2$ also
+\[
+    \mu(r_i F)\equiv0\bmod p\quad(1\le i\le s),\qquad
+    \mu(F^2)\equiv0\bmod p^2 .
+\]
+\end{enumerate}
+For $d=1$ the same conclusion holds with the multiplicity
+hypothesis weakened to $3p$.
+\end{lemma}
+
+\begin{proof}
+Necessity follows by evaluation. For sufficiency work in the
+binary variables $e_i$. The vector of the indicated monomial
+values is integral by hypothesis. By Smith normal form it belongs
+to the integer span of the evaluation vectors exactly when it
+annihilates every linear character into $\Q/\Z$ that vanishes on
+those vectors. Indeed a nonzero residue in a cyclic quotient, or
+a nonzero component in a free quotient, can be detected by such a
+character. We therefore consider polynomials $P$ in the squarefree
+binary monomials with coefficients in $\Q/\Z$, of the indicated
+degree, vanishing on $\mathcal Z$.
+
+In binary coordinates let $t_i=2c_i\bmod p$ be the weights.
+For a linear $P$, exchanging a single $1$ between two positions of
+the same weight shows that their coefficients agree.
+The remaining coordinates can always satisfy the required
+congruence since there are at least $p-1$ other equal nonzero
+weights. Hence $P$ is a polynomial in the numbers $\nu_t$ of ones
+at each weight $t$.
+
+We record the reduction for any such count polynomial, of either
+degree. Choose one occurring weight $t_0$. Multiply the affine
+congruence by a unit so the coefficient of $\nu_{t_0}$ is $1$,
+and choose an integer lift
+\[
+           y_0=\alpha+\nu_{t_0}+\sum_{t\ne t_0}\alpha_t\nu_t .
+\]
+Use $y_t=\nu_t$ for $t\ne t_0$. This is an invertible affine
+integer change of coordinates. Count polynomials are written in
+the binomial basis through degree two, including $\binom{\nu_t}{2}$
+for pairs of equal weight. The same basis works after this
+change since binomial polynomials composed with integral affine
+forms have integral binomial-basis coefficients (take finite
+differences at zero). For fixed other counts in their boxes the
+allowed $\nu_{t_0}$ include at least three consecutive points in
+the relevant progression of step $p$. By finite differences $P$
+therefore vanishes for all $y_0\in p\Z$ and those fixed other
+counts. With $y_0$ so fixed, finite differences in each other
+coordinate extend vanishing to their entire integer lattice.
+In degree one this shows $P=a y_0/p$ for an integer $a$.
+Equivalently $P$ is an integer multiple of $F/p$ in $\Q/\Z$.
+
+In degree two first consider a general polynomial with coefficients
+$b_{ij}=b_{ji}$ on $e_ie_j$ for distinct indices. If $i,j$ have
+equal weight, compare $(e_i,e_j)=(1,0)$ and $(0,1)$.
+The difference of the two restrictions is a linear polynomial
+vanishing on the remaining affine congruence. The linear case
+applies after removing these two positions. Consequently there is
+a $\lambda_{ij}\in\F_p$ such that for every $k\notin\{i,j\}$,
+\[
+             b_{ik}-b_{jk}=\lambda_{ij}t_k/p
+                          \quad\text{in }\Q/\Z .
+\]
+For three indices of the same weight the coefficients
+$\lambda_{ij}$ add along paths, by testing on a fourth coordinate
+whose weight is nonzero. Choose integers $d_i$ with
+$d_i-d_j\equiv\lambda_{ij}\bmod p$ within each class. Subtract
+$F\sum_i d_i e_i/p$ from $P$, reducing $e_i^2=e_i$. The new
+quadratic coefficients are constant on unordered weight pairs.
+An exchange again shows equality of the linear coefficients
+within each weight class. The remainder is a count polynomial.
+
+Apply the count reduction. At $y_0=0$ all terms independent of
+$y_0$ vanish by uniqueness of binomial coefficients. The remaining
+expression has the form
+\[
+     A y_0+B\binom{y_0}{2}+\sum_{t\ne t_0} C_t y_0 y_t .
+\]
+Vanishing at $y_0\in p\Z$ is equivalent to
+$p^2B=0$, $pA+\binom p2 B=0$ and $p C_t=0$.
+Since $p$ is odd write $B=2u/p^2$ and then
+$A=u/p^2+a/p$. Thus the expression is a sum of an integer
+multiple of $y_0^2/p^2$ and $y_0/p$ times an integral affine form.
+Since $y_0$ is a unit multiple of $F$ modulo $p$, their integer
+lifts differ after scaling by $p$ times an integral affine form.
+Substitution gives the claimed annihilators in terms of $F^2/p^2$
+and $F/p$ times integral affine forms in the $e_i$.
+In particular $\mu(e_iF)$ is integral and annihilated modulo $p$
+because $2\mu(e_iF)=\mu(F)+\mu(r_iF)$ and $p$ is odd. All
+characters vanish on the proposed moment vector as required.
+\end{proof}
+
+\begin{lemma}\label{positive}
+For fixed $p$ and all sufficiently large $s$, uniformly over the
+nonzero weights, there is a rational probability distribution on
+$\mathcal Z$ positive at every point, with all means
+$\mathbb E r_i=0$ and all $\mathbb E r_i r_j=0$ for $i\ne j$.
+\end{lemma}
+\begin{proof}
+For subsets $I$ of size at most two put $r_I=\prod_{i\in I}r_i$,
+and let $d=1+s+\binom s2$. With expectation on the uniform cube
+set
+\[
+ G_{I,J}=p\,\mathbb E[1_{\mathcal Z} r_I r_J].
+\]
+In the character expansion of the congruence the zero frequency
+contributes the identity. Each nonzero frequency has at least
+$s-4$ independent cosine factors of modulus at most
+$\rho=\cos(\pi/p)<1$, and the other factors have modulus at most
+one. Thus every entry of $G-I_d$ is bounded in modulus by
+$\epsilon=(p-1)\rho^{s-4}$. When $d\epsilon<1/2$ the maximum
+row sum norm estimate for the inverse shows
+$\|G^{-1}e_\emptyset-e_\emptyset\|_1\le2d^2\epsilon$.
+This tends to zero. With $a=G^{-1}e_\emptyset$, assign mass
+$p\,2^{-s}\sum_I a_I r_I$ to each point of $\mathcal Z$.
+It is positive for large $s$, is rational by the original
+definition of $G$, and the desired moments including total mass
+one are the entries of $Ga$.
+\end{proof}
+
+\section{A maximal matrix admitting several row replacements}
+
+We first specify a small profile independent of the eventual
+width. For $d=3,4$, take the sign columns of length $d^2$ with
+exactly $(d^2-d)/2$ negatives. There are respectively $84$ and
+$8008$ columns. Form their Cartesian product of size
+$R=84\cdot8008$, with matrices $X_3,X_4$ giving the respective
+sign projections on this set. Denote their vertical stack by $X$.
+Each $X_d$ has column sums $d$, row sums $R/d$, and row Gram
+$R I_{d^2}$. The last fact follows by permutation symmetry and
+squaring the column sum. Cross-orthogonality between $X_3$ and
+$X_4$ is neither assumed nor required.
+
+\begin{lemma}\label{profile}
+The span of all rows of $X$ after subtracting their means contains
+no sign vector. There is an integer vector $v\in\Z^R$ orthogonal
+to these centered rows such that $u\cdot v\ne0$ for every sign
+vector $u$ of length $R$.
+\end{lemma}
+\begin{proof}
+A centered linear combination for one factor is a linear form on
+the indicators of all $k$-subsets of $[d^2]$, shifted to have mean
+zero, where $k=(d^2-d)/2$. If it takes only two values, exchanging
+one index shows every difference of two coefficients is zero or
+has a fixed absolute value. Thus there are exactly two coefficient
+levels. If both levels contain at least two indices, fix $k-2$
+indices outside two chosen indices of each level and vary the last
+two. This gives at least three distinct values because
+$2\le k\le d^2-2$. Thus one coefficient is exceptional and the two
+frequencies are $k/d^2$ and $1-k/d^2$, which are unequal.
+A centered sign is impossible. In the product, a sum of two
+nonconstant functions of the separate factors has at least
+three values by varying the factors independently. This proves
+the first assertion. In the rational orthogonal complement of
+the centered rows each sign imposes a proper hyperplane by that
+assertion. Finitely many proper hyperplanes cannot cover a
+rational vector space, and clearing denominators gives $v$.
+\end{proof}
+
+Choose once and for all a prime $p>2R$ larger than every
+$|u\cdot v|$ for the finite set of signs. In particular
+$c_0=\one\cdot v$ is nonzero modulo $p$.
+The same $p$ will be used throughout the construction.
+
+\begin{theorem}\label{small}
+There is a finite collection of integers $m_\alpha>4B$, indexed
+by the units $\alpha$ modulo $p^2$, with the following property.
+For every sufficiently large $n$ divisible by $2R$ and prime to
+$p$, putting $m=m_{n\bmod p^2}$, there exist three maximal
+matrices of width $n$ with row counts
+\[
+                      m,\qquad m+8,\qquad m+15.
+\]
+The row spaces of the latter two both contain that of the first.
+Each is obtained by replacing the constant row of the first
+matrix with the indicated profile repeated across the width.
+Here $B=1440$ as in~\cite{common}.
+\end{theorem}
+\begin{proof}
+Fix the unit class $\alpha$. Take a sufficiently large integer
+$M$ so $m=2^R M\equiv\alpha\bmod p^2$.
+Let $U$ have $m$ rows of length $R$, consisting of every sign
+row repeated $M$ times. Distinguish an all-ones row as row zero.
+Then
+\[
+            U^{\mathsf T}U=m I_R,\qquad c=Uv,\qquad
+            U^{\mathsf T}c=mv .
+\]
+Every component of $c$ is nonzero modulo $p$, and $M$ can be
+taken large enough for Lemmas~\ref{lattice} and~\ref{positive}
+on the other $s=m-1$ rows, since each occurring coefficient there
+occurs at least $M-1$ times.
+
+Write $n=RL$ with $L$ even. Each of the $R$ positions $u$ of
+the profile will occur $L$ times. In one distinguished column per
+position use the column $U_{*,u}$. For all remaining columns put
+row zero equal to one and the other entries equal to some
+$r\in\mathcal Z$, where
+$F(r)=c_0+\sum_{j=1}^s c_j r_j$.
+Any such choice is unextendible as soon as it is orthogonal.
+Indeed, the linear combination of the rows with coefficients $c$
+reduces modulo $p$ to $mv$ on the distinguished columns and zero
+elsewhere. No sign vector pairs to zero with this combination
+because $p\nmid m$ and by the choice of $v,p$.
+
+We construct the remaining columns using signed counts first.
+Let $T_{u,j}$ be the desired sum of row $j>0$ over the $L$
+copies of position $u$, including the distinguished column.
+We require
+\begin{equation}\label{T}
+    XT_{*,j}=0,\qquad T_{u,j}\equiv0\pmod2,\qquad
+    \sum_{j=1}^s c_j T_{u,j}\equiv m v_u-Lc_0\pmod p.
+\end{equation}
+Take $T_{*,j}=0$ for $j>1$ and
+$T_{*,1}=\lambda(Rv-c_0\one)$ with an even integer
+$\lambda$ satisfying $\lambda c_1\equiv L\bmod p$.
+This works because $X(Rv-c_0\one)=0$ and $m\equiv n=RL\bmod p$.
+In particular each $T_{*,j}$ sums to zero, since $\one$ belongs
+to the row span of $X$.
+
+At each position the desired remaining count is $L-1$ and the
+first moments are $T_{u,j}-U_{j,u}$.
+They have the right parity and their moment of $F$ is zero
+modulo $p$ by~\eqref{T} and $U^{\mathsf T}c=mv$.
+The degree-one case of Lemma~\ref{lattice} gives integer counts,
+possibly negative, at each position.
+
+For total moments on all remaining columns we require the augmented
+Gram matrix, with row zero the constant, to be
+\[
+                 G=n I_m-UU^{\mathsf T}.
+\]
+It has diagonal $n-R$ and constant-row pairings equal to the sums
+of the just specified first moments. Its degree-two binary moments
+are integral. Indeed the moments of the full target $nI_m$ are
+$n,n/2,n/4$ in binary degrees zero, one and two, and we
+subtracted actual columns. Also
+\[
+              Gc=(n-m)c,\qquad c^{\mathsf T}Gc=(n-m)c^{\mathsf T}c.
+\]
+The first vanishes modulo $p$ and the second modulo $p^2$,
+so Lemma~\ref{lattice} gives aggregate signed integer counts
+realizing $G$. Subtract the sum of the previous position tables
+from this aggregate table. The difference has zero count and
+zero first moments. Add it at one position. This gives signed
+integer tables satisfying all requirements together.
+
+To ensure nonnegativity choose the strictly positive rational
+law of Lemma~\ref{positive} and clear denominators to obtain
+an integer table with $a$ entries counted with multiplicities,
+first moments zero and augmented Gram $a I_m$.
+For each admissible class of $L$ modulo $2ap^2$ construct the
+signed tables just described at one positive representative.
+Adding $2p^2$ copies of this positive table at every position
+increases $L$ by $2ap^2$, leaves the $T$-conditions exact,
+and adds $2Rap^2 I_m$ to the total Gram as required.
+After finitely many additions all counts are nonnegative forever.
+There are finitely many classes, and finitely many $\alpha$.
+Thus the width threshold may be uniform.
+
+The resulting matrix has orthogonal sign rows and is maximal by
+the distinguished-column argument. Replace row zero by the
+$d^2$ rows of $X_d$, each position repeated $L$ times.
+These have Gram $nI_{d^2}$ and pair to zero with the other rows
+by~\eqref{T}. Their sum is $d$ times the old row, hence maximality
+persists by containment of row spaces. The choices $d=3,4$ give
+the two promised increments.
+\end{proof}
+
+\paragraph{Generality of the replacement.}
+The proof uses only the existence of a common finite uniform list
+of profiles spanning the constant, each profile having orthogonal
+sign rows, and the absence of a sign vector in the sum of their
+centered row spaces. Thus the statement works for any such fixed
+list after replacing $R$, the increments and $p$ accordingly
+(repeat the common list of positions four times first if needed
+to make $4\mid R$).
+In particular any finite list of integers $d\ge3$ gives increments
+$d^2-1$ by the same subset construction and a Cartesian product.
+The two sizes in Theorem~\ref{small} are chosen for their coprimality.
+
+\section{From three small sizes to the whole range}
+
+\begin{lemma}\label{tensor}
+Suppose $A$ is maximal at width $n$ and each of a set of
+orthogonal sign matrices of that width has row space containing
+$\operatorname{row}(A)$. For any Hadamard order $k$, every sum
+of $k$ of their row counts, with repetitions, is the size of a
+maximal matrix at width $kn$.
+\end{lemma}
+\begin{proof}
+For each row $h_i$ of $H_k$ choose one matrix $A_i$ independently,
+and stack $h_i\otimes A_i$. Orthogonality follows directly.
+The span contains $\R^k\otimes\operatorname{row}(A)$, so any
+orthogonal sign would restrict to an orthogonal sign for $A$
+in each of the $k$ blocks. This is impossible.
+\end{proof}
+
+In particular for the sizes in Theorem~\ref{small} all integers
+in $[k(m+1),k(m+8)]$ occur once $k\ge105$.
+Indeed for $k\le x\le8k$ take $0\le u\le7$ with
+$15u\equiv x\bmod8$. Then $v'=(x-15u)/8$ is nonnegative and
+$u+v'\le k$, giving size $km+15u+8v'$.
+
+Set $\ell=p(p-1)$ and $m_*=\max_\alpha m_\alpha$.
+There are constants $J$ and $X_0$ such that for every real
+$X\ge X_0$ there is
+\begin{equation}\label{dense}
+      X\le k=2^{a\ell}5^{b\ell}\le
+      \left(1+\frac7{m_*+1}\right)X,\qquad
+      0\le b\le J,\quad a\ge2b,\quad k\ge105.
+\end{equation}
+To see this take logarithms to base $2$ and divide by $\ell$.
+The irrational rotation with step $\log_2 5$ is dense modulo one,
+so a sufficiently long finite initial segment has largest circular
+gap below $\ell^{-1}\log_2(1+7/(m_*+1))$.
+Rounding forward to the next such residue and taking the indicated
+integer part proves~\eqref{dense}, since $b$ is bounded.
+Every such $k$ is a Hadamard order by tensoring copies of $H_{20}$
+and $H_2$, and $k\equiv1\bmod p^2$ by Euler's theorem.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use the finite theorem of~\cite{common} with $B=1440$, $t=2$,
+$q_1=3$, $q_2=q=(5^j\cdot7\cdot11\cdot13)^4$, $w=4$,
+$h=2^K$ and $D=h/2$.
+The needed orders $4,12,4q$ are classical by~\cite{MX}.
+Fix $j$ large enough that $4j\ge J\ell$ and
+$2B\cdot3q/5^{J\ell}$ exceeds the threshold of
+Theorem~\ref{small}. For all sufficiently large $K$ the finite
+theorem applies since $q$ is fixed. Put
+\[
+        N=Bh\cdot3q,\qquad M_0=B(h+4(q+1))\le2Bh .
+\]
+Every desired row count from $M_0$ to $N$ already occurs by that
+theorem, subject to its deficit being in $\cD_*$.
+
+For any integer $m'\in[C,M_0]$, set
+$m=m_{N\bmod p^2}$, valid since $p$ divides none of the factors of
+$N$. Apply~\eqref{dense} to $X=m'/(m+8)$, taking the absolute
+$C$ larger than $(m_*+8)X_0$. We obtain
+\[
+                 \frac{m'}{m+8}\le k\le\frac{m'}{m+1}
+                   \le\frac{2Bh}{m+1}<\frac h2 .
+\]
+Hence $k\mid N$ by the bound on $b$ and the choice of $j$.
+The width $n=N/k$ is divisible by $2R$.
+Indeed $R=2^5\cdot3\cdot7^2\cdot11\cdot13$, $2^5\mid B$,
+and the power of two dividing $k$ is at most $h/2$.
+The width is also larger than the threshold of
+Theorem~\ref{small} since $n>2B\cdot3q$.
+Finally $n\equiv N\bmod p^2$. Thus the three small matrices of
+Theorem~\ref{small} at width $n$ use exactly this $m$.
+Lemma~\ref{tensor} and the interval following it give $m'$ rows
+at the prescribed common width $N$. This proves the theorem with
+$N_0=3Bq$.
+\end{proof}
+
+\paragraph{Scope and dependencies.}
+The argument is an existence proof. The thresholds and the
+auxiliary finite arrays are too large for a useful direct search.
+It does not resolve Hadamard existence outside the full orders
+already used and does not determine the smallest maximal row count.
+The cited finite theorem uses the small exact seed checks of
+\texttt{verify\_seeds.py}. The present proof requires no search
+through the large constructed widths.
+
+\begin{thebibliography}{9}
+\bibitem{IV} M. Nowicki and Eve, \emph{Siora IV, Maximal partial
+Hadamard matrices}, author-hosted draft, 19 December 2026,
+\href{https://maciejnowicki-hyperintelligence-eve.com/paper/25424272-neul-siora-i-vi-advances-toward-the-hadamard-conjecture-improved-symmetric-exponen/}{collected record 25424272}.
+\bibitem{MX} M. Muzychuk and Q. Xiang, \emph{Symmetric Bush-type
+Hadamard matrices of order $4m^4$ exist for all odd $m$},
+\url{https://arxiv.org/abs/math/0501026}.
+\bibitem{common} AIM 026, Stage XXXIV, \emph{Simultaneous maximal
+partial Hadamard sizes at a common width},
+\texttt{Common\_Order\_Spectrum.tex}, Theorem~2 (finite theorem).
+\end{thebibliography}
+\end{document}

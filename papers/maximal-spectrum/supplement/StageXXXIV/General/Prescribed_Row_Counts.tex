@@ -1,0 +1,424 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\one}{\mathbf1}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\diag}{\operatorname{diag}}
+\title{Prescribing the size of a maximal orthogonal family of signs}
+\author{Puniru}
+\date{}
+\begin{document}
+\maketitle
+
+A maximal $m\times n$ partial Hadamard matrix has pairwise
+orthogonal sign rows and no perpendicular sign row. We write
+$\cD(n)$ for the set of attainable deficits $n-m$ and put
+$\cD_*=\{0,8,12\}\cup\{14,15,\ldots\}$.
+The following extension of the construction of~\cite{DL}
+prescribes every integer row count in a range, including odd
+counts. Its common congruence obstruction enables independent
+choices at a larger width.
+
+\begin{theorem}\label{small}
+There are absolute constants $C,K$ with the following property.
+Suppose $4\mid n$, $p\ge11$ is a prime not dividing $n$, and
+\[
+              m\ge C\log p,\qquad n\ge C m^{20}p^K.
+\]
+There is a maximal $m\times n$ sign matrix whose row space
+modulo $p$ contains the indicator of the first $p-2$ coordinates.
+\end{theorem}
+
+\begin{corollary}\label{range}
+At every sufficiently large width $n$ divisible by four, each
+integer $m$ from $C'\log\log n$ to $n^{1/21}$ occurs as the size
+of a maximal orthogonal family of signs. At widths omitting a
+fixed prime $p\ge11$ one can replace $C'\log\log n$ by a constant
+depending only on $p$.
+\end{corollary}
+\begin{proof}
+By the prime number theorem some prime $11\le p\le2\log n$
+does not divide $n$ for all large $n$. The hypotheses hold
+through the claimed range by absorbing any fixed power of
+$\log n$ into $n^{1/21}$. The fixed prime case follows directly.
+\end{proof}
+
+\begin{theorem}\label{common}
+There are absolute integers $J,C_*,K_0$ such that at every width
+\[
+              N=1440\cdot3\cdot5^J\cdot2^k,\qquad k\ge K_0 ,
+\]
+we have
+\[
+            \cD_*\cap[0,N-C_*]\subseteq\cD(N).
+\]
+\end{theorem}
+Theorem~\ref{common} gives a second proof of a bounded loss from
+$N$ in the simultaneous range. Compared with~\cite{BE}, it uses
+no large auxiliary prime, unequal-size replacement profiles,
+irrational rotation or unbounded family of full orders beyond
+tensoring a fixed finite collection. It depends on the finite
+theorem of~\cite{CO} and the small seeds checked there. The
+choices of matrices at the same width need not be nested.
+We make no claim that $1/21$ or the thresholds are sharp.
+
+\section{A congruence with any sufficiently large number of rows}
+
+Write $g=\lfloor m/512\rfloor$ and $\delta=m-512g$.
+Take $g$ groups of rows, of which $\delta$ have size $513$
+and the others size $512$. Their sizes form a vector $h$ and
+$D=\diag(h)$. Put $r=p-2$.
+For matrices use $\|\cdot\|_\infty$ for the maximum absolute
+row sum and $\|\cdot\|_1$ for the maximum absolute column sum.
+For vectors use the ordinary max norm.
+The bounds below hold on enlarging absolute $C,K$ as necessary.
+
+\begin{lemma}\label{short}
+There is a vector of odd positive integers $z_i\le p/2$, with
+$z_1=1$ and $h_1=512$, for which
+\[
+                    z^\top D z\equiv nr\pmod {p^2}.
+\]
+The lattice $\Lambda=\{a\in\Z^g:z^\top a\equiv0\bmod p\}$
+has a basis matrix $B$ satisfying
+\[
+         \|B\|_\infty\le13,\qquad \|B\|_1\le6,\qquad
+         \max_{i,j}|(B^{-1})_{ij}|\le p^{K_1}
+\]
+with $K_1$ absolute, independently of $g$.
+\end{lemma}
+\begin{proof}
+Use the short presentation of~\cite{DL} first on $g_0=O(\log p)$
+coordinates of size $512$. Here are the details.
+Start with 1 and generate the powers $3^j$ up to
+$s=\lfloor\log_3(p/2)\rfloor$ by tripling.
+Starting again at the initial 1, generate $p$ with steps
+$w'=3w+2e$, $e\in\{-1,0,1\}$, using a separate chain of copies
+of 1 for the additive inputs. Indeed the inverse step chooses
+the unique $e$ making the previous term integral and gives a
+smaller positive odd term until 1. Omit the terminal $p$ as a
+coordinate, keeping its expression as a relation. All
+intermediate terms are at most $(p+2)/3$. For each $0\le j<s$
+supply 400 further entries chosen as copies of $3^j$ or $3^{j+1}$.
+Use one chain per power for these copies. Fill out the remaining
+$g-g_0$ coordinates by a chain copying the initial 1.
+Place all $\delta\le511$ larger groups in this last chain, which
+is possible by choosing $C$ sufficiently large.
+
+Changing $k_j$ of the 400 entries from the smaller to the larger
+power changes $z^\top Dz$ by $512\cdot 8 k_j9^j$.
+The sums of the $k_j9^j$ cover all integers from 0 to
+$50(9^s-1)$ by overlap of the digit intervals.
+This upper end exceeds $p^2-1$ by $3^s>p/6$ for $p\ge13$,
+and is $400$ for $p=11$. The coefficient is a unit modulo $p^2$.
+
+For each new coordinate take the relation to its predecessors
+as a column of $B$, and take the terminal relation described
+above. Eliminating the new generators leaves just one generator
+killed by $p$, so the columns form a basis of $\Lambda$.
+Each relation has absolute sum at most $1+3+2$. Each coordinate
+appears as output at most once. The initial 1 feeds at most two
+triplings and three copying chains. Other coordinates in the
+short presentation feed at most one tripling, a copy, and an
+additive input, so the row bound follows.
+The inverse of the initial block has entries bounded by
+$6^{g_0-1}$ by the cofactor bound. Append the last chain as a
+lower bidiagonal block with diagonal 1 and subdiagonal $-1$,
+with a single coupling $-1$ in the upper right block and lower
+left block zero. Its own inverse has entries 0 or 1. Block
+inversion therefore gives the same entry bound independently
+of the length of that chain.
+\end{proof}
+
+For a column $u$ of signs let $a_i$ be its group sum, using the
+full sum throughout, so $a\equiv h\bmod2$. Let $c$ repeat each
+$z_i$ on its group. We prescribe the first $r$ columns as
+exceptions with shapes $a_j$ such that
+\begin{equation}\label{exc}
+   z^\top a_j\equiv n\pmod p,\qquad
+   \sum_{j=1}^r a_j=Dz,\qquad
+   \sum_{j=1}^r u_{k,j}=z_i\quad(k\text{ in group }i).
+\end{equation}
+For this take any integer $a'$ with the prescribed parity and
+residue, possible since $z_1=1$ and $p$ is odd.
+By Lemma~\ref{short}, $Dz-r a'\in2\Lambda$ since $r,z_i$
+are odd. Write it as $2Bv$ and split $v$ into $r$ integer
+vectors $v_j$ by distributing each coordinate as evenly as
+possible. Then $a_j=a'+2Bv_j$ differs from $Dz/r$ in max norm
+by at most 26. The entries of $Dz/r$ have absolute value at
+most $513\cdot11/18$, so all shapes are feasible.
+Allocate the $(h_i+(a_j)_i)/2$ positive entries in column $j$
+cyclically in group $i$, continuing from the previous column.
+Their total is $h_i(r+z_i)/2$, giving~\eqref{exc} in every row.
+
+Require $z^\top a\equiv0\bmod p$ for every ordinary column.
+Then the row combination with coefficients $c$ is congruent to
+$n$ times the indicator of the first $r$ coordinates. Since
+$p\nmid n$ and $r$ is odd and below $p$, no sign is perpendicular
+to the resulting row space.
+
+\section{The affine lattice of ordinary shapes}
+
+Prescribe sign row sum $\mu_i$ in group $i$, choosing $\mu$ with
+entries divisible by four, supported at the first group,
+$|\mu_1|\le4p$, and satisfying
+\[
+                    z^\top D(\mu-z)=0\bmod p.
+\]
+This is possible since $512$ is prime to $p$.
+On the $L=n-r$ ordinary columns the required first and second
+shape sums are
+\[
+             b=D(\mu-z),\qquad
+             M=nD-\sum_{j=1}^r a_j a_j^\top .
+\]
+In particular $b\in\Lambda$, $Mz\equiv0\bmod p$ and
+\[
+ z^\top M z
+   \equiv n z^\top Dz-2n z^\top Dz+r n^2
+   \equiv0\pmod {p^2},
+\]
+using $(z^\top a_j-n)^2\equiv0\bmod p^2$.
+A representative for the ordinary shapes is $a_0=B\xi$,
+where $\xi_i\in\{0,1\}$ solve $B\xi\equiv h\bmod2$,
+possible because $|\det B|=p$ is odd. Thus $\|a_0\|_\infty\le13$
+and the ordinary shapes are in $a_0+2B\Z^g$.
+
+We verify all arithmetic needed to realize the moments by
+integer shape counts. Use formal sums on the ordinary columns
+prescribed by the targets. Put $w=(a-a_0)/2$. Then
+\[
+       b_w=(b-La_0)/2,\qquad
+       M_w=(M-ba_0^\top-a_0b^\top+La_0a_0^\top)/4.
+\]
+These are integral and $\diag(M_w)\equiv b_w\bmod2$.
+Indeed let $X_k=(1+u_k)/2$ be the row bits in a column.
+Over the entire width the formal target single and distinct pair
+counts in groups $i,j$ are
+\[
+     \sum X_k=(n+\mu_i)/2,\qquad
+     \sum X_k X_l=(n+\mu_i+\mu_j)/4\quad(k\ne l).
+\]
+They are integral and their aggregate signed moments are
+$D\mu,nD$. Subtract the actual exceptions. Each $w_i$ is now
+an integral affine expression in the bits, namely the group bit
+sum minus $(h_i+(a_0)_i)/2$. Its square minus itself has even
+integral coefficients on reducing $X_k^2=X_k$.
+This proves the assertions without assuming a realizing sample.
+
+Also $b_w\in\Lambda$, $M_w z\equiv0\bmod p$ and
+$z^\top M_w z\equiv0\bmod p^2$ by the above congruences and
+$a_0\in\Lambda$. Hence
+\begin{equation}\label{basis}
+      b'=B^{-1}b_w,\qquad M'=B^{-1}M_w B^{-\top}
+      \quad\text{are integral},\qquad
+      \diag(M')\equiv b'\pmod2.
+\end{equation}
+For integrality, replacing the first row of the identity by
+$z^\top$ is a unimodular change taking $\Lambda$ to the lattice
+with first coordinate divisible by $p$. Dividing both the first
+row and the first column of the transformed matrix by $p$ is
+allowed by the two congruences. Changing back to the chosen
+basis is unimodular. For parity, the diagonal of a symmetric
+matrix transforms linearly under congruence in characteristic two,
+and $B$ is invertible there.
+
+\section{Realization and size estimates}
+
+First we realize real moments on shapes $a\in a_0+2B\Z^g$
+of max norm at most 100. For any mean $\alpha$ and symmetric
+second moment $H$ with
+\[
+           \|\alpha\|_\infty\le1/g,\qquad
+           \|H-D\|_\infty\le1
+\]
+put $V=H-\alpha\alpha^\top-BB^\top$.
+Its distance from $512I$ in maximum row sum norm is at most
+$1+1+13\cdot6+1=81$. Thus $V$ is positive definite and its
+positive square root has norm at most $2\sqrt{512}$ by the
+binomial series. For a uniform sign vector $\eta$ put
+$u=\alpha+V^{1/2}\eta$. Independently round each coordinate
+of $B^{-1}(u-a_0)/2$, conditional on $u$, to an integer with
+the given mean and variance exactly $1/4$. For an input $k+x$
+with $k$ integral and $0\le x<1$, mix the two mean-preserving
+laws on $\{k,k+1\}$ and $\{k-1,k+2\}$ whose variances are
+$x(1-x)$ and $(1+x)(2-x)$. The error never exceeds two.
+Mapping back by $y\mapsto a_0+2By$ gives mean $\alpha$,
+second moment $H$ and max norm at most
+$1+2\sqrt{512}+52<100$.
+
+The target $(b/L,M/L)$ has mean bounded by $O(p/n)$ and second
+moment within $O(pg/n)$ of $D$ in the indicated norms.
+Reserve mass $1/(10^8 g^4)$ at each image under $y\mapsto a_0+2By$
+of
+\[
+           0,\quad \pm e_i,\quad e_i+e_j\quad(i<j).
+\]
+There are at most $4g^2$ such points and their max norms are
+at most $39$. After subtracting their contribution and
+renormalizing the remaining moments still satisfy the preceding
+bounds, by $n\ge C m^{20}p^K$. Realize the remaining probability
+and compress it by convex Carathéodory to $O(g^2)$ atoms.
+Multiply by $L$ and round to adjacent integers preserving total
+count. Throughout the size estimates the notation $p^{O(1)}$
+has absolute exponent independent of $m,n$.
+
+Each atom has basis vector $y$ of max norm at most $g p^{O(1)}$
+by Lemma~\ref{short}. Thus the errors in the entries of the first
+and second sums in basis coordinates are at most
+$g^4p^{O(1)}$. Correct an off-diagonal entry by adding the atoms
+$e_i+e_j,0$ and removing $e_i,e_j$ in these coordinates,
+with a signed integer multiplier. This changes only that pair
+of second moments. For remaining first and diagonal errors
+$u_i,v_i$ add $(v_i+u_i)/2$ copies of $e_i$,
+$(v_i-u_i)/2$ copies of $-e_i$ and remove $v_i$ copies of zero.
+These are integers by~\eqref{basis}. Total absolute count changes
+are bounded by $g^6p^{O(1)}$, absorbed by reserves of order
+$n/g^4$ at each required shape.
+
+\subsection{Individual bits and pairs}
+
+Take the uniform law at each of the $O(g^2)$ resulting shapes,
+permuting coordinates independently within every group.
+In expectation the prescribed ordinary bit and distinct pair
+counts hold in group totals, by $b,M$. For an individual bit or
+pair the discrepancy is at most $r$, since the full targets are
+constant by groups and we subtracted the actual exceptions.
+For a row $k$ in group $i$ track
+\[
+         \left(\sum X_k,\quad \sum X_k(a-a_0)/2\right)
+\]
+on the ordinary columns. The target of the second term is integral
+by the bit identities. It lies in $\Lambda$ because
+$2\sum X_k a=b+\sum u_k a$, the full target of $\sum u_k a$ is
+$n e_i$, and the exception contribution has dot product with $z$
+congruent to $nz_i\bmod p$ by~\eqref{exc}.
+Here $a_0\in\Lambda$ and two is invertible modulo $p$.
+
+For each group fix a reference row. On each of the shapes
+$a_0$ and $a_0+2B e_j$ predetermine one swap moving a 1 from
+the reference to each given nonreference row of that group.
+The changes of the tracked pair are $(1,0)$ and $(1,B e_j)$
+at that row, and their negatives at the reference.
+Hence these generate all necessary corrections. The reference
+rows then follow from the shape totals. After correction the
+remaining pair errors have zero incident sum at each vertex
+within a group, and zero row and column sums between two
+groups, because tracking the vector also tracks the individual
+row paired with each group bit sum.
+
+Use signed rectangles $ij-ik-lj+lk$ for disjoint pairs
+$\{i,l\},\{j,k\}$ each within a group. Fix four columns on shape
+$a_0$ giving the two choices of a single one in each pair, with
+all other bits identical. Alternating their counts changes
+precisely those four pair entries. All shapes have between two
+and $h_i-2$ ones in each group so the representatives exist.
+Between two groups eliminate all entries outside a reference row
+and column. Within a group fix two vertices $u,v$ and eliminate
+each outside edge $ij$ by $ij-iv-uj+uv$. The remaining entries
+at $iu,iv$ are opposite, the $uv$ entry is zero by the two
+degree equations, and the entries at $iu$ sum to zero.
+Transfer these to one outside vertex by rectangles. This is
+integer elimination with bounded cost per edge since each
+group has at most 513 rows.
+
+For precision, all representatives are fixed before rounding.
+There are $O(g^2)$ swap and rectangle representatives using
+$O(g^2)$ prescribed columns. On the uniform space of columns at
+any allowed shape, let $W$ be the real span of the constant,
+single bits and pair products, of dimension $d=O(g^2)$. For
+evaluation at a prescribed column $v$ its kernel
+$K_v=\sum_{\alpha=1}^d f_\alpha(v) f_\alpha$ in an orthonormal
+basis of $W$ has $K_v(v)=d$ by transitivity and $|K_v|\le d$
+by Cauchy. Replacing uniform law $\nu$ by
+$(1-K_v/d)\nu+\delta_v/d$ preserves these moments and reserves
+at least $1/d$ mass at $v$. Average over the list at that
+shape, keep the reserved atoms and compress the remainder
+to $O(g^2)$ atoms by Carathéodory. For other shapes simply
+compress. There are $O(g^4)$ atoms in all. Rounding counts
+within each shape with total preserved leaves pointwise bit
+and pair errors $O(g^4+p)$, with at least a constant times
+$n/g^8$ minus one copies of each prescribed column.
+
+Each tracked coordinate error is $O(g^4+p)$ since a group has
+bounded size. Using the inverse bound of Lemma~\ref{short} to
+correct these by swaps costs at most
+$g^3(g^4+p)p^{O(1)}$ in total absolute coefficients.
+Indeed each of $O(g)$ rows uses $g$ basis coefficients each
+bounded by $g(g^4+p)p^{O(1)}$, and the zero-step coefficient
+absorbs their sum and the scalar discrepancy.
+The remaining errors on any edge are bounded by the same total
+plus $O(g^4+p)$. Correcting the $O(g^2)$ edges therefore costs
+at most $g^5(g^4+p)p^{O(1)}\le g^9p^{O(1)}$.
+The reserves dominate these signed changes by the hypotheses
+on $n$, so the final integer counts are nonnegative.
+The bit and pair identities give pairwise orthogonal rows, and
+the congruence obstruction proves Theorem~\ref{small}.
+
+\section{A common obstruction under independent choices}
+
+\begin{lemma}\label{modtensor}
+Let $p$ be prime and let a family of partial Hadamard matrices
+of width $n$ have the same vector $v$ in their row spaces
+modulo $p$. Suppose no sign vector has dot product zero with
+$v$ modulo $p$. For any Hadamard order $l$ prime to $p$,
+each sum of $l$ row counts from the family, with repetitions,
+occurs as a maximal row count at width $ln$.
+\end{lemma}
+\begin{proof}
+For each row $h_i$ of $H_l$ choose a member $A_i$ independently
+and stack $h_i\otimes A_i$. The rows are orthogonal.
+Their span modulo $p$ contains all $h_i\otimes v$, and hence
+every $e_i\otimes v$ since $H_l H_l^\top=lI$. Each block of an
+orthogonal sign would then have dot product zero with $v$
+modulo $p$, which is impossible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{common}]
+Take $B_0=1440$ and $p=11$. Fix an integer $A\ge B_0$ at
+least $C\log p$ in Theorem~\ref{small}.
+Take $J$ so large that $3B_0 5^J\ge C(2A)^{20}p^K$.
+For each $l=1,2,4,\ldots,2^k$ the width $N/l$ is a multiple
+of four prime to 11 and large enough to give all row counts
+in $[A,2A]$ with the same congruence vector. Lemma~\ref{modtensor}
+fills $[lA,2lA]$ in unit steps. These intervals cover
+$[A,2A\cdot2^k]$.
+
+For the rest use the finite theorem of~\cite{CO} with
+$t=2$, $q_1=3$, $q_2=5^J$, $w=4^J$, $h=2^k$ in its notation.
+Required full orders follow from tensoring $H_{20}$, $H_{12}$
+and $H_2$. Its size hypotheses hold for all large $k$ because
+$J$ is fixed. It gives every row count at least
+\[
+             B_0\big(2^k+4^J(5^J+1)\big)\le 2A\cdot2^k
+\]
+whose deficit belongs to $\cD_*$. This overlaps the preceding
+range and proves the theorem with $C_*=A$.
+\end{proof}
+
+\paragraph{Scope.}
+No assumption that the Hadamard conjecture holds is made. The
+common-width conclusion uses a sequence of already known full
+orders. Its improvement over the bounded-loss statement
+of~\cite{BE} is in the method and the set of needed full-order
+inputs. The all-width conclusion additionally controls every
+small prescribed size. Neither conclusion specifies the smallest
+possible threshold.
+
+\begin{thebibliography}{9}
+\bibitem{DL} AIM 026, Stage XXXIV, \emph{A doubly logarithmic bound
+for Stanley's maximal-row problem}, \texttt{../Stanley/Double\_log.md},
+and the preceding two-group construction.
+\bibitem{CO} AIM 026, Stage XXXIV, \emph{Simultaneous maximal
+partial Hadamard sizes at a common width},
+\texttt{Common\_Order\_Spectrum.tex}, finite theorem.
+\bibitem{BE} AIM 026, Stage XXXIV, \emph{All sufficiently large
+admissible maximal row counts at a common width},
+\texttt{Bounded\_Excess\_Spectrum.tex}.
+\end{thebibliography}
+\end{document}

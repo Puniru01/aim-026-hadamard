@@ -1,0 +1,497 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf1}
+\title{Unequal cores in the two-tail construction}
+\author{Puniru}
+\date{}
+\begin{document}
+\maketitle
+
+This is an algebraic extension of~\cite{TC,PI}. It permits
+about $Q^{3/2-o(1)}$ pairs of core sizes in a dyadic range,
+compared with $O(Q)$ choices for equal sizes. Only a short
+arithmetic condition on the two core sizes is imposed in
+addition to the outstanding two widths. We also retain
+the ability to prescribe the number of rows and impose
+maximality. The separate analytic question of attaining
+the two widths is left explicit in the hypotheses.
+
+\section{Input}
+
+Use the parameters $N,k,g,K,B_0,B_1,\ell,d_0$ and the
+digit masks of~\cite{PI}, so $N\equiv4\bmod8$ and the word
+bounds, symmetric and skew core availability of~\cite{TC}
+apply. Write $G_0=256K$.
+For $Q\ge N^{1/7}$, $N\ge Q^{5+\eta}$ with fixed $\eta>0$,
+assume that
+\begin{equation}\label{sizes}
+\begin{gathered}
+ Q\le p\le2Q,\qquad 0<q-p\le\sqrt p/20,\qquad
+ p\equiv G_0-1\bmod 2G_0,\quad q\equiv-1\bmod 8KG_0,\\
+ P=pq,\qquad t=4P.
+\end{gathered}
+\end{equation}
+These are integer conditions. Neither primality nor coprimality
+is required. Write $A=p+1$, $B=q+1$ in this note,
+and $G=\gcd(A,B)$. Then $G\le\sqrt p/20$, $A/G$ is odd
+and $8K\mid B/G$. Assume two Hadamard orders $s_0,s_1$ satisfy
+\begin{equation}\label{widths}
+\begin{gathered}
+  s_j\equiv-4B_j\bmod32K,\qquad
+  N-s_0-s_1=th,\qquad s_j\ge h,\qquad h\in\Z,\\
+  (1.9-o(1))N/t\le N-ts_j\le(2+o(1))N/t .
+\end{gathered}
+\end{equation}
+Here and below $j=0,1$ refers to the two tails.
+
+\begin{theorem}\label{main}
+Under \eqref{sizes}--\eqref{widths}, for all sufficiently
+large $N$, the two-tail sign array of width $N$ and $th$
+orthogonal rows exists and is maximal. For a power of two
+$a=o(\log N)$, each integer $m$ with
+\[
+              60ah\le a th-m\le256ah
+\]
+occurs as the number of rows of a maximal partial Hadamard
+matrix of width $aN$.
+\end{theorem}
+
+All estimates below are uniform in these data. The ranges may
+of course be widened by changing the number of points used in
+the argument of~\cite{PI}.
+
+Choose $L$ a positive multiple of eight as in~\cite{PI},
+setting $d=d_0+4KL$. In addition impose
+\[
+                 M=(N-4d)/(128K)\equiv0\bmod G .
+\]
+Indeed $L/8$ must lie in one class modulo $G$. We must also
+have $\gcd(d,1+4\ell g)=1$ for the deletion templates.
+Before choosing $L$, replace $\ell$ by $\ell+8g j$ with
+$0\le j\le N^{o(1)}$ chosen to make $1+4\ell g$ coprime
+to $G$, using the elementary residue sieve of~\cite{PI}.
+Recompute $d_0,B_0$. This preserves their residues modulo
+$32K$, so \eqref{widths} is unchanged. Now choose $L$ as
+required with $L=O(GN^{o(1)})$, by that same sieve applied
+along the progression. We have
+\[
+          B_j=N^{o(1)},\qquad d\le Q^{1/2+o(1)},\qquad
+          d+B_0+B_1\equiv (2+4\ell)K\bmod 8K.
+\]
+In particular $h\equiv d+B_0+B_1\bmod8K$ by the widths and
+$P\equiv1\bmod 8K$.
+
+\section{Skew parts in a sign block}
+
+For each Walsh sector the low blocks of the Young construction
+are symmetric as in~\cite{PS}. We allow the later list
+blocks to be sums of a bounded number of disjoint signed
+components. Each component is either symmetric or skew
+and all components commute with each other, the low blocks
+and $R$. The components together cover the whole square
+of a block and have nonzero entries $\pm1$. The Gram
+contribution of a list of length $l$ is then
+\[
+                  4Kl\sum_{\text{components }D'}D'D'^\top .
+\]
+
+Here are details of this variant. For a shifted sign word
+$f$ in a list use Young's commuting negacyclic shift $z$
+with $z^{2u}=-I$, where $2u$ is the order of the cyclic
+index of the array. For a symmetric component use the usual
+two skew shifts
+\[
+                  f-f^\top,\quad z^u(f+f^\top).
+\]
+For a skew component, use instead the symmetric shifts
+\[
+                  f+f^\top,\quad z^u(f-f^\top).
+\]
+In both cases the supports are identical in corresponding
+positions and the sum of their row Grams is $4ff^\top$.
+Tensored with their respective component, all these operators
+are skew and commute. Give each shift of each component its
+own anticommuting Hadamard label in each of the two classes
+of $R$. This uses $o(k)$ labels. Signs in the two classes
+can be implemented independently for the components here,
+as every component is in one Walsh sector and its support
+uses complete Walsh subblocks. Thus entries of the array
+remain signs. More explicitly, restrict to one eigenspace
+of $R$. Each new term is the skew shift-component operator
+times the two tensor factors $H_U\otimes W_k$ in the
+binary indices of~\cite{DI}. Distinct such terms have zero
+symmetrized cross product by anticommutation in the first
+binary factor. Against the identity, central and $\ell,L$
+terms the calculation in~\cite{DI} is unchanged because
+the shift-component operators are skew and commute with
+the low operators. In particular the identity term uses
+the same symmetric products with $W_k$ and the same
+anticommutation with the low skew masks. This verifies the
+Gram contribution, also when only some of the components
+are retained for a coefficient calculation. The support
+and signs of the $D$ positions are unchanged.
+
+\section{The integer system}
+
+Use a skew core $C$ of order $p$ and a symmetric core $H$
+of order $q$. They obey
+\[
+     CC^\top=pI-J,\quad C^\top=-C,\quad CJ=JC=0,\qquad
+     H^2=BI-J,\quad HJ=JH=J,
+\]
+where the dimensions of $I,J$ are given by their tensor
+positions. Put $K_p=I+C$. Symbols $F_i,Q_i,v_i,R$ and
+$D=Q_3-2I_t$ have the Walsh meanings of~\cite{PI}.
+Use $F_j\otimes W$ for the two other low masks, where $W$
+is defined below. As there the square-array target is
+\[
+              I_h\otimes(NI_t-s_0Q_0-s_1Q_1).
+\]
+Subtract $4d I$ and divide by $128K$. Define
+\[
+ b_j=B_j/(8K),\quad \tau_j=s_j/(32K),\qquad
+ b_2=b_3=\tau_2=0,\qquad \tau_3=d(P-1)/(8K).
+\]
+After removing the remaining $D$ term the desired values
+on the constants and the three contrasts of each sector
+$i=0,1,2,3$ are $M-P\tau_i$ and $M,M,M$. The contrasts
+are ordered as nonconstant in the first, second or both
+coordinates.
+
+Use the following components. Each unit represents a list
+of length two in the array, carrying the indicated matrix
+with Walsh multiplier $F_i$. The low $W$ terms are included
+as $b_i$ units in the corresponding sector.
+\[
+\begin{array}{c|l|c}
+ &\text{component on the core plane}&\text{number of units}\\\hline
+ V&C\otimes H&m_i\\
+ T&I\otimes H&l_i\\
+ E&I\otimes I&e_i\\
+ F&I\otimes(J-I)&f_i\\
+ D'&I\otimes(J-2I)&g_i\\\hline
+ X&K_p\otimes(J-I)-J\otimes I&x_i\\
+ Y&(J-I)\otimes H-I\otimes J&y_i\\
+ U&K_p\otimes J&u_i\\
+ W&J\otimes H&v_i'\\
+ J_*&J\otimes J&w_i
+\end{array}
+\]
+In this table $v_i'=b_i+\text{nonnegative integer}$.
+Split $X,U$ into their symmetric and skew parts by expanding
+$K_p=I+C$. Each is a sign block with disjoint parts. All
+matrices and parts commute. For the first five rows of
+the table, $V$ covers precisely the positions with distinct
+first coordinates. Match it independently with $T$, $D'$,
+or the pair $E,F$, allowing arbitrary Walsh labels. For
+$E,F$ the two labels may also differ. The matching requires
+\begin{equation}\label{match}
+   \sum_i z_i=\sum_i r_i'=0,\qquad
+      z_i=m_i-l_i-f_i-g_i,\quad r_i'=e_i-f_i.
+\end{equation}
+These conditions are sufficient by matching lists of labels.
+There are only a bounded number of distinct combinations.
+
+For a Gram with values $(c,\alpha,\beta,\gamma)$ on the
+constant and three contrast spaces write
+\[
+      L_1=(\alpha-c)/p,\quad L_2=(\beta-c)/q,\quad
+                     L_{12}=(\gamma-\alpha-\beta+c)/P .
+\]
+Using the core identities gives
+\[
+\begin{array}{c|rrrr}
+    &c& L_1 & L_2 & L_{12}\\\hline
+ V&0&1&0&1\\
+ T&1&0&1&0\\
+ E&1&0&0&0\\
+ F&(q-1)^2&0&2-q&0\\
+ D'&(q-2)^2&0&4-q&0\\
+ X&(q-p-1)^2&q^2-A&2A-q&-q\\
+ Y&(p-q-1)^2&2B-p&p^2-B&-p\\
+ U&q^2&q^2&-q&-q\\
+ W&p^2&-p&p^2&-p\\
+ J_*&P^2&-pP&-qP&P
+\end{array}
+\]
+For instance the contrasts for $X$ are
+$A(q-1)^2,A^2,A$, since $K_p K_p^\top=AI-J$ and
+$K_p J=J$. Cross terms between symmetric and skew parts
+vanish by commutation. The small values on constants in
+the $X,Y$ rows motivate the separation in~\eqref{sizes}.
+
+Introduce totals $X_i=x_i+u_i$, $Y_i=y_i+v_i'$ and
+\[
+                 h_i=B X_i+A Y_i+(1-P)w_i-\tau_i.
+\]
+The equations for $L_{12},L_1,L_2$ and for the average
+over all $P$ dimensions, respectively, are equivalent to
+\begin{align}
+ m_i&=q X_i+pY_i-Pw_i-\tau_i,\label{mi}\\
+ A x_i&=B(qX_i+2y_i-Pw_i-\tau_i),\label{xi}\\
+ z_i&=\eta_i-(q-1)f_i-(q-3)g_i,\quad
+ \eta_i=A(pY_i-Pw_i-\tau_i+2x_i)-B y_i,\label{zi}\\
+ r_i'&=M-\tau_i-P h_i+q z_i.\label{ri}
+\end{align}
+Indeed the three target differences are
+$-\tau_i,q\tau_i,p\tau_i$ in that order. The trace average
+is $M-\tau_i$ and the contribution is
+$P h_i-q z_i+r_i'$ since $h_i=m_i+X_i+Y_i+w_i$.
+Thus~\eqref{match} reduces to
+\begin{equation}\label{totals}
+      \sum_i z_i=0,\qquad
+      \sum_i h_i=(4M-\sum_i\tau_i)/P=(h-d)/(8K).
+\end{equation}
+The last identity uses $N-s_0-s_1=4Ph$.
+
+\section{A positive real solution}
+
+Set
+\[
+             R_0=M/P,\qquad D_*=R_0/q,\qquad S_*=R_0/P.
+\]
+We have $R_0\gg Q^{3+\eta/2}$, $D_*\asymp R_0/Q$ and $S_*\gg Q^{1+\eta/2}$. Here $p\sim q$
+and both are of order $Q$. These margins will absorb all
+rounding errors. Initially set $g_i=0$.
+
+For $j=0,1$ fix
+\[
+ w_j=0,\qquad u_j=v_j'=f_j=S_*/50,\qquad e_j=R_0/10.
+\]
+Solve for $x_j,y_j,l_j$ using~\eqref{xi}, the equation for
+$L_2$ and the equation for the constant. To check the
+solution write $c_X=(q-p-1)^2$, $c_Y=(p-q-1)^2$ and
+$C_j=M-P\tau_j$. Then
+\begin{align*}
+ (q-A/B)x_j+2y_j&=\tau_j-q u_j,\\
+ (2A-q)x_j+(p^2-B)y_j+l_j
+     &=p\tau_j+q u_j-p^2v_j'+(q-2)f_j,\\
+ l_j&=C_j-c_X x_j-c_Y y_j-q^2 u_j-p^2 v_j'
+                              -(q-1)^2 f_j-e_j .
+\end{align*}
+By \eqref{widths}, $\tau_j\sim R_0$ and
+$(0.475-o(1))R_0\le C_j\le(0.5+o(1))R_0$.
+Since $c_X,c_Y\le(1/400+o(1))q$, substitution leaves
+an invertible system with $x_j,y_j\sim D_*$. Indeed
+after dividing the two equations by $R_0,pR_0$ respectively
+the coefficient matrix on $x_j/D_*,y_j/D_*$ tends to
+the identity and both right sides tend to one.
+Consequently
+\[
+           0.30R_0\le l_j\le0.35R_0,\qquad m_j\sim R_0,
+           \quad 0.63R_0\le z_j\le0.72R_0
+\]
+for large $N$, using~\eqref{mi}.
+Equations~\eqref{zi} and~\eqref{ri} then hold as well,
+with $r_j'\sim0.1R_0$.
+
+For $i=2,3$ set
+\[
+ w_i=\lfloor S_*/2\rfloor,\qquad u_i=D_*/4,\quad
+ v_i'=D_*/2,\quad z_i=-(z_0+z_1)/2,\quad
+ r_i'=-(r_0'+r_1')/2 .
+\]
+This fixes $h_i$ by~\eqref{ri}, with $h_i\sim R_0$ since
+$\tau_i=O(Q^{5/2+o(1)})=o(R_0)$. Solve
+\begin{align*}
+ (q-A/B) X_i+2Y_i&=\tau_i+P w_i-(A/B)u_i+2v_i',\\
+ B X_i+A Y_i&=h_i+(P-1)w_i+\tau_i .
+\end{align*}
+The limiting matrix on $X_i/D_*,Y_i/D_*$ after division
+by $R_0$ has rows $(1,0),(1,1)$ and the limiting
+right sides are $1/2,3/2$. Thus $X_i\sim D_*/2$,
+$Y_i\sim D_*$ and both $x_i,y_i$ have positive margins
+of order $D_*$. Formula~\eqref{mi} gives $m_i\sim R_0$
+and~\eqref{zi} gives $f_i\sim R_0/2$ since
+$\eta_i\sim qR_0/2$. Hence $e_i=f_i+r_i'\sim0.4R_0$
+and $l_i=m_i-z_i-f_i$ is positive of order $R_0$.
+All matching conditions hold.
+
+\section{Rounding and odd denominators}
+
+In the following steps errors are relative to this real
+solution. Leave all $w_i$ unchanged.
+
+\paragraph{First rounding.}
+Take integers $X_i$ and $Y_i\in b_i+\Z$ within one unit of
+their real values for $i=0,1,2$. Choose $X_3,Y_3$ integral
+within $O(Q)$ of their real values to give the exact sum
+of the $h_i$ in~\eqref{totals}. Indeed let
+$H_*=(h-d)/(8K)$, $b_*=b_0+b_1$. The right side for
+$B\sum X_i+A\sum(Y_i-b_i)$ must be divisible by $G$.
+The terms $(P-1)w_i$ are divisible by $G$, and
+\[
+   H_*+\sum\tau_i-A b_*
+     =4M-(P-1)(H_*-b_*)-pB b_*\in G\Z,
+\]
+since $H_*-b_*$ is integral and $8K\mid B/G$. Thus one
+can choose $X_3$ in a residue class modulo $A/G$, then
+solve for $Y_3$. The latter error is $O(Q)$ because the
+initial error on the right side is $O(Q)$.
+All $h_i$ now have error $O(Q)$, including $h_3$ by the
+fixed total. By~\eqref{mi}, $m_i$ is an integer since
+$p b_i-\tau_i$ is integral, and its error is $O(Q^2)$.
+
+Choose each $x_i$ within $O(Q)$ of its real value in the class
+\[
+        A x_i\equiv B(q X_i-Pw_i-\tau_i)\pmod{2B}.
+\]
+The right side is integral and divisible by $G$, since
+$8K\mid B/G$, and $\gcd(A,2B)=G$. This makes $y_i$
+from~\eqref{xi} integral with error $O(Q)$ for $i=0,1,2$
+and $O(Q^2)$ for $i=3$. The values $u_i$ and $v_i'-b_i$
+are therefore nonnegative integers. The errors $O(Q)$ for
+the tails are $o(S_*)$ and $O(Q^2)=o(D_*)$ for the others.
+Moreover $\eta_i$ is even integral by~\eqref{zi} and
+$8K\mid A,B$. Its error is $O(Q^2)$ for $i=0,1,2$ and
+$O(Q^3)$ for $i=3$.
+
+\paragraph{Rounding the complements.}
+The target for $\sum_i z_i$ is zero. First fix an integer
+$G_*$ in $[q,2q]$ such that
+\[
+             (q-3)G_*\equiv\sum_i\eta_i\bmod(q-1).
+\]
+This is possible since $\gcd(q-3,q-1)=2$.
+Take nonnegative integers $g_i$ summing to $G_*$, initially
+each near $G_*/4$. We will also impose
+\begin{equation}\label{odd}
+                     \gcd(8K(l_i+v_i'),N/4)=1.
+\end{equation}
+By~\eqref{zi} the quantity on the left inside the gcd is
+\[
+ 8K\big(m_i-\eta_i+v_i'+(q-2)f_i+(q-4)g_i\big).
+\]
+For primes dividing both $q-2$ and $N/4$, the step in
+$g_i$ is invertible. Adjust $g_0,g_1$ independently
+by $N^{o(1)}$ to avoid those primes and then $g_2$ to
+avoid them for both $g_2$ and $g_3$ on taking remainders.
+This uses at most two forbidden residues per prime
+as at the start of the proof. Positivity is preserved.
+
+Let $z_i^\circ$ denote the values in the real solution.
+Choose integers $f_i$ for $i=0,1,2$ within $N^{o(1)}$ of
+\[
+          \frac{\eta_i-(q-3)g_i-z_i^\circ}{q-1}
+\]
+and take $f_3$ by the sum condition
+$\sum f_i=(\sum\eta_i-(q-3)G_*)/(q-1)$.
+As above, the remaining primes of $N/4$ can be avoided
+for all four values in~\eqref{odd}, now using the invertible
+step in $f_i$. These choices give
+\[
+ |z_i-z_i^\circ|\le Q^{1+o(1)},\qquad
+ |r_i'-(r_i')^\circ|\le Q^{3+o(1)}=o(R_0)
+\]
+for all four sectors by~\eqref{zi}--\eqref{ri} and the bounds
+on $h_i$. The $f_i$ have errors $O(Q)+N^{o(1)}=o(S_*)$
+for $i=0,1,2$ and $O(Q^2)+N^{o(1)}=o(R_0)$ for $i=3$.
+Consequently $l_i=m_i-z_i-f_i-g_i$ and $e_i=f_i+r_i'$
+remain positive with errors $o(R_0)$. They are integral.
+Indeed $h_i=m_i+X_i+Y_i+w_i\in b_i+\Z$ and
+$\tau_i+P b_i$ is integral. This completes the matching
+and supplies all multiplicities with~\eqref{odd}.
+All list lengths are $o(N)$.
+
+\section{The two tails and the prescribed size}
+
+The diagonal of the Gram target gives $th$ rows for the
+square array. Append the first $h$ rows of a Hadamard
+matrix of order $s_j$, tensored with $v_j$, for each
+$j=0,1$. Every block and its transpose preserve the lines
+of the $v_j$ with equal scalars there, since the skew
+parts vanish on constants. Thus the kernel equations,
+two-adic argument and energy obstruction of~\cite{PI}
+apply. The initial matrix is maximal.
+
+For the switches of~\cite{PI}, use points $(0,u)$ with
+$0$ one fixed first index. Choose $80a+12$ distinct
+second indices $u$ so that every sign pattern on them
+is realized by $(H_{uz})_u$ for some $z$ outside the
+chosen set. To check this, sample the row indices
+independently as in~\cite{PI}. For one row and a given
+sign the probability in one column is $1/2+O(1/q)$,
+and in two different columns simultaneously it is
+$1/4+O(1/q)$ by the sums and pairwise inner products
+of the columns. With $b=80a+12$, the number of matching
+columns for a fixed pattern has mean
+$\mu=q2^{-b}(1+O(b/q))$ and variance at most
+$\mu+O(b\mu^2/q)$. Chebyshev and the union bound show
+that with positive probability all patterns have at
+least $\mu/2>b$ matching columns. Repeated rows are
+then impossible, and each pattern has a matching column
+outside the sample.
+
+Use the same whole and mixed switches as there. In any
+one non-$D$ block the Walsh label is constant on the
+core entries, except for combinations of $V$ with its
+complementary components. For the chosen columns the
+first-coordinate equality test is the same at both points.
+The only possible transition between their labels is
+therefore between $E$ and $F$, at one of the two selected
+row points. All skew and symmetric parts of each $X,U$
+have the same label. This gives exactly the support and
+failure tests needed in~\cite{PI}, including that a
+transition affects either all or none of the four Walsh
+rows at the point and depends on equality of indices
+rather than on signs of $H$.
+
+Only the odd-denominator step of the maximality proof
+requires a different probe. Use the notation of~\cite{PI},
+so $\widehat\lambda_{i,u}$ is the Walsh sum of the candidate
+row coefficients at $(0,u)$ and $X_i(s,z)$ the Walsh sum
+on the square section after the involution. Take $s=0$,
+and choose $z_+,z_-$ outside the selected set whose patterns
+differ only at $u$, with signs $+1,-1$ there. From each
+selected point $(0,u')$ to either $(0,z)$ the only entries
+varying with $z$ are those of $T$ and $W$. Indeed $V$
+vanishes, and so does the $(J-I)\otimes H$ term in $Y$.
+Consequently
+\[
+ X_i(0,z_+)-X_i(0,z_-)=
+                8\mathcal W_i^\top\widehat\lambda_{i,u},\qquad
+ \mathcal W_i\mathcal W_i^\top=8K(l_i+v_i')I_h .
+\]
+The coefficient array $\mathcal W_i$ selects $T,W$
+in sector $i$ including the low masks. Its Gram follows
+from the list identity above and the low mask calculation
+in~\cite{PS}, with the $D$ coefficient set to zero and
+the relevant low $W$ coefficient to one. Formula~\eqref{odd}
+now gives the same integrality of $2\lambda$ as in~\cite{PI}.
+
+The rest of that proof uses only the four-position parity
+argument, the $D$-incidence pattern, the mixed triple and
+the bulk counts. They are unchanged. In particular the
+support comparisons of the $D$ blocks use the same long
+free runs disjoint from bits 4 and 5. The larger value of
+$d$ still gives $d^3\le Q^{3/2+o(1)}=o(h)$, and
+$\gcd(d,1+4\ell g)=1$ was retained. Hence every deletion
+count in the asserted interval is attained in one slot,
+with its kernel containing the initial kernel. The Walsh
+stack at width $aN$ proves Theorem~\ref{main}.
+
+\paragraph{Availability and scope.}
+The mathematical inputs are those of~\cite{TC,PI}, in
+particular the existence of the two types of cores at
+independently chosen sizes obeying~\eqref{sizes}. The use
+of a skew component with complementary symmetric shifts
+allows the two cores to be unrelated. Equations
+\eqref{sizes}--\eqref{widths} still require a simultaneous
+choice. This theorem by itself gives no unconditional
+improvement of the exponent in~\cite{PI}.
+
+\begin{thebibliography}{9}
+\bibitem{DI} AIM 026, Stage XXXIV, General,
+\texttt{Dense\_Interval.tex}.
+\bibitem{PI} AIM 026, Stage XXXIV, General,
+\texttt{Power\_Interval.tex}.
+\bibitem{PS} AIM 026, Stage XXXIV, Maximum,
+\texttt{Power\_saving.md}.
+\bibitem{TC} AIM 026, Stage XXXIV, Maximum,
+\texttt{Two\_cores.md}.
+\end{thebibliography}
+\end{document}

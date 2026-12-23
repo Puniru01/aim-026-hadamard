@@ -1,0 +1,638 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf1}
+\title{Adding two auxiliary cores to the sign array}
+\author{Puniru}
+\date{}
+\begin{document}
+\maketitle
+
+We give a way to vary one factor of the inner dimension
+over a long arithmetic progression, while retaining the
+two-tail construction and prescribed maximality. The idea
+is to distinguish the diagonal and off-diagonal supports
+of an auxiliary core. The two supports may carry different
+families of matrices. A small discrepancy in the number of
+components needed for the diagonal of the original core
+can pass between families. Allowing that discrepancy avoids
+a divisibility restriction of size comparable to the entire
+inner dimension.
+
+\section{Parameters}
+
+The notation for the masks, shifts and two widths is that
+of~\cite{PI}. In particular $N\equiv4\bmod8$ is the width
+before an optional outside Walsh factor, $g=2^k$, $K=g^2$,
+and $k$ grows fast enough relative to the word bound as in
+that note. We have $g=Q^{o(1)}$ for the parameters below.
+Let $G_0=256K$ and $c=G_0-1$. Throughout this note $c$ is
+an auxiliary order, and we denote the common binary digit
+mask from~\cite{PI} by $c_{\rm mask}$ instead. Thus
+$c_{\rm mask}=48+(w'\bmod 8)$ in its notation. Use $r_0$
+for its odd residue $N/4\bmod g$. We keep $d_0,B_0,B_1,\ell$
+for the low mask parameters.
+
+Take $N=Q^{6-\delta}$ with
+\begin{equation}\label{range}
+   0\le\delta\le 1/4,\qquad
+   3/2\le\beta\le2-2\delta-\eta
+\end{equation}
+for a fixed $\eta>0$. Use integers
+\begin{equation}\label{cores}
+\begin{gathered}
+  Q^\beta\le b\le 2Q^\beta,\qquad
+  Q^{1-\beta/2}/\sqrt c\le r\le2Q^{1-\beta/2}/\sqrt c,\qquad
+  b,r\equiv-1\bmod G_0,\\
+                P=r^2,\qquad L_*=bcP,\qquad t=4L_* .
+\end{gathered}
+\end{equation}
+The three orders $b,c,r$ have skew cores, and $r$ has
+a symmetric core, by~\cite{TC}. No primality or coprimality
+condition is imposed on the core orders. Suppose the
+Hadamard orders $s_0,s_1$ satisfy
+\begin{equation}\label{widths}
+\begin{gathered}
+  s_j\equiv-4B_j\bmod32K,\quad s_j\ge h\quad(j=0,1),
+          \qquad N-s_0-s_1=th,\qquad h\in\Z,\\
+       (1.9-o(1))N/t\le N-ts_j\le(2+o(1))N/t .
+\end{gathered}
+\end{equation}
+
+\begin{theorem}\label{main}
+For all sufficiently large $N$ under
+\eqref{range}--\eqref{widths}, there is a maximal partial
+Hadamard matrix of width $N$ and $th$ rows. If $a=o(\log N)$
+is a power of two, every integer $m$ with
+\[
+                    10000ah\le a th-m\le400000ah
+\]
+occurs as the number of rows of a maximal partial Hadamard
+matrix of width $aN$.
+\end{theorem}
+
+We first adjust the common list length $L$ as in~\cite{UC}.
+Set $D_*=c(b+1)(c+1)$. Require
+\[
+ d=d_0+4KL,\quad 8\mid L,\quad L\ge8D_*,\quad
+ M=(N-4d)/(128K)\equiv0\bmod D_*,
+ \qquad\gcd(d,1+4\ell g)=1 .
+\]
+Before this choice increase $\ell$ by a nonnegative multiple
+of $8g$ of size $Q^{o(1)}$ to make $1+4\ell g$ coprime
+to $D_*$. Recompute the low masks, keeping the same residues
+of $d_0,B_0$ modulo $32K$. One progression modulo $D_*$
+for $L/8$ and the elementary residue sieve of~\cite{PI}
+suffice, giving
+\[
+ B_0,B_1,\ell=Q^{o(1)},\qquad
+ d\le Q^{\beta+o(1)},\qquad h\sim N/t,\qquad d^2=o(h).
+\]
+Here and below bounds with $Q^{o(1)}$ on these nonnegative
+quantities include zero. We will place the two lists
+$\ell,L$ consecutively at the beginning of the shift range,
+so that the cyclic-coordinate supports in the $D$ mask
+are contained in a bounded number of intervals of length
+$O(1+\ell+L)$.
+
+Write $f_i$ for the four Walsh characters,
+$F_i=f_i f_i^\top$, $v_i=f_i\otimes\one_{L_*}$,
+$Q_i=v_i v_i^\top$, $D=Q_3-2I_t$ as in~\cite{PI}.
+The other low masks use
+$F_j\otimes J_b\otimes J_c\otimes T$, $j=0,1$,
+with $T=H\otimes J_r$ from the symmetric core $H$
+of order $r$ and $J_u$ the all-ones matrix of order $u$.
+The square array is to have row Gram
+\[
+                   I_h\otimes(NI_t-s_0Q_0-s_1Q_1).
+\]
+Subtract $4d I$ on the inner coordinates and use units
+$128K$ as in~\cite{TC}. In each Walsh sector $i$ the
+remaining Gram target after the $D$ term is
+\begin{equation}\label{target}
+             M I_{L_*}-\tau_i J_{L_*},\qquad
+ \tau_j=s_j/(32K),\quad \tau_2=0,\quad
+ \tau_3=d(L_*-1)/(8K).
+\end{equation}
+Put $\rho_j=B_j/(8K)$, $\rho_2=\rho_3=0$.
+The low $T$ masks are included as $\rho_i$ units of
+the indicated full block. We have
+$\tau_i+bc\rho_i\in\Z$ and
+\begin{equation}\label{diag}
+  W=4M-\sum_i\tau_i=bcP H_*,\qquad
+  H_*=(h-d)/(8K)\in\sum_i\rho_i+\Z .
+\end{equation}
+
+
+\section{Splitting one coordinate at a time}
+
+In the ordinary lists use the rule of~\cite[Section 2]{UC}
+for commuting components on disjoint supports. Each component
+has one Walsh multiplier $F_i$ and is symmetric or skew.
+All nonzero entries are signs. We use units of list length
+two. More explicitly, the Gram in sector $i$, in the units
+of~\eqref{target}, is the sum of the row Grams of the
+components after the $F_i$ has been removed. Indeed the
+factor for length two is $8K$ and $F_i^2$ has value $16$
+in sector $i$. We allow the components of a unit to cover
+different coordinates with unrelated labels, as long as
+their supports partition the block.
+
+First split at $e=b$, with remaining order $D_0=cP$.
+For each of the three resulting targets split again at
+$e=c$, with $D_0=P$. A child of type $x,y,z$ attaches
+the indicated factor to its components, with Gram shown:
+\[
+ \begin{array}{c|ccc}
+   & x & y & z\\ \hline
+   \text{factor} & I_e & C_e & J_e\\
+   \text{Gram }R_\gamma(e)& I_e & eI_e-J_e & eJ_e .
+ \end{array}
+\]
+Here $C_e$ is the skew core of order $e$. All these factors
+commute. The factors of types $x,y$ have complementary
+supports, while $z$ has full support.
+
+A target $\lambda I_{eD_0}-\tau_i J_{eD_0}$,
+where $\lambda$ is common to the four sectors, will give
+three targets $\lambda_\gamma I_{D_0}-\tau_{\gamma i}J_{D_0}$
+as follows:
+\begin{equation}\label{split}
+ \begin{array}{c|ccc}
+    &x&y&z\\\hline
+ \lambda_\gamma &\lambda-e^2\kappa&e\kappa&\kappa\\
+ \tau_{\gamma i}&-e(e\theta_i-\tau_i)&e\theta_i-\tau_i&\theta_i .
+ \end{array}
+\end{equation}
+Tensor each child target with $R_\gamma(e)$ and add to
+recover the parent. For each target use the notation
+$W=4\lambda-\sum_i\tau_i$ with subscripts for its children.
+Impose
+\begin{equation}\label{w}
+   W_x=W_y=\frac{4\lambda}{e+1},\qquad
+   W_z=W/e-\frac{4\lambda}{e+1}.
+\end{equation}
+This amounts to the single equation
+$\sum_i\theta_i=4\kappa-W_z$.
+
+Keep $\lambda$ integral and divisible by $e+1$ at each
+parent by choosing $\kappa$ a multiple of $c+1$ at the
+first split and an integer at the second. At the first
+split choose $\theta_i\in-c\rho_i+\Z$. By~\eqref{diag},
+$W/b=cP H_*\in c\sum_i\rho_i+\Z$ and $\tau_i+bc\rho_i$
+is integral, so the sum condition is possible and both
+$\tau_{xi},\tau_{yi}$ are integral. At the second split
+choose $\theta_i$ integral for the parents $x,y$ and
+in $-\rho_i+\Z$ for parent $z$. Indeed the first
+$W_x=W_y$ is divisible by $c$, and the first
+$W_z/c\in\sum_i\rho_i+\Z$. Thus at the nine leaves
+$\lambda,\tau_i$ are integral with the sole exception
+$\tau_i\in-\rho_i+\Z$ at $zz$. The low $T$ units pass
+through $zz$ as required.
+
+Call the sectors $0,1$ tails at the root, passing this
+designation only to children of type $x,z$. Let $u$ denote
+the number of tails at a parent, either zero or two.
+Choose $\kappa$ subject to its step above to make
+$\lambda_x$ nearest to
+\[
+                      \frac{W_x}{4-u/D_0}.
+\]
+The rounding error $O(e^2(c+1))$ is $o(\lambda/(eD_0))$.
+At the first split this uses $2\beta<4-\delta$, and
+at the second it follows from the resulting child sizes.
+In both cases
+\begin{equation}\label{relative}
+ \lambda_x\sim\lambda_y\sim\lambda/e,\qquad
+ \lambda_z\sim\lambda/e^2,\qquad
+ 4\lambda_x-W_x=u\lambda_x/D_0+o(\lambda_x/D_0).
+\end{equation}
+For a tail put $C_i=\lambda-eD_0\tau_i$.
+At the root $C_i$ is between $(0.475-o(1))M/L_*$
+and $(0.5+o(1))M/L_*$ by~\eqref{widths}. Choose
+$\theta_i$ nearest to making
+\[
+ C_{zi}=\kappa-D_0\theta_i=C_i/(2e^2),\quad
+ \text{so that}\quad
+ C_{zi}\sim C_i/(2e^2),\qquad
+ C_{xi}=C_i-e^2 C_{zi}\sim C_i/2 .
+\]
+The rounding error for $C_{zi}$ is $O(D_0)$, negligible
+at both splits since the smallest ideal constant has
+size $Q^{4-\delta-2\beta+o(1)}$ and
+$D_0=Q^{2-\beta+o(1)}$. In particular
+$C_{\gamma i}=o(\lambda_\gamma)$ on each inherited tail.
+
+Inductively, at each nontail we have
+$\tau_i=o(\lambda/(eD_0))$ before a split. This holds at the
+root by $d L_*^2=o(N)$. For all nontails but the last, choose
+$\theta_i$ minimizing $|\tau_{xi}|$, giving $O(e^2)$.
+Choose the last by the sum constraint. Since every tail
+has $\tau_{xi}\sim\lambda_x/D_0$, by~\eqref{relative}
+the last nontail also satisfies
+$\tau_{xi}=o(\lambda_x/D_0)$. This gives the corresponding
+bound for all nontails at $z$ by~\eqref{split}, and at $y$
+for every sector since $\tau_{yi}=-\tau_{xi}/e$.
+
+Consequently, writing $\lambda,\tau_i$ for the parameters
+at a leaf and $C_i=\lambda-P\tau_i$, we have
+\begin{equation}\label{leafsize}
+\begin{gathered}
+ \lambda/P^2\ge Q^{2-\delta-o(1)},\qquad
+ \tau_i=o(\lambda/P)\quad\text{for nontails},\\
+ r^3 Q^{\eta/3}\le C_i\le0.2\lambda/P
+                  \qquad\text{for tails}.
+\end{gathered}
+\end{equation}
+Indeed each tail split reduces the ratio of the constant
+to the contrast divided by the order by a factor at most
+$1/2+o(1)$, and $1-\delta-\beta/2\ge\eta/2$.
+
+
+\section{Leaving a prescribed discrepancy at a leaf}
+
+Use the matrices of~\cite{TC}, all with $r$ in place of
+its $q$:
+\[
+ E=I\otimes I,\quad A=I\otimes J,\quad B'=J\otimes I,\quad
+ V=C_r\otimes C_r,\quad T=H\otimes J,\quad U=V+B'-A.
+\]
+They are commuting symmetric matrices. Here $U$ is zero on
+the diagonal and a sign elsewhere, with $U^2=PI-J_P$.
+Let $x_i$ units of $U$ and $y_i$ units of $E$ in sector $i$
+be the principal components. At a leaf allow
+\[
+                \sum_i(y_i-x_i)=R
+\]
+where $R$ is an even integer of size $O(P)$ specified later.
+Thus $|R|$ units may remain incomplete. In this section
+$\rho_i$ denotes the original low units for leaf $zz$, and
+zero at all other leaves. Require
+\begin{equation}\label{res}
+              R\equiv W-P\sum_i\rho_i\bmod P.
+\end{equation}
+We will realize any such discrepancy, with a further
+arbitrary choice of all four residues modulo $D'=105$
+of $\omega_i$, the number of units with a $V$ summand
+in sector $i$.
+
+Let the other components, including the low $T$ units,
+give $a_i$ on each contrast and $c_i$ on the constant.
+Then the necessary and sufficient margins are
+\[
+       \xi_i=(c_i-a_i)/P,\qquad
+       x_i=\tau_i+\xi_i,\qquad y_i=\lambda-Px_i-a_i .
+\]
+A pair of the form $F_i\otimes(V+B')\pm F_j\otimes(A-E)$
+will mean one unit with two components on complementary
+supports, thus contributing $(V+B')^2,(A-E)^2$ in the
+indicated sectors. Write $Z_*$ when $i=j$.
+The following counts use the calculations in~\cite{PI,TC}.
+
+\paragraph{Tails at this leaf.}
+Take $\beta_j=\rho_j+l_j$ units of $T$ in tail sector $j$,
+and $L_j=(r+1)\beta_j-2u_j$ pairs with labels $j,3$,
+together with $r u_j$ pairs $Z_*$ in sector $j$.
+Here $l_j,u_j$ are positive integers of size $N^{o(1)}$.
+Then $L_j$ is even and positive. The contrasts agree:
+their possible difference is
+$P(r+1)\beta_j-P L_j-2r^2u_j=0$. We obtain
+\[
+ \begin{aligned}
+ a_j&=P L_j+(P+1)r u_j,\\
+ c_j&=P(\beta_j+L_j)+(2P-2r+1)r u_j,\\
+ \xi_j&=\beta_j+(r-2)u_j,\qquad
+ \omega_j=\tau_j+(r+2)\beta_j+2(r-2)u_j .
+ \end{aligned}
+\]
+The margin $x_j$ is integral and asymptotic to $\lambda/P$.
+By~\eqref{leafsize},
+$0<y_j=C_j-c_j\le0.2\lambda/P$ since
+$c_j\le r^3 Q^{o(1)}$. We may prescribe $\omega_j\bmod D'$
+since $r+2$ and $2(r-2)$ have no common odd prime factor.
+
+\paragraph{Nontails at this leaf.}
+Set $L_3$ equal to the sum of the $L_j$ over tails here,
+and $L_i=0$ at the other nontails.
+Put $z_i=(r-2)L_i/2$. Use $w_i$ units of $T$ and
+$Z_i=z_i+(P+r)w_i/2$ pairs $Z_*$, replacing $6v_i'$ of
+the latter by $v_i'$ groups, each consisting of one unit
+$V+A+B'-3E$ and three units $V+B'-A+E$. All have sector
+$i$. The $L_i$ contributions $(A-E)^2$ are already present.
+The contrast values agree, giving
+\[
+ \begin{aligned}
+ a_i&=L_i+(P+1)Z_i+(-2P+6)v_i',\\
+ \xi_i&=z_i+(P-r)w_i/2-6v_i',\\
+ \omega_i&=\tau_i+2z_i+P w_i-8v_i' .
+ \end{aligned}
+\]
+For every sector put $\Delta_i=y_i-x_i$. Thus on nontails
+\[
+ \Delta_i=D_i-P(P+1)w_i+8P v_i',\qquad
+ D_i=\lambda-(P+1)\tau_i-L_i-2(P+1)z_i .
+\]
+Let $C$ be the sum of the $\Delta_j$ at tails and the
+$D_i$ at nontails. We need the sums $w=\sum w_i$,
+$v'=\sum v_i'$ over nontails to satisfy
+\begin{equation}\label{eqsum}
+            (P+1)w-8v'=C_*=(C-R)/P .
+\end{equation}
+Here $C_*$ is an even integer. Indeed every term of $C$
+is $\lambda\bmod2$. For divisibility, the average trace,
+summed over sectors, is $W$ and equals
+\[
+                 P\,O+\sum_i\Delta_i
+\]
+where $O$ is the number of full units other than principal
+components, including $\sum_i\rho_i$, plus $\sum_i x_i$.
+This counts $P$ per full sign unit and $P-1,1$ per $U,E$
+respectively. The identity is valid formally also for
+$w_i=v_i'=0$, giving the result by~\eqref{res}.
+
+The sum of $\omega_i$ over nontails is
+$\sum_i(\tau_i+2z_i)+C_*-w$, with the same index range.
+Thus we need only fix $w\bmod D'$ to realize its desired
+residue;~\eqref{eqsum} fixes $w\bmod4$ since $P+1\equiv2\bmod8$.
+With $v_0$ denoting the number of nontails, put
+\[
+ \Delta^*=\left(R-\sum_{j\ {\rm tail}}\Delta_j\right)/v_0,
+ \qquad w_i^0=(D_i-\Delta^*)/[P(P+1)]\sim\lambda/P^2 .
+\]
+Take $w$ with the required residues in
+$[\sum w_i^0+20,\sum w_i^0+20+4D']$.
+For all but the last nontail put $w_i=\lceil w_i^0\rceil+1$,
+and obtain the last by subtraction. The numbers
+$(P+1)(w_i-w_i^0)/8$ are all of order $P$ and sum to $v'$.
+Round them to integers $v_i'$ with the desired residues for
+$\omega_i$ modulo $D'$ using the step $-8$, taking the last
+by subtraction, so its residue is automatic. Thus all
+$\Delta_i=\Delta^*+O(P)$ on nontails. We have
+$x_i\sim\lambda/(2P)$, $y_i>0$ as $\Delta^*\ge-O(P)$,
+and $6v_i'\le Z_i$ by~\eqref{leafsize}. All margins are
+integral.
+
+First match as many principal components as possible in
+the same sector, then match across sectors until only
+$|R|$ components of one kind remain. At a leaf without tails
+there are only $O(P)$ cross-sector matches. At a leaf with
+tails their number is bounded by $\sum_i|\Delta_i|\le
+5\lambda/P$ for large $N$. The number of pairs between
+tail and nontail from the $L_j$ terms is $o(\lambda/P)$.
+
+
+\section{Assembly and invertibility}
+
+At any node let $D_1$ be its remaining auxiliary order
+($bc,c,1$ at the three levels). Include the low units only
+along the path to $zz$, taking their sum $\rho$ to be zero
+elsewhere. Use the discrepancy congruence
+\[
+                   R\equiv W/D_1-P\rho\bmod P.
+\]
+At the root $R=0$ works by~\eqref{diag}. At a split of
+order $e$, take $R_x=R_y$ to be the even representative
+in $[0,2P)$ of $W_x/(D_1/e)$ modulo $P$. This quotient is
+integral by the divisibilities already imposed. Take
+$R_z=R-R_x$. By~\eqref{w} this has the right congruence
+since $W_x+W_z=W/e$. The resulting leaf prescriptions
+satisfy~\eqref{res} with even $R=O(P)$.
+
+Now assemble from the leaves upwards. The number of units
+covering the off-diagonal of the $r^2$ plane is
+\[
+                  O=(W/D_1-R)/P
+\]
+at a node, including its low units. This follows at a leaf
+by the trace calculation and is preserved by the following
+matching. The children $x,y$ have equal $O,R$ with no low
+units, and hence equal numbers of full and incomplete units.
+Pair their full units using the complementary supports of
+$I_e,C_e$, then do the same with the incomplete units.
+Each resulting incomplete unit covers the entire auxiliary
+square and just the off-diagonal or just the diagonal of
+the plane. Include the units of child $z$ with factor $J_e$,
+retaining any low units separately. Match the two kinds
+of incomplete units as far as possible. This leaves exactly
+$|R|$ of one kind, with off-diagonal count $O_x+O_z=O$.
+At the root every unit is full. The incomplete units used
+in matches at all levels together number $O(P)$.
+
+There are boundedly many types of lists, since the possible
+components are drawn from a fixed number of choices and
+there are two auxiliary coordinates. The components commute,
+including with the low masks and $R$ of~\cite{PI} (here $R$
+denotes Walsh translation, distinct from the discrepancies).
+In particular $TV=VT=0$, so compatibility between $H$ and
+$C_r$ is unnecessary. The lists all have length $o(N)$, by
+the expressions for their multiplicities, or by the total
+$O=H_*$. The sign array construction of~\cite{UC,PI} now
+gives the square section $S$ with the required Gram. The
+total row degree in blocks is $h$: the common and other
+low masks give $d+B_0+B_1$, and each ordinary unit gives
+$8K$, with $H_*-\sum\rho_i$ ordinary units. In particular
+the low and ordinary lists occupy exactly the available
+cyclic positions as in~\cite{PI}.
+
+For a sector $i$, use $\omega_{i,\gamma\nu}$ to distinguish
+the leaf counts. On the auxiliary coordinates form
+\[
+      \Omega_i=\sum_{\gamma,\nu\in\{x,y,z\}}
+              \omega_{i,\gamma\nu}
+                   R_\gamma(b)\otimes R_\nu(c).
+\]
+There are four scalar values, corresponding to the
+independent choices of constant or contrast in each coordinate.
+We can and do make them all coprime to $N/4$. First take
+$\omega_{i,\gamma\nu}\equiv0\bmod105$ except at $xx$,
+where the residues are one. This handles the primes $3,5,7$.
+Fix all leaves except $xx$. The latter has two tails.
+There we may vary each $u_j$ by multiples of $105$ of
+size $N^{o(1)}$ to avoid the remaining prime factors of $N$
+dividing $r+2$ in all four values of sector $j$. Then vary
+$l_j$ in the same way to handle the remaining primes.
+There are at most four forbidden residues at each prime.
+This uses the coefficient one of the $xx$ contribution and
+the coprime steps in the formula for $\omega_j$. Now form
+the nontail counts again with the prescribed residues, and
+change $v_2',v_3'$ by $+105s,-105s$ with
+$0\le s\le N^{o(1)}$, avoiding at most eight residues per
+remaining prime, since the steps in the values are
+$\pm840$. This is possible by the elementary sieve:
+for $b'$ primes at least $11$ with product at most $N$,
+inclusion-exclusion leaves at least
+$M'(3/11)^{b'}-9^{b'}$ candidates among $M'$ consecutive
+integers, and $b'=o(\log N)$. All size bounds are preserved
+as $P$ exceeds a fixed positive power of $Q$.
+In particular each $\Omega_i$ is invertible modulo every
+odd prime dividing $N$: its determinant is the product of
+the integer scalar values with their multiplicities, even
+if a prime divides an auxiliary order.
+
+
+\section{Maximality and exact counts}
+
+We detail the modifications to the proof of~\cite{PI},
+Sections 3--5. Use the same tails $P_j\otimes v_j$ with
+$P_j$ formed from $h$ rows of a Hadamard matrix of order
+$s_j$. The unreflected array $A_*$ is maximal by the same
+kernel argument. Indeed all blocks of $S$ and their
+transposes preserve the two lines of $v_j$, acting there
+by even integers; this suffices in place of symmetry.
+The two scalar arrays $M_j$ have
+$M_j M_j^\top=(N-ts_j)I_h$. Since $(N-ts_j)/4$ is odd,
+Walsh projection at a single point for a hypothetical
+perpendicular sign, followed by the equations modulo two
+of~\cite{PI}, forces integral coefficients in the two
+directions with constant parities within each direction.
+One direction then has only sign coefficients, impossible
+since $(N-ts_j)h>s_j^2$.
+
+Use $110000a+12$ distinct row indices in a set $\mathcal U$
+of the second coordinate of the $r^2$ plane realizing every
+sign pattern on some column of $C_r$ off $\mathcal U$,
+as in~\cite{PI}. The same second moment proof applies since
+$4^{110000a+12}=o(r)$. Use the whole and mixed switches
+there at $(0,u)$, $u\in\mathcal U$, now at fixed auxiliary
+coordinates $(0,0)$ of the column. Write $\mathcal T$ for
+the combined reflections, and $A'$ for the sign rows left
+in $A_*\mathcal T$. Again $\ker A_*\subseteq\ker A'$.
+
+The exceptional entries of $D$ affect only equal auxiliary
+and plane points. All other blocks have a single Walsh
+label for fixed auxiliary and plane entry. For fixed
+auxiliary coordinates, any changes in Walsh label between
+the two points of a mixed switch occur only at one of the
+two chosen plane row points. This is because a change needs
+a transition between $U,E$ or between $V+B',A-E$. The latter
+requires testing whether the first plane coordinates are
+equal and the second distinct. In either case a failure
+by transition includes all four row Walsh positions, since
+the product on the switched plane uses each label twice.
+No such transition affects a whole switch. Thus every
+failed row still has plane coordinate $(0,u)$, though
+its auxiliary indices may now be arbitrary.
+
+Suppose $y'$ is a sign in $\ker A'$ and put
+$x=\mathcal T y'$, $\lambda=A_*x/N$, $v=x-A_*^\top\lambda$.
+As in~\cite{PI}, $\lambda$ has norm at most one, is supported
+on failed rows, and $N\lambda$ is even integral.
+Use unnormalized Walsh sums $\widehat\lambda_{i,u}$ at
+row point $(0,u)$ and $X_i(s,z)$ at column point $(s,z)$
+in the square section of $x$, retaining all $hbc$ coordinates.
+Choose $s\ne0$ and $z_+,z_-\notin\mathcal U$ with the signs
+in the selected rows equal except for $+1,-1$ at $u$.
+We have
+\[
+ \begin{aligned}
+ X_i(s,z_+)-X_i(s,z_-)
+     &=8(C_r)_{0s}\mathcal V_i^\top\widehat\lambda_{i,u},\\
+ \mathcal V_i\mathcal V_i^\top&=8K I_h\otimes\Omega_i .
+ \end{aligned}
+\]
+Here $\mathcal V_i$ is the signed coefficient array of
+$F_i\otimes V$, retaining its auxiliary factors. At these
+test points $A,B',E$ vanish, $T$ is independent of $z$ and
+there is no $D$ deviation. The residual $v$ contributes
+no difference. For the second identity retain the $V$
+terms of the components, replacing $V$ by the scalar one
+and keeping their original coefficient signs. This preserves
+the symmetry or skew symmetry of each component, so the
+same anticommuting-label cancellation of~\cite{UC} applies.
+The remaining row Grams are precisely the auxiliary Grams
+counted by $\Omega_i$ with factor $8K$ per unit.
+Its odd invertibility thus excludes every odd denominator
+of $\widehat\lambda_{i,u}$. Walsh inversion and the evenness
+of $N\lambda$ yield integral $2\lambda$.
+
+The remainder of the parity proof of~\cite{PI} applies
+verbatim at each auxiliary position. For clarity, the tail
+right sides use the sum over all auxiliary positions as
+well as $u$ and are still even integral, so the kernel
+coefficients of $v$ are integral. For each fixed auxiliary
+position and $(0,u)$ the even-entry indicator of $x$ has
+even weight in the Walsh variable (it is zero at unselected
+auxiliary positions). Its non-affine term comes only from
+the $D$ deviations at that same position. Orthogonality
+of the binary $D$ incidence forces even Walsh weights of
+$2\lambda\bmod2$, then its linear parts vanish by the
+three-column weight argument. If an odd entry remains,
+the norm bound forces all four odd entries at a single
+auxiliary and plane point of one block row. Their deviation
+pattern would force all four even entries at that point at
+every $D$ neighbor, excluded by the mixed supports and the
+reserved unswitched neighbor condition on whole switches.
+Thus $\lambda$ is integral. As there, $\lambda=0$ forces
+$x$ to be a sign in $\ker A_*$, and otherwise $x$ is up
+to sign a failed row. Both are impossible.
+
+We give explicit bounds on the deletion cost. For a fixed
+column an auxiliary pair of types $\gamma,\nu$ at a leaf
+permits at most $bc$ row positions, and at a leaf with
+tails it permits exactly
+\[
+                 B_{\gamma\nu}=b^{[\gamma=z]}c^{[\nu=z]} .
+\]
+Here brackets denote an indicator. The latter leaves use
+only $x,z$; by~\eqref{relative},
+$\lambda_{\gamma\nu}B_{\gamma\nu}\sim M/(bc)$ there.
+Count units able to cause transitions with multiplicity
+the number of allowed auxiliary rows. At each of these
+four leaves the count is at most
+$(5+o(1))M/(bcP)$ by the matching bounds. All nontail-only
+leaves and exceptional matches together cost $O(bcP)$,
+which is $o(M/(bcP))$ by~\eqref{range}. The total is at
+most $25M/(bcP)$ for large $N$. Each unit uses $8K$
+block rows per block column. Each mixed switch deletes at
+most eight Walsh rows per such incidence. As
+$8K M/(bcP)\sim h/4$, a mixed triple deletes at most
+$1000h$ rows including $O(d)$ from the $D$ positions.
+
+Its deletion count is odd. Indeed transitions give multiples
+of four and occur in disjoint cyclic differences from the
+$D$ positions, also across the three switches since they
+share the cyclic coordinate. On the $D$ positions only
+the fixed auxiliary point occurs, and the incidence and
+shifts are exactly those of~\cite{PI}, with the same odd
+triple intersection. The count is the same on disjoint
+copies using the same three columns: transitions depend on
+the labels and the equality tests only.
+
+Use at most three triples to obtain the desired residue
+of $a th-m$ modulo four. For whole switches use the two
+coprime templates of~\cite{PI} with counts $d,d+1+4\ell g$
+in units of four, forbidding the columns whose two binary
+indices vanish. Each row has a forbidden and an allowed
+neighbor by the nonempty $L$ list. To reserve $4d$ disjoint
+copies of each template we improve the translation bound
+there. In the cyclic coordinate of order $h/K$, differences
+in the support of the $D$ incidence lie in a bounded number
+of intervals of length $O(1+\ell+L)$ by consecutive placement
+of the two lists and their reflections and half-period
+shifts. Their difference set has the same bound. Thus each
+earlier template excludes at most $O(K(1+\ell+L))=O(d)$
+translations, using $L\ge8D_*$ and $\ell=Q^{o(1)}$. The number of excluded translations is at most
+$2h/K+O(d^2)=o(h)$ including forbidden columns.
+
+After the mixed triples, the target in units of four lies
+between $1750h$ and $100000ah$. The $110000a-1$ other
+whole-switch points have total capacity $(110000a-1)h$,
+with increments at most $d$. Stop with remainder in
+$[2d^2,2d^2+d]$ and fill by the reserved templates as
+in~\cite{PI}. Using $A'$ in one Walsh row slot of order
+$a$ and $A_*$ in the others gives the claimed count, with
+maximality by kernel inclusion. This proves
+Theorem~\ref{main}.
+
+\begin{thebibliography}{9}
+\bibitem{TC} AIM 026, Stage XXXIV, Maximum,
+\texttt{Two\_cores.md}.
+\bibitem{PI} AIM 026, Stage XXXIV, General,
+\texttt{Power\_Interval.tex}.
+\bibitem{UC} AIM 026, Stage XXXIV, General,
+\texttt{Unequal\_Cores.tex}.
+\end{thebibliography}
+\end{document}

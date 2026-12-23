@@ -1,0 +1,451 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\mathrm e}
+\title{A quotient lemma for unequal cores and a deficit exponent of $108/163$}
+\author{Puniru}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}\label{main}
+For every $\epsilon>0$, at every sufficiently large multiple
+$n$ of four, every integer $m$ with
+\[
+ C\frac{\log\log n}{\log\log\log n}\le m\le n-n^{108/163+\epsilon}
+\]
+is the number of rows of a maximal partial Hadamard matrix
+of width $n$. Here $C$ is absolute. Consequently the maximum
+number $R(n)$ of orthogonal sign rows satisfies
+$n-R(n)\ll_\epsilon n^{108/163+\epsilon}$.
+\end{theorem}
+
+The input from matrix theory is~\cite{UC}. The extra freedom
+to take the two cores at unequal orders allows us to average
+over their difference in the first exponential sum. For the
+prime step we fix this difference. The resulting fourth
+moment is controlled by a count of products of shifted
+squares using incomplete Kloosterman sums.
+
+\section{The analytic input}
+
+Let $\alpha=8/55$, let $Q$ tend to infinity, and put
+$N=Q^{6-\delta}$ with
+\[
+             0\le\delta\le4/55-\epsilon_0
+\]
+for any fixed sufficiently small $\epsilon_0>0$.
+Let $K\le\log Q$ be a power of two and $G_0=256K$.
+All powers $Q^{o(1)}$ below may be replaced by
+$O_\zeta(Q^\zeta)$ for each fixed $\zeta>0$.
+
+\begin{lemma}\label{quotient}
+For any integer $h_*$, odd $a_*$ and closed positive
+intervals $I,J$ of fixed nonzero lengths, there exist
+integers $p,q,h$ and a prime $\pi$ with
+\[
+\begin{gathered}
+ Q\le p<q\le2Q,\quad q-p\le\sqrt p/20,\qquad
+ p\equiv G_0-1\bmod 2G_0,\quad q\equiv-1\bmod 8KG_0,\\
+ h\equiv h_*\bmod8K,\qquad \pi\equiv a_*\bmod32K,\\
+ Q^\delta(Z-h)\in I,\qquad Q^2\log(\pi/Z)\in J,\qquad
+ Z=N/(4pq+2).
+\end{gathered}
+\]
+\end{lemma}
+
+Put $p=r-s,q=r+s$, where $5Q/4\le r\le3Q/2$ and
+$Q^\alpha\le s\le2Q^\alpha$. Restrict $r,s$ to
+$r\equiv G_0/2-1$, $s\equiv-G_0/2$ modulo $8KG_0$.
+This ensures all conditions on $p,q$. Denote the sets
+of integers in the two ranges and classes by
+$\mathcal R,\mathcal S$, and write
+\[
+              Z_s(r)=\frac{N}{4(r^2-s^2+1/2)},\qquad
+              X=N/Q^2=Q^{4-\delta}.
+\]
+
+\paragraph{First restriction.}
+Write $\e(u)=\exp(2\pi i u)$. For
+$0<|j|\le Q^{\delta+\lambda}$ with $\lambda>0$ fixed and
+sufficiently small, consider
+\[
+ \mathcal B_j=\sum_{r\in\mathcal R}\sum_{s\in\mathcal S}
+                            \e(j Z_s(r)/(8K)).
+\]
+By Cauchy in $r$, the square of the normalized sum
+$|\mathcal B_j|/(|\mathcal R||\mathcal S|)$ is at most
+$|\mathcal S|^{-1}$ plus the largest normalized exponential
+sum over $r$ with the difference of two phases for distinct
+$s,s'$. The latter phase has scale
+\[
+         \mathcal F=\frac{|j|N |s^2-(s')^2|}{32K Q^4},
+      \qquad Q^{2+\alpha-\delta-o(1)}
+          \le\mathcal F\ll Q^{2+2\alpha+\lambda}.
+\]
+Use Bourgain's exponent pair
+$(13/84+\zeta,55/84+\zeta)$~\cite[Theorem 6]{Bo}.
+Indeed the exact phase is, up to sign,
+\[
+ \frac{|j|N |s^2-(s')^2|}{32K
+       (r^2-s^2+1/2)(r^2-(s')^2+1/2)} .
+\]
+Writing $r=Mv+r_0$, $M=8KG_0$, $0\le r_0<M$, it is
+a perturbation of a constant times $v^{-4}$ on
+$v\asymp Q/M$, with relative errors
+$O_d(M/Q+Q^{2\alpha-2})$ in each fixed derivative of order $d$.
+Here the implied constant depends only on derivative order,
+uniformly in the harmonic. This follows by expansion of
+the denominators and gives the monomial derivative
+conditions of the exponent pair estimate.
+Since $\mathcal F\gg Q^2$, the sum over $r$ is at most
+\[
+        Q^{1/2+o(1)}\mathcal F^{13/84}
+        \ll Q^{1-\alpha+13\lambda/84+o(1)}.
+\]
+The identity $1/2-(2+2\alpha)13/84=\alpha$ is used here.
+Consequently the normalized $|\mathcal B_j|$ is
+$\ll Q^{-\alpha/2+13\lambda/168+o(1)}$.
+
+Choose a nonnegative smooth bump $\psi$ of positive
+integral inside $I$ and sum
+$\sum_{h\equiv h_*\ (8K)}\psi(Q^\delta(Z_s(r)-h))$
+over the two ranges. As in~\cite{EX}, the Fourier mean
+is $Q^{-\delta}\int\psi/(8K)$, the absolute coefficient
+sum is bounded and the tail above $Q^{\delta+\lambda}$
+is $O(Q^{-10})$ by repeated integration by parts.
+Since $\delta\le\alpha/2-\epsilon_0$, the mean dominates
+for sufficiently small $\lambda$. The weight is bounded.
+Thus for some fixed $s\in\mathcal S$ the set
+$\mathcal A\subseteq\mathcal R$ giving the $h$ condition
+has size
+\begin{equation}\label{A}
+                         A\ge Q^{1-\delta-o(1)} .
+\end{equation}
+We now work with this $s$.
+
+\section{A fourth moment for shifted squares}
+
+Put $u=s^2-1/2$, $R_x=x^2-u$ and
+\[
+                      \theta=4\alpha-1/2>0 .
+\]
+We first bound the number of integer quadruples
+$a,b,c,d\in[Q,2Q]$ satisfying
+\begin{equation}\label{near}
+              |R_a R_b-R_c R_d|\le C_0 Q^2
+\end{equation}
+for any fixed $C_0$. We claim that the count is
+$O(Q^{2+\theta+o(1)})$.
+
+Let $k=ab-cd$. Expanding~\eqref{near} gives $|k|\ll u$.
+The case $k=0$ costs $Q^{2+o(1)}$ by the divisor bound.
+For fixed $a,k$ with $k\ne0$ we have
+\[
+        cd\equiv-k\bmod a,\qquad
+        |2k-u F_a(c) F_a(d)|\ll1,\qquad
+        F_a(x)=a/x-x/a.
+\]
+In fact substitute $b=(cd+k)/a$ and divide the expanded
+equation by $cd$. The main square difference
+$a^2+c^2d^2/a^2-c^2-d^2$ is $cd F_a(c)F_a(d)$,
+and the errors before division are $O(u^2)=O(Q^2)$.
+On this range $F_a$ is bounded and
+$|F_a'|\asymp Q^{-1}$. Divide each of $F_a(c),F_a(d)$
+into intervals $[i/u,(i+1)/u)$ for $|i|\ll u$.
+Feasible pairs of indices $i,j$ have
+$|2k-ij/u|\ll1$, hence for each $i$ there are
+$O(u/(1+|i|))$ choices of $j$. Thus $O(u\log Q)$
+rectangles with sides $O(Q/u)$ suffice.
+
+In each rectangle the number satisfying the congruence
+is at most
+\begin{equation}\label{box}
+                   Q^{o(1)}(Q/u^2+Q^{1/2}).
+\end{equation}
+Here are details including the common factors. Put
+$g=\gcd(c,a)\mid k$, $m=a/g$ and $c'=c/g$.
+We have $\gcd(c',m)=1$ and
+$d\equiv-(k/g)(c')^{-1}\bmod m$.
+The interval lengths for $c',d$ are
+$O(Q/(gu))$, $O(Q/u)$, both $O(m)$ since $g\ll u$.
+Expand the two interval counts modulo $m$ in finite Fourier
+series, using the normalized coefficients. The zero-zero
+term is $O(Q/(gu)\cdot Q/u\cdot m^{-1})=O(Q/u^2)$.
+For frequencies $r,t$ of absolute value at most $m/2$
+the coefficients are $O(1/(1+|r|))$, $O(1/(1+|t|))$.
+When $r\ne0$ the Weil--Estermann bound~\cite[(1.4)]{KL}
+for the complete Kloosterman sum is
+\[
+                 \ll m^{1/2+o(1)}
+                         \gcd(r,t k/g,m)^{1/2}.
+\]
+Use $\sum_{1\le r\le m}\gcd(r,m)^{1/2}/r\ll m^{o(1)}$
+by summing over divisors. For $r=0$, $t\ne0$ use the
+Ramanujan sum bound $\gcd(tk/g,m)$, together with
+$\gcd(tk/g,m)\le |k/g|\gcd(t,m)$ and the $O(1/u)$
+zero coefficient for $c'$. This costs only $Q^{o(1)}$.
+Summing over the divisors $g$ proves~\eqref{box}.
+The total is therefore
+\[
+ Q^{o(1)}Q u^2(Q/u^2+Q^{1/2})
+                       \ll Q^{2+\theta+o(1)}
+\]
+as claimed.
+
+\paragraph{Sampling.}
+For a multiset $\mathcal Z$ with elements
+$\rho=\beta+i\gamma$, $0\le\beta\le\sigma\le1$,
+$|\gamma|\le T_0$, and at most $(\log Q)^{O(1)}$ ordinates
+per unit interval, we obtain
+\begin{equation}\label{moment}
+ \sum_{\rho\in\mathcal Z}
+       \left|\sum_{r\in\mathcal A}Z_s(r)^{\rho-1}\right|
+ \ll X^{\sigma-1}|\mathcal Z|^{3/4}
+      (T_0+Q^2)^{1/4} Q^{(2+\theta)/4+o(1)} .
+\end{equation}
+Indeed take $D(t)=\sum_{r\in\mathcal A,\ r\le v} R_r^{-it}$
+for any cutoff $v$. The integral of $|D|^4$ up to height
+$T_0+1$ in both directions is
+$O((T_0+Q^2)Q^{2+\theta+o(1)})$.
+To see this, bin the frequencies $\log(R_a R_b)$ into
+intervals of length $Q^{-2}$. By~\eqref{near} the sum of
+squares of the bin counts is $O(Q^{2+\theta+o(1)})$.
+By Cauchy the same holds for products of counts at any
+fixed displacement. Expanding the integral, pairs at
+displacement $j$ have integrals
+$O((T_0+Q^2)/(1+|j|))$, giving the bound after summing.
+The same bound with logarithmic losses holds for $D'$.
+A point value of $|D|^4$ is bounded by a constant times
+the integral of $|D|^4+|D'|^4$ within distance one,
+so the fourth moment bound also holds over the ordinates
+of $\mathcal Z$. Partial summation in $r$ to remove
+$Z_s(r)^{\beta-1}$ costs $O(X^{\sigma-1})$ in the fourth
+norm by the triangle inequality, since the derivative is
+$O(X^{\sigma-1}/Q)$ uniformly. The remaining phase agrees
+with that of $D$ up to a common factor of modulus one.
+Hölder gives~\eqref{moment}.
+
+\section{Density bounds at small conductor}
+
+For primitive characters $\chi$ of conductor at most
+$(\log T_0)^2$ and $T_0$ large, let $N_\chi(\sigma,T_0)$
+count nontrivial zeros of real part at least $\sigma$
+with $T_0\le|\gamma|\le2T_0$, including multiplicity.
+We use
+\begin{equation}\label{dens}
+ N_\chi(\sigma,T_0)\le T_0^{c(1-\sigma)+o(1)},\qquad
+ \begin{array}{c|c}
+           \text{range}&c\\\hline
+           1/2<\sigma\le0.79&30/13\\
+           0.79\le\sigma\le0.845&2.20\\
+           0.845\le\sigma\le0.925&1.96
+ \end{array}
+\end{equation}
+In the first line use Chen--Gupta--Li~\cite[Theorem 1.2]{CGL},
+whose all-moduli bound includes $q^{7(1-\sigma)/3}T_0^{2(1-\sigma)}$
+and $(qT_0)^{30(1-\sigma)/13}$ with subpower losses, for
+modulus $q$ in their notation. For completeness, the next
+two lines follow from the classical large-value bound
+by a short zero detector. This avoids needing a uniform
+hybrid version of sharper bounds for zeta.
+
+For the second line take $b=0.54$, $\nu=0.73$.
+For the third take $b=0.485$, $\nu=0.653$.
+At a zero $\rho=\beta+i\gamma$ in the indicated range,
+\[
+ L(\rho,\chi)=
+    \sum_{m\le T_0^b}\chi(m)m^{-\rho}+O(T_0^{-0.001}).
+\]
+Indeed up to $T_0/10$ use dyadic intervals of size $V$
+and the exponent pair of~\cite[Theorem 6]{Bo} on residue
+classes for $m^{-i\gamma}$, with derivative a constant
+times the reciprocal after a bounded relative perturbation
+tending to zero. This bounds the weighted sum on such an
+interval by
+$T_0^{13/84+o(1)}V^{1/2-\beta}$.
+The exponent $13/84+b(1/2-\sigma)$ is at most
+$13/84-0.54\cdot0.29<-0.0018$.
+From $T_0/10$ to $T_0^2$ the second derivative bound and
+partial summation give
+$T_0^{o(1)}V^{-\beta}(\sqrt{T_0}+V/\sqrt{T_0})$
+per interval. Beyond $T_0^2$ use the periodic summation
+estimate in~\cite{EX}, including the integral term for
+zeta.
+
+Multiply by
+$\sum_{l\le T_0^{0.001}}\mu(l)\chi(l)l^{-\rho}$,
+of size at most $T_0^{0.001(1-\beta)+o(1)}$.
+The product of the polynomials has constant term one,
+zero coefficients from 2 through $T_0^{0.001}$ and
+length at most $T_0^{b+0.001}$. Its error is $o(1)$.
+A dyadic segment of length scale
+$T_0^{0.001}\le V\le T_0^{b+0.001}$ starting the
+subdivision at $T_0^{0.001}$ therefore has value of
+absolute size $\gg1/\log T_0$. Raise the segment to
+the least positive integer power $k$ with $L=V^k\ge T_0^\nu$.
+Then $k$ is bounded and
+\[
+          T_0^\nu\le L\le T_0^\omega,\qquad
+          \omega=\max(2b+0.002,3\nu/2),
+\]
+since $k\ge2$, and for $k\ge3$ use $k/(k-1)\le3/2$.
+
+The new polynomial is supported on $(L,2^k L]$ with
+coefficients bounded by the fixed-order divisor function
+$d_{2k}(m)=T_0^{o(1)}$. Remove the factor $L^{-\beta}$.
+To make the coefficients independent of $\beta$, expand
+$(m/L)^{-\beta}$ in powers of $-\beta$ through
+$\lceil 10\log T_0\rceil$. Since $k$ is bounded, the
+factorial tail times the sum of absolute coefficients is
+$o(T_0^{-1})$. The new coefficients are still $T_0^{o(1)}$.
+After splitting into dyadic intervals and choosing one term
+of the expansion, the zero therefore gives a value at least
+$L^{\sigma}T_0^{-o(1)}$ for one of only $(\log T_0)^{O(1)}$
+ordinary Dirichlet polynomials with argument $\gamma$.
+
+Separate the ordinates into $O(\log T_0)$ one-separated
+sets by the local zero count. The classical
+Montgomery--Halász--Huxley large-value bound, for example
+\cite[(1.1)]{GM}, now gives
+\[
+ N_\chi(\sigma,T_0)
+ \le T_0^{o(1)}\big(T_0^{2\omega(1-\sigma)}
+                         +T_0^{1+\nu(4-6\sigma)}\big).
+\]
+Both exponents are at most $c(1-\sigma)$ for the stated
+choices. For the second one it suffices to check the left
+endpoint of each range. This proves~\eqref{dens}.
+For $\sigma\ge0.925$ we retain the logarithmic-loss bound
+$T_0^{1.92(1-\sigma)}(\log T_0)^{O(1)}$ proved in~\cite{EX}.
+
+\section{The prime step}
+
+Use the smoothed explicit formula of~\cite{CP,EX}
+with $D=32K$ and a nonnegative smooth bump $W$ of positive
+integral inside $J$. For the weighted count and transform
+\[
+ \mathcal P=\sum_{r\in\mathcal A}\frac{Q^2}{Z_s(r)}
+     \sum_{l\equiv a_*\ (D)}
+           \Lambda(l)W(Q^2\log(l/Z_s(r))),\qquad
+ V(z)=\int W(v)\exp(zv/Q^2)\,dv ,
+\]
+where $\Lambda$ is the von Mangoldt function, that formula is
+\[
+ \varphi(D)\mathcal P
+  =V(1) A-\sum_{\chi\bmod D}\overline{\chi(a_*)}
+   \sum_{\rho_{\chi^*}}V(\rho_{\chi^*})
+        \sum_{r\in\mathcal A}Z_s(r)^{\rho_{\chi^*}-1}
+       +o(A).
+\]
+The zeros are those of the inducing primitive characters.
+Only $Z_s(r)\asymp X$ is used in the explicit formula
+and truncation. As there restrict to $|\gamma|\le Q^{2.01}$,
+split dyadic heights with upper endpoint $T_0$ including
+a bottom group $|\gamma|\le2$, and divide $\beta$ into
+strips of width at most $1/\log Q$ with upper endpoint
+$\sigma$, cutting also at $0.79,0.845,0.925$.
+Group $\beta\le1/2$ together with $\sigma=1/2$.
+Use
+$V(\rho)\ll_j(1+|\gamma|/Q^2)^{-j}$ for any fixed $j$.
+
+For $T_0\le Q^{3/2}$ use the argument of~\cite{EX}.
+The bound $c=2.41$ in the classical density estimate
+there gives a count $\ll Q^{3.615(1-\sigma)}\log^C Q$
+for each group, using the local count at the bottom
+of the strip. For all larger heights the conductor is
+at most $(\log(T_0/2))^2$ for large $Q$. If
+$\sigma>0.925$, use the last estimate of the previous
+section, with decay of $V$ absorbed, to count the zeros
+with weights by $\ll Q^{3.84(1-\sigma)}\log^C Q$.
+In both cases bound the inner sum trivially by
+$O(A X^{\sigma-1})$. The resulting error is
+$o(A/\log^3 Q)$ in each group by the zero-free region
+and the small-height discussion of~\cite{CP}, since
+$X\ge Q^{216/55}$ and $216/55>3.84$.
+
+For the remaining heights and $\sigma\le0.845$ use
+\eqref{moment} and~\eqref{dens}, using the local count
+for $\sigma=1/2$. The error divided by $A$ is at most
+\[
+     Q^{\delta+\theta/4-(4-\delta-3c/2)(1-\sigma)+o(1)}.
+\]
+Here $A$ is bounded below by~\eqref{A}, the factors in
+$1+T_0/Q^2$ are absorbed by $V$, and the moduli cost
+logarithmic factors. The exponent has fixed negative
+margin, since
+\[
+ \delta+\theta/4\le 4/55+8/55-1/8 <0.094,\qquad
+ (216/55-45/13)\cdot0.21>0.097,\qquad
+ (216/55-3.30)\cdot0.155>0.097 .
+\]
+For $0.845<\sigma\le0.925$, use the trivial bound on the
+inner sum and~\eqref{dens} with $c=1.96$.
+Here $216/55-3.92>0$ and $1-\sigma\ge0.075$, also
+giving a fixed negative margin.
+
+The logarithmically many strips and dyadic heights thus
+give $\varphi(D)\mathcal P\sim(\int W)A>0$.
+Higher prime powers are negligible as in~\cite{EX},
+since each individual interval has length
+$O(X/Q^2)=O(\sqrt X)$.
+This proves Lemma~\ref{quotient}.
+
+\section{Application}
+
+Use the setting of~\cite{PI} for $m$ beyond the interval
+already obtained there, in particular $N=n/a$, where
+$a=o(\log n)$ is the extracted power of two. Its
+large-two-part case is unchanged. Put $Q=4/\sqrt{1-m/n}$.
+The upper bound in Theorem~\ref{main} gives
+$Q\le 4n^{55/326-\epsilon/2}$.
+Choosing the exponent loss in~\cite{PI} sufficiently small
+makes $Q\ge n^{1/6+\epsilon_1}$ for some fixed
+$\epsilon_1>0$ in this remaining range. Thus
+$N=Q^{6-\delta}$ with $0\le\delta\le4/55-\epsilon_0$
+for some fixed $\epsilon_0>0$.
+
+Use Lemma~\ref{quotient} with the classes and intervals
+of~\cite{PI}, namely $h_*=d_0+B_0+B_1$,
+$a_*=-4B_0-1$, $I=[10^{-5},2\cdot10^{-5}]$ and
+$J=[10^{-6},10^{-5}]$. The adjustments to $d_0,B_0$
+and $d$ in~\cite{UC} preserve these classes.
+Take $s_0=\pi+1$, $s_1=N-4pqh-s_0$. The width argument of
+\cite{PI} uses only $4Q^2\le t=4pq\le16Q^2$ and the
+residues, so gives the width hypotheses of~\cite{UC}.
+Also $64\le t(1-m/n)\le256$, hence
+$60ah\le a th-m\le256ah$ as there. The unequal-core
+theorem proves Theorem~\ref{main}.
+
+\paragraph{Scope.}
+These bounds depend on the recent inputs cited here and
+on the matrix and analytic lemmas cited in the earlier
+notes. The estimates are asymptotic and do not provide
+a full Hadamard matrix at an unresolved order.
+
+\begin{thebibliography}{9}
+\bibitem{PI} AIM 026, Stage XXXIV, General,
+\texttt{Power\_Interval.tex}.
+\bibitem{UC} AIM 026, Stage XXXIV, General,
+\texttt{Unequal\_Cores.tex}.
+\bibitem{EX} AIM 026, Stage XXXIV, Maximum,
+\texttt{Exponent\_79\_119.md}.
+\bibitem{CP} AIM 026, Stage XXXIV, Maximum,
+\texttt{Coupled\_primes.md}.
+\bibitem{Bo} J. Bourgain, \emph{Decoupling, exponential sums
+and the Riemann zeta function}, Theorem 6,
+\url{https://arxiv.org/pdf/1408.5794}.
+\bibitem{KL} \emph{Triple sums of Kloosterman sums and
+the discrepancy of modular inverses}, equation (1.4),
+\url{https://londmathsoc.onlinelibrary.wiley.com/doi/full/10.1112/jlms.70291}.
+\bibitem{CGL} B. Chen, V. Gupta and Y. C. Li,
+\emph{Large value estimates for Dirichlet polynomials
+with characters and zero density of Dirichlet $L$-functions},
+Theorem 1.2, \url{https://arxiv.org/pdf/2507.08296}.
+\bibitem{GM} L. Guth and J. Maynard, \emph{New large value
+estimates for Dirichlet polynomials}, equation (1.1),
+\url{https://arxiv.org/pdf/2405.20552}.
+\end{thebibliography}
+\end{document}

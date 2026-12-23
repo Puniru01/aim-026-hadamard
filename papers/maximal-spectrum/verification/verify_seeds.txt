@@ -1,0 +1,10 @@
+Python 3.12.16
+python -B supplement/StageXXXIV/General/verify_seeds.py
+
+n=20  deficit=12  orientations=   2048  first=   704  solutions=0
+n=36  deficit=14  orientations=   8192  first=   348  solutions=0
+n=36  deficit=15  orientations=  16384  first=   331  solutions=0
+n=36  deficit=17  orientations=  65536  first=  1366  solutions=0
+n=36  deficit=18  orientations= 131072  first=  2579  solutions=0
+n=36  deficit=19  orientations= 262144  first=  5176  solutions=0
+n=40  deficit=21  orientations=1048576  first= 20838  solutions=0

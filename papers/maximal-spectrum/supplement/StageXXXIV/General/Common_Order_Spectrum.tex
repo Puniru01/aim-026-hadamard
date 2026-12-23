@@ -1,0 +1,304 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Had}{\mathsf H}
+\title{Simultaneous maximal partial Hadamard sizes at a common width}
+\author{Puniru}
+\date{}
+\begin{document}
+\maketitle
+
+An $m\times N$ sign matrix with orthogonal rows is \emph{maximal}
+if no further sign row in its $N$ coordinates is perpendicular to all
+of its rows. Its deficit is $N-m$. Write $\cD(N)$ for the set of these
+deficits, including zero when there is a square Hadamard matrix.
+Set
+\[
+ \mathcal D_*=\{0,8,12\}\cup\{14,15,16,\ldots\}.
+\]
+The classification across widths and the simultaneous range through
+$N-704\sqrt N$ on a sequence of widths are stated in
+Nowicki and Eve~\cite[IV, collected pp.~48--53]{IV}.
+Here we use their small seeds with a separate exact check and extend
+the simultaneous range by packing many independent marginal
+constraints into one Walsh system.
+
+\begin{theorem}\label{main}
+There are unbounded common widths $N$ for which every deficit in
+$\mathcal D_*$ up to $N-O((\log N)^5/\log\log N)$ occurs.
+Using the exponent theorem of Kolpakov~\cite[Theorem~1]{K},
+there are unbounded common widths with the range
+\[
+             r\in\cD_*,\qquad 0\le r\le N-(\log N)^{2+o(1)}.
+\]
+In the stronger assertion one can take the loss from $N$ to be
+$o((\log N)^2/(\log\log N)^{1-\epsilon})$ for each fixed
+$\epsilon>0$.
+\end{theorem}
+
+The first assertion uses a classical family of full orders in
+place of the 2026 exponent bound. The two sequences can differ.
+The matrices for different deficits have the same width. There is no
+requirement that their row sets be nested. The construction concerns
+maximality and uses widths that already admit full Hadamard matrices.
+
+\section{Finite seeds}
+
+Write $\Had(s)$ for existence of a square sign Hadamard matrix of
+order $s$, and use $H_s$ to denote a choice of one. An all-ones
+first row can always be arranged by column sign changes.
+Use $B=1440$ and
+\[
+ (b_0,b_1,\ldots,b_7)=(0,17,18,19,12,21,14,15).
+\]
+These are the least elements of $\cD_*$ in the respective residue
+classes modulo eight. For every such $b$ there is a maximal matrix
+$A_b$ of width $B$ and deficit $b$, and $\Had(B)$ holds.
+
+Here are details of the finite input. For $b=12$ take the width
+$20$ seed, for $b=14,15,17,18,19$ the width $36$ seeds, and for
+$b=21$ the width $40$ seed, all from~\cite[IV, p.~52]{IV}.
+The accompanying \texttt{verify\_seeds.py} includes the numerical
+data with their source. It checks all row products by Hamming
+distance, then solves for a putative extra sign vector using
+elimination modulo $101$. At width $n$ the rows have Gram $nI$,
+so the rank modulo $101$ is $n-b$. Fix the first free sign to $1$
+and enumerate the $2^{b-1}$ possibilities for the other free
+signs. The determined entries must all lie in $\{\pm1\}$ modulo
+$101$. The counts of assignments passing the first determined
+entry, in order of increasing $b$, are
+\[
+              704,\ 348,\ 331,\ 1366,\ 2579,\ 5176,\ 20838 .
+\]
+None passes all entries. This excludes every actual sign extension.
+For a seed $A$ of width $n$ lift it by the rows
+\[
+        A\otimes\one_{B/n},\qquad
+        H_n\otimes H'_{B/n},
+\]
+where a prime removes the constant row. The perpendicular space is
+$\ker A\otimes\R\one_{B/n}$, so maximality and deficit persist.
+The required orders $20,36,40,72$ follow by Paley at $19,17,71$
+and doubling $20$. A full matrix at $B$ is supplied by $H_{36}
+\otimes H_{40}$, giving $b=0$ as well.
+
+\section{A finite theorem with specified full-order inputs}
+
+Let $t\ge2$, $q_1=3$, and $q_2,\ldots,q_t\ge5$ be odd integers,
+all $q_i$ pairwise coprime. Put
+\[
+   Q=\prod_{i=1}^t q_i,\quad
+   P_1=1,\quad P_j=\prod_{i=2}^j q_i,\quad
+   q_{\max}=\max_i q_i,\quad S=\sum_{i=1}^t(q_i-1).
+\]
+Choose a power of two $w\ge4$ with
+\begin{equation}\label{orders}
+        \Had(wq_i),\quad \Had(wP_j)\qquad(1\le i,j\le t).
+\end{equation}
+Let $D$ be any power of two satisfying
+\begin{equation}\label{size}
+       D\ge4w,\qquad D-1>(t-1)(w-1)^2,\qquad
+       2D/(4w)\ge q_{\max}-1 .
+\end{equation}
+Write $h=2D$, $N=BhQ$ and $M=B(h+wS)$.
+
+\begin{theorem}\label{finite}
+For each $b\in\{b_0,\ldots,b_7\}$, every integer $m$ such that
+\[
+       M-b\le m\le N-b,\qquad m\equiv -b\pmod8
+\]
+is the row count of a maximal sign matrix of width $N$.
+In particular $\cD_*\cap[0,N-M]\subseteq\cD(N)$.
+\end{theorem}
+
+\subsection{A shared Walsh system for the separate margins}
+
+Let $z$ run over the elementary abelian two-group $Z$ of order
+$h$. Write $\widehat Z$ for its Walsh characters, identified with
+a binary vector space, and label the constant character by $0$.
+For any subspace $U$ of $\widehat Z$, all functions spanned by
+its characters are arbitrary functions of $z$ modulo the common
+kernel of $U$. The resulting quotient has $|U|$ equally frequent
+values. Multiplication by a fixed Walsh character translates the
+frequency subspace to the corresponding coset.
+
+Choose in $\widehat Z$ a hyperplane $L$ of size $D$. There are
+$t$ subspaces $U_i$ of $L$, each of size $w$, with pairwise
+intersection $\{0\}$. Indeed, having chosen at most $t-1$, a
+uniform random subspace of the specified dimension contains a
+given nonzero point with probability $(w-1)/(D-1)$ by transitivity.
+The union bound with~\eqref{size} gives a choice missing all
+previous nonzero points.
+
+Our coordinates are $(y,z,x)$ where $y\in[B]$ and
+$x=(x_1,\ldots,x_t)\in\prod_i[q_i]$. In the Walsh frequencies of
+$L$ take the following rows.
+\begin{enumerate}
+\item In the constant $(z,x)$ direction use $A_b$ on $y$.
+\item For each $i$ take all nonconstant rows of a normalized
+$H_{wq_i}$ on the $w$-point quotient belonging to $U_i$ and on
+$x_i$, constant in the other $x_j$. Tensor each with every row of
+$H_B$ on $y$.
+\item For the remaining frequencies in $L\setminus\bigcup_i U_i$
+take the Walsh rows constant on $x$, again tensored with $H_B$.
+\end{enumerate}
+All rows are signs. For the second group with index $i$, suppress
+$y$ and write $\mathcal U_i$ for the real span of characters in
+$U_i$. The spanned space is exactly
+\[
+  (\mathcal U_i\ominus\R\one)\otimes\R\one_{q_i}
+    \ \oplus\
+  \mathcal U_i\otimes(\R^{q_i}\ominus\R\one_{q_i}).
+\]
+The first terms are disjoint Walsh directions and the second
+terms have zero mean in the indicated $x_i$. This proves pairwise
+orthogonality across indices and against the other groups.
+The number of rows so far is
+\[
+                   B(D+wS)-b.
+\]
+Indeed each $i$ replaces $w-1$ nonzero characters by $wq_i-1$ rows
+before tensoring with the full $B$-basis.
+
+We will add sign rows on $\widehat Z\setminus L$ spanning at least
+every direction of the form
+$f(y)\chi(z)\one_Q(x)$ with $\chi\notin L$. Under this one
+condition maximality already follows. If $g(y,z,x)$ were an
+orthogonal sign row, its mean over $x$ would be independent of
+$z$, since every nonconstant Walsh character times every $y$
+direction and the constant $x$ function lies in the row span.
+Write this mean as $v(y)$. Then $A_b v=0$.
+The second term in the displayed decomposition contains all
+zero-mean functions of $x_i$ alone, even after specifying any
+$y$-direction. Thus at each $y$ the average of $g$ over
+$z,x_{-i}$ is constant in $x_i$ and equals $v(y)$.
+Consequently
+\[
+     Qv(y)\in\mathbb Z,\qquad h(Q/q_i)v(y)\in\mathbb Z
+                              \quad\text{for every }i.
+\]
+The gcd of the listed multipliers is $1$, since $Q$ is odd, $h$
+is a power of two, and the $q_i$ are pairwise coprime.
+So $v(y)$ is integral. It is a mean of $Q$ signs at fixed $y,z$,
+hence equals $1$ or $-1$ because $Q$ is odd. This contradicts
+maximality of $A_b$.
+
+\subsection{Filling the remaining frequencies at all intermediate sizes}
+
+Partition $\widehat Z\setminus L$ into $D/(4w)$ cosets of a fixed
+subspace of $L$ of size $4w$. For each coset and each row of
+$H_B$, we have one independent choice. The total number of
+choices to make is $T=BD/(4w)$. In a fixed coset use the Walsh
+multiplier translating from its subspace. Before multiplication,
+the corresponding quotient coordinate has $4w$ positions, which
+we label by a $w$-point and a four-point coordinate.
+
+For any $j=1,\ldots,t$, use all $wP_j$ rows of $H_{wP_j}$ on
+the $w$-point coordinate and $x_2,\ldots,x_j$. For each row
+independently tensor with either $H_4$ repeated on the triples
+$x_1\in[3]$, or a full $H_{12}$, using the four-point coordinate
+and $x_1$. Keep all other $x$ coordinates constant. This supplies
+every number of rows from $4wP_j$ to $12wP_j$ in steps of eight.
+In either choice the four-point functions constant on the triples
+are in the row span of that factor. As the first matrix is full,
+all quotient functions constant on $x$ are included. Multiplying
+back by the coset representative and the chosen row on $y$ yields
+the sign rows required in the preceding maximality proof.
+Orthogonality holds within and between choices by the first
+matrix, distinct frequency cosets, or distinct $H_B$ rows.
+
+To pass from prefix $j$ to the next, take $k$ of the $T$ choices
+at the next prefix and the other $T-k$ at the current prefix.
+With $q=q_{j+1}$ and $a_k=T+k(q-1)$ the attainable sum of row
+counts is the entire step-eight interval
+\[
+               [4wP_j a_k,12wP_j a_k].
+\]
+The ends are multiples of eight and $a_{k+1}\le3a_k$ by
+\eqref{size}. These intervals overlap from $k=0$ to $T$.
+Successive prefixes therefore supply every multiple of eight
+from $BD$ to $BDQ$. Together with the earlier rows this proves
+the desired assertion through $B(D+wS+DQ)-b\ge N/2-b$.
+
+\subsection{The upper part of the interval}
+
+For completeness a different construction gives all remaining
+sizes. Write
+\[
+               d=(h/4)(Q/3),\qquad N=12Bd .
+\]
+Here $3\nmid d$ and $\Had(d)$ follows from $\Had(wP_t)$ by
+doubling. Use coordinates $y\in[B],\,z'\in[d],\,u\in[12]$.
+For the constant Walsh-like direction on $z'$ (the constant row
+of $H_d$), take $A_b$ times the constant $u$ direction and all
+of $H_B$ times the eleven nonconstant rows of $H_{12}$. For
+each other row of $H_d$ and each row of $H_B$, choose independently
+on $u$ between $H_{12}$ and $H_4$ repeated over triples. The
+orthogonal sign rows number any integer in steps of eight from
+$N/3+8B-b$ to $N-b$.
+
+For a hypothetical sign extension, averaging over $z'$ gives a
+vector $v(y)$ independent of $u$ with $A_bv=0$. At every fixed
+$y,z'$ each triple average in $u$ is also $v(y)$, since every
+nonconstant $z'$ direction has all triple-constant $u$ functions
+available with arbitrary $y$ directions. The denominators divide
+both $d$ and $3$. Integrality and the odd triple size again
+contradict the seed's maximality. This is the coprime averaging
+argument of~\cite[IV, p.~53]{IV} in the form needed here.
+Since $N\ge48B$, the upper range overlaps the preceding range.
+This proves the row-count assertion. Finally, a given
+$r\in\cD_*$ selects $b=b_{r\bmod8}$ with $r\ge b$. If
+$r\le N-M$ then $m=N-r$ lies in the proved interval. This
+finishes Theorem~\ref{finite}.
+
+\section{Asymptotic choices}
+
+Write $3=p_1<p_2<\cdots$ for the odd primes.
+For the first assertion of Theorem~\ref{main}, choose
+$q_1=3$, $q_i=p_i^4$ for $i\ge2$ and $w=4$.
+All required prefix and individual orders follow from
+Muzychuk--Xiang's theorem $\Had(4a^4)$ for odd $a$~\cite{MX},
+together with $\Had(12)$. Take $D$ to be the least power of two
+meeting~\eqref{size}. Then $D=O(p_t^4)$.
+By the prime number theorem $\log Q\asymp p_t\asymp t\log t$,
+so $\log N\asymp p_t$ and
+$M=O(t p_t^4)=O((\log N)^5/\log\log N)$.
+
+For the second assertion take $q_i=p_i$ and let
+$w=2^{\lceil C3^{\log^* Q}\rceil+2}$, where $C$ suffices for
+Kolpakov's exponent bound~\cite[Theorem~1]{K} and $\log^*$
+uses iteration of the base-two logarithm down to at most two.
+Each odd integer at most $Q$ then gives a full order after
+multiplying by $w$, by doubling as needed.
+In particular~\eqref{orders} holds.
+Now $w=(\log\log Q)^{o(1)}$.
+Again taking the least allowable power of two $D$ gives
+\[
+ D=O(tw^2+wp_t),\qquad
+ \log N\asymp p_t,\qquad
+ M=O(wt p_t)
+      \le (\log N)^2(\log\log N)^{-1+o(1)} .
+\]
+This proves both assertions and specifies their different
+full-matrix inputs. No assertion on the optimal cutoff or on
+all widths is needed.
+
+\begin{thebibliography}{9}
+\bibitem{IV} M. Nowicki and Eve, \emph{Siora IV, Maximal partial
+Hadamard matrices}, author-hosted draft, 19 December 2026, in
+\href{https://maciejnowicki-hyperintelligence-eve.com/paper/25424272-neul-siora-i-vi-advances-toward-the-hadamard-conjecture-improved-symmetric-exponen/}{collected record 25424272},
+pp.~47--64.
+\bibitem{MX} M. Muzychuk and Q. Xiang, \emph{Symmetric Bush-type
+Hadamard matrices of order $4m^4$ exist for all odd $m$},
+\url{https://arxiv.org/abs/math/0501026}.
+\bibitem{K} A. Kolpakov, \emph{Hadamard orders in short intervals},
+preprint, December 2026,
+\url{https://hexagonmath.org/pdf/2612.00445v2}.
+\end{thebibliography}
+\end{document}

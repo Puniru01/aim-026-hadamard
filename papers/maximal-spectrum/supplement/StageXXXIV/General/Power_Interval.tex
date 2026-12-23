@@ -1,0 +1,670 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf1}
+\title{A power saving for the entire interval of maximal partial Hadamard sizes}
+\author{Puniru}
+\date{}
+\begin{document}
+\maketitle
+
+A partial Hadamard matrix of width $n$ has sign entries and
+orthogonal rows. It is maximal when its kernel contains no sign
+vector. In extending the upper end of the interval of possible
+row counts, we use the algebra of two Hadamard cores from~\cite{TC}.
+The new reflection argument works with only four Walsh
+coordinates and with arbitrary cores. The switched columns
+may now involve one or two different points of the core plane.
+A switch of the second kind can invalidate entire sets of four
+Walsh rows on some blocks. This extra cost can be absorbed in
+the prescribed deficit.
+
+\begin{theorem}\label{main}
+There is an absolute $C$ such that for every fixed $\epsilon>0$,
+at every sufficiently large $n$ divisible by four, every integer
+$m$ in the interval
+\[
+ C\frac{\log\log n}{\log\log\log n}\ \le m\le\
+                     n-n^{79/119+\epsilon}
+\]
+occurs as the size of a maximal partial Hadamard matrix at width $n$.
+\end{theorem}
+
+We separate the width input to facilitate stronger exponents.
+Use the earlier all-width interval~\cite{TT} through its stated
+upper endpoint. For the remaining values of $m$ let
+\[
+ y=1-m/n,\qquad Q=4/\sqrt y .
+\]
+Write $B=2^{\lceil C_1 3^{\log^*n}\rceil}$ as in~\cite{TT},
+enlarging $C_1$ if necessary, and use $k=B^4$, $g=2^k$, $K=g^2$.
+If $BL_0^2\mid n$ with the fixed $L_0$ of~\cite{TT}, its
+large-two-part argument supplies all required sizes,
+since $y=o(1)$ and $ny\to\infty$. Otherwise write
+\[
+            n=aN,\qquad N\equiv4\bmod8,\qquad
+            a=2^{\nu_2(n)-2}\le BL_0^2.
+\]
+In particular $a=o(\log n)$ and each fixed power of $g$ is
+smaller than any fixed positive power of any fixed iterated
+logarithm for sufficiently large $n$. We use the two-core
+construction for width $N$, with the indicated choices of
+parameters. All lists of total length at most $n$ have $O(B)$
+words as in~\cite{TT}, which suffices throughout.
+
+\section{The width input and the masks}
+
+Write $N/4=g w'+r$, $0\le r<g$, so $r$ is odd.
+Use the masks in~\cite{DI}, changing the common digit mask to
+\[
+                      c=48+(w'\bmod 8).
+\]
+Bits are numbered from zero at the least significant end. Thus
+bits 4 and 5 of $c$ are set and bit 3 is clear. The two long
+runs for the other masks $c_0,c_1$ lie above bit 5. Take
+$0\le\ell<8g$ such that $r\ell\equiv(w'-c)/4\bmod 8g$.
+As there put
+\begin{align*}
+ d_0&=r+gc+4\ell gr,\qquad
+ B_0=g-r+gc_0+4\ell g(g-r)+K,\qquad B_1=gc_1,\\
+ d&=d_0+4KL,\qquad L\ge1,\qquad 8\mid L,\qquad
+                    \gcd(d,1+4\ell g)=1 .
+\end{align*}
+The last choice uses the following elementary observation.
+Avoiding at most two residues for each of the odd prime
+divisors of $s$ costs an interval of length $s^{o(1)}$ as
+$s\to\infty$. Indeed, for $b$ such primes, inclusion-exclusion
+on $M_0$ consecutive terms leaves at least $M_0 3^{-b}-3^b$,
+and $b!=O(s)$ gives $b=o(\log s)$. Apply this to $L/8$
+using $s=1+4\ell g$, taking $L=8$ for $s=1$.
+Then $d,B_0,B_1=O(g^3)$,
+\[
+    d\equiv N/4\bmod32K,\qquad g\mid B_1,\qquad
+    d+B_0+B_1=(2+4\ell+4L)K .
+\]
+The extra $L$-list carries the block $D$ from~\cite{TC}.
+The general block identity of~\cite{PS} therefore applies
+with these parameters, together with the description of the
+binary incidence of $D$ from~\cite{DI}.
+
+For the algebra and reflections we need the following input.
+Assume $N\ge Q^{5+\eta}$ for some fixed $\eta>0$,
+$Q\ge n^{1/7}$ and
+\begin{equation}\label{input}
+\begin{gathered}
+ Q\le q\le2Q,\qquad q\equiv-1\bmod256K,\qquad
+ P=q^2,\quad t=4P,\\
+ s_j\equiv-4B_j\bmod32K\quad(j=0,1),\qquad
+ N-s_0-s_1=th,\qquad s_j\ge h,\qquad
+ s_j\ \text{Hadamard orders},\\
+        (1.9-o(1))N/t\le N-ts_j\le(2+o(1))N/t .
+\end{gathered}
+\end{equation}
+No primality or coprimality condition on $q$ is required here.
+We prove sufficiency, giving the input for
+Theorem~\ref{main} at the end. In particular
+$h\sim N/t$ and $64\le ty\le256$.
+
+\section{Arranging invertibility on odd denominators}
+
+Use the symmetric core $H$ and skew core $C$ of order $q$
+from~\cite{TC}. With $I,J$ of order $q$ their identities are
+\[
+ H^2=(q+1)I-J,\quad HJ=JH=J,\quad
+ C^\top=-C,\quad C^2=J-qI,\quad CJ=JC=0.
+\]
+The entries of $H$ and the off-diagonal entries of $C$ are
+signs, and $C$ has zero diagonal. The commuting symmetric
+blocks of order $P$ are
+\[
+ E=I\otimes I,\quad A=I\otimes J,\quad B'=J\otimes I,\quad
+ V=C\otimes C,\quad T=H\otimes J,\quad U=V+B'-A .
+\]
+Here $B'$ is called $B$ in~\cite{TC}.
+The four Walsh coordinates are $w\in\F_2^2$, with characters
+$f_i(w)=(-1)^{i\cdot w}$ for $i=0,1,2,3$ in binary.
+Let $F_i=f_i f_i^\top$, $v_i=f_i\otimes\one_P$,
+$Q_i=v_i v_i^\top$. The permutation $R$ translates $w$ by
+$e_1$, the low bit. We have $D=Q_3-2I_t$ in the common
+mask and $F_j\otimes T$ in the other two low masks for
+$j=0,1$. The square sign array $S$ of order $th$ is to have
+\begin{equation}\label{goal}
+       SS^\top=I_h\otimes (NI_t-s_0Q_0-s_1Q_1).
+\end{equation}
+Write
+\[
+ M=(N-4d)/(128K),\qquad
+ \sigma_3=d(P-1)/(8K),\qquad
+ \sigma_0=\sigma_1=\sigma_2=s_2=s_3=0.
+\]
+The Gram units, multiplicities and tables of~\cite{TC}
+are used below. In particular each ordinary unit for a full sign
+block represents list length two, and a pair represents length
+one for each sign on the complementary supports. We use the
+principal pairs
+\[
+                  F_i\otimes U\ \pm\ F_{i'}\otimes E
+\]
+with nonnegative integral table and margins $x_i,y_i$.
+In units of $128K$ these contribute $Px_i+y_i$ on contrasts
+of the core plane in sector $i$, and $y_i$ on the constant.
+If the other blocks, excluding $D$, give $a_i$ on every
+contrast and $c_i$ on the constant, put
+\begin{equation}\label{margins}
+ \xi_i=(c_i-a_i)/P,\qquad x_i=s_i/(32K)+\xi_i+\sigma_i,\qquad
+                     y_i=M-Px_i-a_i .
+\end{equation}
+These are the conditions for~\eqref{goal}. Our additional
+requirement is that the number $\omega_i$ of units carrying
+$F_i\otimes V$ as a summand be coprime to the odd part of $N$
+in all four sectors.
+
+\paragraph{Tail sectors.}
+For $j=0,1$ take $\beta_j=B_j/(8K)+l_j$ units of
+$F_j\otimes T$, where the first term comes from the masks.
+Put
+\[
+ L_j=(q+1)\beta_j-2r_j
+\]
+and take $L_j$ pairs
+$F_j\otimes(V+B')\pm F_3\otimes(A-E)$.
+Also take $qr_j$ pairs $F_j\otimes(V+B'\pm(A-E))$,
+called $Z_*$ in~\cite{TC}. The new variables $l_j,r_j$
+will be positive integers at most $N^{o(1)}$.
+Then $L_j$ is even and positive.
+Using the order of the three contrast spaces in~\cite{TC},
+the difference of the first contrast value from the other
+two is
+\[
+          P(q+1)\beta_j-P L_j-2q^2 r_j=0 .
+\]
+The remaining values are
+\begin{align*}
+ a_j&=P L_j+(P+1)q r_j,\\
+ c_j&=P(\beta_j+L_j)+(2P-2q+1)q r_j,\\
+ \xi_j&=\beta_j+(q-2)r_j,\\
+ \omega_j&=x_j+L_j+qr_j
+          =s_j/(32K)+(q+2)\beta_j+2(q-2)r_j .
+\end{align*}
+Here $x_j$ is integral by~\eqref{input}, and $a_j$ is even.
+The two steps $q+2$ and $2(q-2)$ in $\omega_j$ have no
+common odd divisor. First use $r_j$ to avoid the odd prime
+factors of $N$ dividing $q+2$, then $l_j$ to avoid the rest,
+by the elementary observation above. This ensures the required
+coprimality. We have $a_j,c_j=O(Q^{3+o(1)})=o(M/P)$,
+$x_j\sim M/P$ and
+\[
+          (0.475-o(1))M/P\le y_j\le(0.5+o(1))M/P.
+\]
+Indeed $y_j=(N-4d-ts_j)/(128K)-c_j$.
+
+\paragraph{Other sectors.}
+Use $L_2=0$, $L_3=L_0+L_1$, so sector $i=2,3$ has already
+received $L_i$ copies of $(A-E)^2$. Follow~\cite{TC}, taking
+$w_i$ units of $T$ and $Z_i$ pairs $Z_*$ in sector $i$,
+and replacing $6v_i'$ pairs by $v_i'$ groups $W_*$, each
+consisting of one unit $V+A+B'-3E$ and three units
+$V+B'-A+E$. All carry $F_i$ in the Walsh factor. With
+\[
+ z_i=(q-2)L_i/2,\qquad Z_i=z_i+(P+q)w_i/2,
+\]
+the contrast values agree, and the table there gives
+\begin{align*}
+ a_i&=L_i+(P+1)Z_i+(-2P+6)v_i',\\
+ \xi_i&=z_i+(P-q)w_i/2-6v_i',\\
+ \omega_i&=x_i+Z_i-2v_i'=\sigma_i+2z_i+Pw_i-8v_i'.
+\end{align*}
+To equalize $\sum x_i,\sum y_i$ write $w_*=w_2+w_3$,
+$v_*=v_2'+v_3'$. As in~\cite{TC}, impose
+\[
+ (P+1)w_*-8v_*=C_*=
+ \frac{4M-(P+1)(x_0+x_1+\sigma_3+z_3)-a_0-a_1-L_3-(P+1)z_3}{P}.
+\]
+The numerator is even. For divisibility by $P$, multiply
+by $32K$. The width terms and $\sigma_3$ cancel $N-4d$
+modulo $P$. For the remaining terms use
+\[
+ \sum_{j=0,1}(\beta_j+2(q-1)r_j)+(q-1)L_3
+                            =P(\beta_0+\beta_1).
+\]
+This proves $C_*$ is an even integer, and
+$C_*\sim2M/P$ since $z_3,\sigma_3=O(Q^{2+o(1)})$.
+
+Choose $w_*$ least with $(P+1)w_*\ge C_*+32P$ and
+$(P+1)w_*\equiv C_*\bmod8$. This gives
+$w_*\sim2M/P^2$ and $4P\le v_*<5P$. Set
+\[
+ D_i=P\sigma_i+L_i+(2P+1)z_i,\qquad
+ D_w=P^2+(P+q)/2.
+\]
+Then $y_i=M-D_i-D_w w_i+(8P-6)v_i'$.
+Their sum $Y=y_2+y_3$ is already fixed and lies between
+$(2-o(1))M/P$ and $(3+o(1))M/P$, since $x_2+x_3\sim M/P$.
+Take
+\[
+ w_2=\left\lceil(M-D_2-Y/2)/D_w\right\rceil+1,\quad
+ v_2'=\left\lfloor
+      \frac{D_w w_2-(M-D_2-Y/2)}{8P-6}
+        \right\rfloor+j_* .
+\]
+The other two terms are obtained by subtraction. Here
+$D_i=o(M)$, $w_2,w_3\sim M/P^2$ and the floor is between
+$P/9$ and $P/2$ for large $N$. Choose a nonnegative integer
+$j_*\le N^{o(1)}$ so that $\omega_2,\omega_3$ are both
+coprime to the odd part of $N$, avoiding at most two
+residues per odd prime since the steps are $-8,8$.
+Both replacement counts are feasible as
+$Z_i\asymp M/P\gg P$ with divergent ratio.
+Both $y_i=Y/2+O(PN^{o(1)})$ are positive, and
+$x_i\sim M/(2P)$ for $i=2,3$. Matching lists of the given
+margins gives the required table. The number of distinct lists
+is bounded and every length is $o(n)$. As in~\cite{TC}, the
+diagonal of~\eqref{goal} ensures that the number of block
+rows is exactly $h$.
+
+\section{The initial matrix and the switches}
+
+With $P_j$ any $h$ rows of a Hadamard matrix of order $s_j$
+use the matrix
+\[
+              A_*=[S\mid P_0\otimes v_0\mid P_1\otimes v_1].
+\]
+It has row Gram $NI_{th}$. Every sign block in $S$ is
+symmetric and preserves the lines of the $v_j$. Write
+$M_j$ for the $h$ by $h$ array of scalars on $v_j$ and
+$q_j=N-ts_j$. As in~\cite{DI}, every kernel vector has
+the form
+\begin{equation}\label{kernel}
+ \left(\sum_{j=0,1}b_j\otimes v_j,\ d_0',d_1'\right),\qquad
+         M_j b_j=-P_j d_j',\qquad M_j M_j^\top=q_j I_h.
+\end{equation}
+This uses invertibility on the remaining directions.
+All entries of $M_j$ are even, and $M_j/2$ is orthogonal
+modulo two since $q_j/4$ is odd. For a sign vector the $b_j$
+are dyadic by Walsh projection at a single point of the
+core plane. The equations and evenness of $P_j d_j'$
+make them integral. Furthermore each $P_j d_j'/2$ has
+constant parity by the even distances between rows of $P_j$.
+An orthogonal matrix modulo two and its transpose fix $\one$
+by the odd weight of each row and column. Hence each $b_j$
+has constant parity. At each position one coefficient is a
+sign and the other zero, so one $b_j$ consists of signs.
+This contradicts $q_j h>s_j^2\ge\|P_j d_j'\|^2$ by
+\eqref{input}. Thus $A_*$ is maximal.
+
+\paragraph{Selecting points of the core plane.}
+Use indices $0,\ldots,q-1$ for each coordinate, with no
+algebraic structure. Select $b_*=80a+12$ distinct indices
+forming a set $\mathcal U$ such that for every sign pattern
+on $\mathcal U$ there exists $z\notin\mathcal U$ with that
+pattern for $(C_{uz})_{u\in\mathcal U}$.
+Indeed sample $b_*$ independent uniform row indices.
+For a fixed pattern the expected number of matching columns
+is $q((q-1)/(2q))^{b_*}$. The indicators for two different
+columns are negatively correlated. In one random row the
+probability that both values equal a given sign is
+$(q-3)/(4q)$, using skew symmetry, zero sums and mutual
+inner product $-1$. This is at most $((q-1)/(2q))^2$.
+The variance is thus at most the expectation. By Chebyshev
+and a union bound the probability of a missing pattern is
+$O(4^{b_*}/q)=o(1)$. Realizing every pattern forces distinct
+rows, and matching columns avoid the chosen rows.
+
+\paragraph{Switches.}
+Inside block columns of $S$ use only points $(0,u)$,
+$u\in\mathcal U$. The following planes of four columns are
+allowed. Their supports are pairwise disjoint.
+\begin{itemize}
+\item A whole plane uses all four $w$ at one point $(0,u)$.
+Use the reflection $I_4-ff^\top/2$ with $f=f_2$.
+\item A mixed plane uses the same pair $\{0,\xi\}$ of Walsh
+positions at $(0,u)$ and $(0,u')$ with $u\ne u'$. Use
+$I_4-ff^\top/2$ where $f$ is $+1$ on the first pair
+and $-1$ on the second. We take $\xi=e_1$ or $e_2$.
+\end{itemize}
+The signs of $f$ are orthogonal to the restrictions of
+both $v_0,v_1$ in either case. Write $\mathcal T$ for the
+resulting involution, leaving the tails fixed. Delete the
+rows of $A_*\mathcal T$ that are no longer signs, giving
+a partial Hadamard matrix $A'$. By~\eqref{kernel},
+\[
+                         \ker A_*\subseteq\ker A'.
+\]
+The failure test is odd parity of negatives on at least one
+switched plane. This follows by applying each reflection to
+a sign four-tuple, giving signs again in the even case and
+four even integers in the odd case.
+
+Denote by $\mathcal D$ the binary $h$ by $h$ incidence
+matrix of the blocks $\pm D,\pm RD$ of $S$. Every row and
+column has degree $d$, and $\mathcal D$ is orthogonal
+modulo two as in~\cite{TT}. The shifted block at an incident
+pair $(i,j)$ translates $w$ by $\delta_{ij} e_1$ with
+$\delta_{ij}$ equal to zero or one.
+
+In these blocks the sign pattern away from the exceptional
+entries is a signed Walsh character in $w$. The failed rows
+are the positions of the switched plane translated by
+$\delta_{ij}e_1$, since a deviation flips one sign.
+All other blocks have one Walsh label at each core entry.
+The label can depend on the core entry only for the
+principal pairs and for
+$F_j\otimes(V+B')\pm F_3\otimes(A-E)$.
+For a mixed switch the two pairs see the same label except
+possibly at the two chosen row points. In fact the support
+of $E$ is equality of the points, and that of $A-E$ requires
+the same first and different second coordinates. If the
+labels do differ the failure test is independent of the row
+Walsh coordinate, since it multiplies two values of each
+label. Such failures include either zero or all four Walsh
+rows at a point. Whole planes never fail in these blocks.
+In particular all failed rows have core coordinate $(0,u)$
+for some $u\in\mathcal U$.
+
+\paragraph{Binary incidence and mixed triples.}
+Recall the support formula (5) in~\cite{DI}. In block
+indices $(p,b,c')$ with $p$ cyclic and $b,c'\in\F_2^k$,
+the row-minus-column differences in $\mathcal D$ are
+\begin{equation}\label{inc}
+ \begin{array}{ccc}
+ 0&0&\mathcal S_r\\
+ 0&\mathcal S_c&\F_2^k\\
+ \mathcal L&\F_2^k&\mathcal S_r\\
+ \mathcal A&\F_2^k&\F_2^k .
+ \end{array}
+\end{equation}
+Here $\mathcal S_d$ in this notation is the set of nonzero
+binary vectors whose highest set bit is present in the
+integer $d$ used as subscript, of cardinality $d$ for
+$0\le d<g$. The cyclic differences $\mathcal L,\mathcal A$
+of the $\ell$ and $L$ lists have sizes $4\ell,4L$.
+In particular $\mathcal A$ is nonempty. The other lists
+in the construction depend in support only on the cyclic
+difference. As in~\cite{DI} the shift indicators
+$\delta_{ij}$ for a fixed row agree at common neighbors
+when only bits 4 and 5 of the middle index of a column
+change. This uses the common Walsh tensor factors outside
+the two long runs.
+
+Reserve four distinct $u$'s for each mixed triple. At
+three block columns with identical first and last indices
+and middle indices
+\begin{equation}\label{triple}
+                    b,\quad b+\varepsilon_5,\quad
+                         b+\varepsilon_5+\varepsilon_4
+\end{equation}
+use mixed planes with one common $u$ and three different
+second points. Here $\varepsilon_i$ is the vector of bit $i$.
+Take directions $e_1,e_1,e_2$ respectively.
+At most three triples are used, with disjoint sets of four
+points and the same columns. All other $u$'s are used only
+for whole planes. For each such $u$, require that every
+block row have an incident column of $\mathcal D$ where
+$(0,u)$ is left unswitched.
+
+We will use that the binary sum of any nonempty subset of
+the three columns of $\mathcal D$ in~\eqref{triple} has
+weight greater than two. For odd subsets this follows
+from the full blocks over $\mathcal A$. For two columns,
+their middle difference $\beta$ has highest bit 4 or 5.
+At first difference zero and middle difference
+$\varepsilon_3$ from the first chosen column, the other
+column sees $\varepsilon_3+\beta$. Only the latter is in
+$\mathcal S_c$, giving $g$ positions of disagreement.
+This explains the cleared bit 3 in the mask.
+
+\section{Maximality of the switched matrix}
+
+Suppose $A'$ has a sign vector $y'$ in its kernel and put
+\[
+     x=\mathcal T y',\qquad \lambda=A_*x/N,\qquad
+                     v=x-A_*^\top\lambda .
+\]
+Then $x$ is integral and has squared norm $N$, $v$ belongs
+to $\ker A_*$, and $\lambda$ has squared norm at most one
+and is supported on the failed rows. Since the number of
+odd entries of $x$ is even, $N\lambda$ is even integral.
+We prove that $2\lambda$ is integral.
+
+For $u\in\mathcal U$ and $i=0,1,2,3$ let
+$\widehat\lambda_{i,u}$ be the $h$-vector obtained by
+summing $\lambda$ over the Walsh positions at $(0,u)$
+against $f_i$. For a point $(s,z)$ of the core plane let
+$X_i(s,z)$ denote the analogous unnormalized Walsh sum of
+the square section of $x$. Fix $s\ne0$ and $z\notin\mathcal U$.
+From $(0,u)$ to $(s,z)$ the $V$-entry is
+$C_{0s}C_{uz}$, the $E,A,B'$-entries vanish, and $T$ has
+entry $H_{0s}$ independent of $z$. The $D$ deviations
+vanish here as well. Choose $z_+,z_-$ realizing two
+patterns agreeing except at $u$ with respective values
+$+1,-1$. Then
+\begin{equation}\label{probe}
+ X_i(s,z_+)-X_i(s,z_-)
+     =8 C_{0s}\mathcal V_i^\top\widehat\lambda_{i,u},\qquad
+ \mathcal V_i\mathcal V_i^\top=8K\omega_i I_h .
+\end{equation}
+In fact $\mathcal V_i$ is the signed coefficient array of
+$F_i\otimes V$, including the signs from $R$. Each relevant
+block in the lists contains this summand with coefficient
+of absolute value one. Selecting just those lists, each
+of total multiplicity counted in $2\omega_i$, gives the Gram
+identity by the skew-shift cancellation of~\cite{DI} with
+the fixed Walsh class of $i$. In the first identity the
+factor four is Walsh summation and two is the sign change.
+The residual $v$ contributes no variation with $z$ by
+\eqref{kernel}. As $\gcd(\omega_i,N/4)=1$, multiplication
+by $\mathcal V_i$ in~\eqref{probe} rules out all odd
+denominators of $\widehat\lambda_{i,u}$, using also
+$N\lambda$ integral. Walsh inversion only introduces powers
+of two. Since $N\equiv4\bmod8$ and $N\lambda$ is even,
+this proves $2\lambda$ integral.
+
+The vectors $b_j$ in~\eqref{kernel} for $v$ are dyadic
+by projection at one point, and the image under $P_j$
+of its $j$th tail equals
+\[
+              P_j x_{\text{tail},j}
+                       -s_j\sum_{u\in\mathcal U}
+                                     \widehat\lambda_{j,u}.
+\]
+This is even integral as $4\mid s_j$. Thus the $b_j$ are
+integral as before.
+
+\paragraph{Parity on four positions.}
+Put $\mu=2\lambda\bmod2$. At a fixed block column $j$ and
+point $(0,u)$, the binary indicator $Z_{j,u}(w)$ of even
+entries of $x$ is either zero, constant one on a whole
+switched plane, or one on a pair from an active mixed plane.
+In particular it has even weight. We have
+\begin{equation}\label{par}
+ Z_{j,u}(w)=\alpha_{j,u}(w)+
+          \sum_{i:\mathcal D_{ij}=1}
+             \mu(i,w+\delta_{ij}e_1,(0,u))
+                   \quad\text{over }\F_2 ,
+\end{equation}
+where $\alpha_{j,u}$ is affine linear in $w$.
+Indeed each $D$ deviation contributes the indicated term.
+After removing the deviations the remaining entries are
+integral combinations or half-integral combinations of signed
+Walsh characters with integral total values. Subtracting
+the value at $w=0$ converts each half-character into a
+linear binary form modulo two.
+
+Summing~\eqref{par} over $w$ gives zero from both
+$Z_{j,u}$ and the affine term. Since $\mathcal D$ is
+invertible modulo two, each row pattern
+$\mu(i,\cdot,(0,u))$ has even weight. Now $\alpha_{j,u}$
+is constant. Indeed at fixed block row and fixed core point
+all four rows use the same Walsh label once deviations are
+removed. Their half-integral sum has integral coefficient
+by the even weight just proved. The residual also has
+integral coefficients, so reducing modulo two gives a
+constant in $w$.
+
+All even-weight functions on four Walsh positions are affine,
+since this is true of constants and of all indicators of pairs.
+Translations preserve their linear parts. Taking linear parts
+in~\eqref{par} therefore gives, for each $u$ separately, the
+action of $\mathcal D^\top$ on the linear parts of $\mu$.
+The output is supported on a subset of the three columns
+of~\eqref{triple}, or is zero. The input has at most two
+nonzero positions because each needs at least two odd entries
+of $2\lambda$ and $\|2\lambda\|^2\le4$. Applying the inverse
+$\mathcal D$ to either binary coefficient of the output,
+the weight bound after~\eqref{triple} forces both to vanish.
+Hence every row pattern of $\mu$ is constant.
+
+If $\mu\ne0$, exactly four entries of $2\lambda$ are odd,
+all at one block row $i$ and one point $(0,u)$, and every
+other entry vanishes. For this quadruple the product of the
+four regular row entries at any fixed column is $+1$ after
+removing $D$ deviations. Indeed they are values of a single
+Walsh character times a common sign. Thus the half-integral
+combination with coefficients $\pm1/2$ is constant modulo two
+across all columns once the deviations are removed. The
+residual $v$ also has constant parity throughout the Walsh
+and core coordinates within each block column, by integrality
+of the $b_j$. Since $x$ is odd outside the selected points,
+the even-entry indicator within each block column is exactly
+the pattern of the deviations. At every neighbor of row $i$
+all four Walsh positions at $(0,u)$ would be even, impossible
+for a mixed plane, and forbidden at some neighbor for whole
+planes. This contradiction proves $\mu=0$.
+
+Now $\lambda$ is integral with squared norm at most one.
+If it vanishes, $x$ is in the kernel of $A_*$ and has no
+even entries by~\eqref{kernel} and integrality of the $b_j$,
+since its parity in each block column is constant and there
+are unswitched points. Thus $x$ is a sign, impossible.
+Otherwise $x$ equals a failed row up to sign, by the norm
+identity, contradicting that $\mathcal T x$ is a sign.
+This proves maximality of $A'$.
+
+\section{Prescribing the number of rows}
+
+Each mixed triple deletes an odd number $D_{\rm odd}\le16h$
+of rows. To see this, the three columns of~\eqref{triple}
+have common first index. Rows with a transition of Walsh
+labels arise from the principal or $L_j$ pairs and therefore
+cannot have any incident $D$ among the three columns, by
+the disjoint cyclic difference supports. Their contributions
+are multiples of four. On the $D$ positions each single
+switch contributes $4d$. Pairwise intersections have even
+size, since the shifts $\delta_{ij}$ agree where incident,
+the intersection in the common point is a fixed size, and
+$\mathcal D$ has orthogonal columns modulo two.
+
+The triple intersection of block row neighborhoods has odd
+size. In~\eqref{inc} the last two parts contribute even counts.
+In the first two parts, at each of the three designated
+middle indices, the two other middle differences belong to
+$\mathcal S_c$ and one gets $r$ choices of the last index.
+Other middle indices give zero or $g$ choices. Thus the count
+is odd. On the common core point the three Walsh pairs have
+one common position after the equal shifts. Inclusion-exclusion
+proves the assertion. The count is identical for disjoint
+copies using the same columns, since the supports giving the
+label changes depend only on equality of indices, and the
+failure test is independent of the core signs.
+
+We need
+\[
+                 D_*=a th-m=a(Ny-s_0-s_1)
+\]
+deletions in one slot. As $64\le ty\le256$,
+\[
+                  60a h\le D_*\le256a h
+\]
+for sufficiently large $n$. Use zero to three mixed triples
+to obtain the correct residue modulo four. The remaining
+number is a multiple of four between $12h$ and $256a h$.
+We have $80a$ points for whole planes, at each of which
+we must count the union of selected column neighborhoods
+of $\mathcal D$ and multiply by four. Forbid the columns
+with both binary indices zero. By the last part of~\eqref{inc}
+each row has a forbidden neighbor and also an allowed one.
+Hence selecting all allowed columns covers $h$ rows at
+each such point.
+
+At one of the $80a$ points reserve $4d$ copies of each of
+two templates with pairwise disjoint affected rows. The first
+uses a single allowed column with count $d$ in units of four.
+The second uses two allowed columns differing in bit zero
+of the last index. Their intersection size equals
+$d-(1+4\ell g)$ by~\eqref{inc}, since $\mathcal S_r$
+loses one point under this shift. Thus the count in units
+of four is $d+1+4\ell g\le2d$, coprime to $d$.
+For each new template at most $2h/K+O(d^3)=o(h)$ common
+translations are ruled out by forbidden columns and by
+previously used rows, so these placements exist.
+The subset sums of the reserved counts cover
+$[2d^2,2d^2+d]$ in integers, by using at most $d-1$ copies
+of the second template to reach each residue and filling
+with the first.
+
+In units of four the remaining target is between $3h$ and
+$64a h$. At the other $80a-1$ points take allowed whole planes
+one at a time up to the last sum of union sizes at most
+the target minus $2d^2$. The capacity is $(80a-1)h$ and
+each step is at most $d$. Finish with the reserved subset
+sums. Contributions from distinct points are disjoint,
+including the reserved mixed triples. All restrictions in
+the maximality proof have now been met.
+
+Finally use $A'$ in one row slot of a Walsh matrix of
+order $a$ and $A_*$ in all other slots, tensoring and
+stacking. The result has width $n$ and exactly $m$ rows.
+Every block of a hypothetical perpendicular sign would
+itself lie in $\ker A'$ by invertibility of the Walsh
+matrix and $\ker A_*\subseteq\ker A'$. This is impossible.
+
+\section{Obtaining the input}
+
+For the interval up to $n-n^{79/119+\epsilon}$, assume
+without loss that $\epsilon$ is sufficiently small.
+In the range remaining after~\cite{TT},
+\[
+        n^{1/6-o(1)}\le Q\le 4n^{20/119-\epsilon/2}.
+\]
+Since $N=n/a=n^{1-o(1)}$, we can write $N=Q^{6-\delta}$
+with $-o(1)\le\delta\le1/20-\epsilon_1$ for some fixed
+$\epsilon_1>0$. Use the uniform quotient lemma of~\cite{EX}
+with $N$ in place of its $n$, $h_*=d+B_0+B_1$ and prime
+class $-4B_0-1\bmod32K$. Take its two positive intervals
+to be $[10^{-5},2\cdot10^{-5}]$ and $[10^{-6},10^{-5}]$.
+This gives $q,h$ and a prime $p$ as in the widths section
+of~\cite{PS}. With $s_0=p+1$, $s_1=N-th-s_0$, that section
+gives~\eqref{input}. In detail the remainder
+$N-(t+2)h$ lies between $4\cdot10^{-5}N/Q^4$ and
+$3.3\cdot10^{-4}N/Q^4$, whereas
+$0<s_0-N/(t+2)<3\cdot10^{-6}N/Q^4$ and
+$N/(t+2)-h=o(N/Q^4)$. These give $s_j\ge h$ and the
+required bounds on $N-ts_j$. The congruences use
+$t\equiv4\bmod32K$, $h\equiv h_*\bmod8K$,
+$N\equiv4d\bmod128K$. The first tail order is Paley, the
+second divisible by $g$. This completes the proof of
+Theorem~\ref{main}.
+
+\paragraph{Scope.}
+The argument uses the stated dependencies for all sufficiently
+large orders. In particular the analytic input and the
+constructions from the recent preprints underlying~\cite{TC}
+are prerequisites. No assertion of priority or of full
+completion at any unresolved order is made.
+
+\begin{thebibliography}{9}
+\bibitem{DI} AIM 026, Stage XXXIV, General,
+\texttt{Dense\_Interval.tex}.
+\bibitem{TT} AIM 026, Stage XXXIV, General,
+\texttt{Two\_Thirds\_Interval.tex}.
+\bibitem{PS} AIM 026, Stage XXXIV, Maximum,
+\texttt{Power\_saving.md}.
+\bibitem{TC} AIM 026, Stage XXXIV, Maximum,
+\texttt{Two\_cores.md}.
+\bibitem{EX} AIM 026, Stage XXXIV, Maximum,
+\texttt{Exponent\_79\_119.md}.
+\end{thebibliography}
+\end{document}

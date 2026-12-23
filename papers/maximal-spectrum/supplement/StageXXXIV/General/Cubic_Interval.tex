@@ -1,0 +1,341 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\title{Prescribing maximal sizes with a long coordinate and cubic cosets}
+\author{Puniru}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}\label{main}
+There is an absolute $C$ such that for each fixed $\epsilon>0$,
+at every sufficiently large multiple $n$ of four, all integers
+$m$ with
+\[
+ C\frac{\log\log n}{\log\log\log n}
+                  \le m\le n-n^{194/299+\epsilon}
+\]
+are maximal partial Hadamard sizes at width $n$.
+\end{theorem}
+
+The main issue in transferring the large array
+of~\cite{LC} to an interval is that a Walsh label change
+across a cubic coset can affect too many rows in a mixed
+switch. When $q^2=o(p)$ we can use the same Walsh label
+for both parts of every cubic unit, at small additional
+cost on the constants. For the other units we only need
+an approximate matching on one of the supports. Finally
+we probe all long-coordinate positions at once, using
+a character sum to make the cubic contributions disappear.
+
+\section{The counts}
+
+Use~\cite{SC,CM,LC} and all their notation with $N\equiv4\bmod8$
+and the masks of~\cite{PI}. In addition to the hypotheses of
+\cite{LC}, require $q^2=o(p)$. Thus
+\[
+ P=pq,\quad t=4P,\quad R_0=M/P,\quad
+ D_x=R_0/x,\quad S_x=R_0/x^2\quad(x=p,q),\qquad
+ S_p\ge N^{\epsilon_0/2}.
+\]
+Here $p$ is unrestricted apart from its size and residue,
+$q$ is prime, and $p,q\equiv-1\bmod256K$, $q\equiv1\bmod3$.
+Write $m_c=(q+2)/3$ for the quantity called $m$ in~\cite{CM}.
+Indices $i$ refer to the four Walsh sectors. Use an outside
+power of two $a=o(\log N)$, distinct from the cubic counts $a_i$.
+
+\begin{lemma}\label{size}
+Under these conditions there is a maximal partial Hadamard
+matrix of width $aN$ with exactly $m$ rows for each integer
+$m$ satisfying $60ah\le a th-m\le256ah$.
+\end{lemma}
+
+We modify the positive real solution of~\cite{LC} to impose
+\[
+                         c_i=a_i\qquad(0\le i\le3).
+\]
+This allows the two parts of each cubic unit of~\cite{CM}
+to carry identical labels. For $i=0,1$ leave the prescribed
+values of $j_i,r_i,y_i,z_i,w_i,f_i,g_i,s_i',e_i$ unchanged.
+In the last line of~\cite[(4)]{CM} the new coefficient of
+$a_i$ is $2p^2-(q+3)m_c\sim 2p^2$. Hence
+$a_i\sim D_p/2$ as there. In the equation for $q A_i$
+the new term $(q+3)m_c a_i/(q+1)$ is $O(qD_p)=o(R_0)$.
+Thus $A_i\sim D_q$ and $v_i\sim R_0$. The extra cost
+$3m_c^2 a_i$ on the constant is $O(q^2D_p)=o(R_0)$ by the
+additional hypothesis. In particular
+$0.27R_0\le l_i\le0.31R_0$, $0.68R_0\le L_i\le0.74R_0$
+and $E_i\sim R_0/10$ still hold. For $i=2,3$ take
+$a_i=c_i=0$, leaving the other prescriptions of~\cite{LC}
+unchanged. Every omitted $c_i$ term there was lower order,
+so its estimates still hold. This yields the positive
+solution with $r_i=s_i'+z_i$.
+
+Round $a_i=c_i$ together to the nearest integer in each
+sector, and apply the remaining rounding steps of~\cite{LC}.
+They require only equality of the two totals and bounded
+rounding errors for these counts. In particular after the
+total matchings
+\[
+         \sum_i(r_i-s_i'-z_i)=\sum_i L_i=\sum_i E_i=0
+\]
+we have
+\begin{equation}\label{residue}
+                   |r_i-s_i'-z_i|\ll p/q+q
+                   \qquad(0\le i\le3).
+\end{equation}
+Indeed for $i=0,1,2$ the errors in $r_i,s_i',z_i$ are
+$O(1+p/q),O(q),O(1)$ respectively. For sector 3 use the
+zero total, even though the two counts $r_3,s_3'$ may each
+have moved by $O(pq)$. The proof of positivity in~\cite{LC}
+works with this latter bound, since $pq=o(D_q)$.
+
+\section{The two probe values}
+
+We need both integers
+\begin{equation}\label{odd}
+ \begin{aligned}
+       K_{i,0}&=8K\big(l_i+(p-1)^2 y_i+p^2 w_i\big),\\
+       K_{i,1}&=8K\big(pv_i+l_i+y_i\big)
+ \end{aligned}
+\end{equation}
+coprime to $N/4$ for every $i$. Recall that $w_i$ includes
+the low contribution $B_i/(8K)$ in sectors 0 and 1.
+
+First handle the prime 3. The difference after dividing by
+$8K$ is $p(v_i+2y_i-pY_i)$ where $Y_i=y_i+w_i$.
+Change $r_i$ for $i=0,1,2$ by at most two each, compensating
+in $r_3$, to make the difference zero modulo 3 for these
+first three sectors. Indeed the step is $-2p$ by
+\cite[(4)]{CM}, and if $3\mid p$ the condition is automatic.
+Apply the equations there throughout, with $A_i,Y_i$
+unchanged. The $s_i'$ have changes $O(q)$ and~\eqref{residue}
+still holds. Next vary the $f_i$ by bounded integers of zero
+total. Their step in $l_i$ is $q-2$, invertible modulo 3.
+For sector 3 there is at least one allowed change modulo 3
+and for each of the other sectors there are at least two.
+Two sets of two residues modulo 3 sum to the whole group.
+Thus we can avoid zero in all eight values while keeping
+the total fixed.
+
+For primes at least 5 dividing both $N/4$ and $q-2$,
+use changes in $g_i$ by multiples of three with total fixed.
+The step before this restriction is $q-4$ in $l_i$.
+Choose nonnegative changes for $i=0,1$ separately, and
+then for $i=2$ to handle both $i=2,3$, by debiting $g_3$.
+At most four residues are forbidden at each prime. For
+the remaining primes at least 5 of $N/4$ work similarly
+with $f_i$, with step $q-2$. The changes needed are only
+$N^{o(1)}$ by the sieve of~\cite{PI}: for $b'$ primes at
+least 5 of product at most $N$, inclusion-exclusion leaves
+at least $L5^{-b'}-5^{b'}$ candidates in every interval of
+$L$ integers, and $b'=o(\log N)$.
+
+These changes preserve all three total conditions via
+\cite[(7)]{CM}. They are feasible since $g_3$ has margin
+at least $2q-O(1)$, the $f_i$ are of order $S_q$ or larger,
+and the induced changes of $l_i,e_i$ are
+$O(q^2 N^{o(1)})=o(R_0)$. Neither the $f_i$ nor the $g_i$
+affect~\eqref{residue}. This proves~\eqref{odd}.
+
+Assemble the lists by total matching in~\cite{CM}. For the
+complementary supports called $a$ and $b$ in~\cite{SC}
+(both coordinates unequal, or first only unequal), match
+the $r_i$ single-region units to the $s_i'$ and $z_i$ units
+within sectors first, then across sectors. Thus among the
+units only $O(p/q+q)$ have different Walsh labels on the
+two regions by~\eqref{residue}. The cubic units have one
+label throughout, and so do the previously full units.
+
+
+\section{Reflections}
+
+Use the square section and tails of~\cite{LC}, giving the
+maximal matrix $A_*$ of width $N$. Use switches as in
+\cite[Sections 3--5]{PI} at points $(0,u)$ in the $p$ by
+$q$ plane. Select $80a+12$ distinct $u\in\F_q$ forming a
+set $\mathcal U$ disjoint from $-\mathcal U$. This is possible
+since $q\ge N^{\epsilon_0}$ and $a=o(\log N)$.
+
+For every pattern of signs on $\mathcal U$ we may choose
+a column $z\notin\mathcal U\cup(-\mathcal U)$ of
+$H=(I+C_q)R_q$ with that pattern on the selected rows and
+with $z-u$ a cube for every selected $u$. Indeed $H_{uz}$
+is the quadratic character of $z+u$ up to a fixed sign
+there. Use a multiplicative character of order six on
+$\F_q^\times$, whose cube and square are quadratic and
+cubic characters respectively. On excluding the $2b'$
+points $\pm u$, where $b'=|\mathcal U|$, expand the
+indicators of the $b'$ quadratic signs and $b'$ cubic
+conditions. There are $6^{b'}$ terms with coefficients of
+absolute value $6^{-b'}$. Every nonconstant term evaluates
+the character of order six on a product of powers of
+distinct linear factors, with at least one exponent between
+one and five and all others between zero and five.
+The multiplicative Weil bound~\cite{Weil} thus gives
+\[
+              q/6^{b'}+O(b'\sqrt q)
+\]
+for the number of suitable columns, positive for large $N$.
+
+After the switches let $A'$ be the surviving sign rows of
+$A_*\mathcal T$ with $\mathcal T$ the reflections. The
+original kernel is contained in $\ker A'$ as before. A
+whole switch affects only the $D$ incidences. In a mixed
+switch with points $(0,u),(0,u')$, apart from these
+incidences any failed row has second coordinate $u$ or $u'$,
+with all four row Walsh positions failing together. This
+follows from the label test in~\cite{PI}, since the cubic
+units have the same label on both their parts. At row first
+coordinate zero the relevant comparison is between the
+regions with only the second coordinate unequal and with
+both equal. At any other first coordinate it is between
+the two regions $a,b$ discussed above.
+
+Suppose $y'$ is a sign in $\ker A'$. Use $x=\mathcal T y'$,
+$\lambda=A_*x/N$ and $v=x-A_*^\top\lambda$ as in~\cite{PI}.
+Then $\lambda$ is supported on failed rows, with
+$\|\lambda\|\le1$ and $N\lambda$ even integral. Write
+$\widehat\lambda_{i,u}$ for its unnormalized Walsh sum
+in sector $i$ at second coordinate $u$, retaining the $hp$
+other positions. Write $X_i(z)$ for the analogous sum in
+the square section of $x$ at column second coordinate $z$.
+Use two columns $z_+,z_-$ as constructed above, with the
+same signs except at one selected $u$ where the signs
+are $+1,-1$ respectively. Then
+\begin{equation}\label{probe}
+ \begin{aligned}
+ X_i(z_+)-X_i(z_-)&=8\mathcal V_i^\top\widehat\lambda_{i,u},\\
+ \mathcal V_i\mathcal V_i^\top
+   &=8K I_h\otimes\big(v_i(pI_p-J_p)+l_i I_p
+               +y_i(J_p-I_p)^2+p w_i J_p\big) .
+ \end{aligned}
+\end{equation}
+In fact the cubic masks have equal entries on the two
+test columns for every selected row, and the $I_q,J_q$
+terms and $D$ deviations produce no difference. The residual
+$v$ gives none either by the initial kernel description.
+Only the coefficients of $H$ in the second coordinate
+remain. In the table of~\cite{SC} they have first-coordinate
+factors $C,I_p,J_p-I_p,J_p$ in the $v_i,l_i,y_i,w_i$
+terms respectively. For the identity in~\eqref{probe}
+retain just these factors, replacing $H$ by the scalar one
+and using the original signed shift coefficients. Each
+factor preserves the symmetry or skew symmetry of the
+original component. All the remaining factors commute,
+including for the low $J_p$ terms. Thus the Gram identity
+follows by the component cancellation of~\cite{UC} and
+the low mask identity of~\cite{PI}. The resulting scalar
+values are precisely $K_{i,0},K_{i,1}$ on constants and
+contrasts of the first coordinate. The determinant is
+their product with multiplicities, so~\eqref{odd} excludes
+odd denominators of all the $\widehat\lambda_{i,u}$ even
+at primes dividing $p$. Walsh inversion and the evenness
+of $N\lambda$ prove integrality of $2\lambda$.
+
+The remaining parity argument of~\cite[Section 4]{PI}
+now holds at each first coordinate separately, as in
+\cite[Section 5]{AC}. In detail, in the two tail equations
+the sum over selected second coordinates also includes all
+first coordinates. The right sides are still even integral,
+so the two kernel coefficients of $v$ are integral by Walsh
+projection and invertibility modulo two. At any fixed plane
+point the even-entry indicator in $x$ has even weight in
+the Walsh variable and is zero at unselected points.
+Its term from $D$ deviations involves only that same point.
+Hence orthogonality of the binary $D$ incidence gives even
+Walsh weights for $2\lambda\bmod2$. The same three-column
+weight argument then eliminates the linear parts at every
+point. If an odd entry of $2\lambda$ remains, all four odd
+entries must belong to one block row and one point by the
+norm bound. Removing the $D$ deviations at that point leaves
+one Walsh label at each entry, so the half-integral sum
+is constant in parity as in~\cite{PI}. Thus the deviations
+would force all four even entries at every $D$ neighbor.
+This is impossible for unselected points and for mixed
+switches, and is excluded for whole switches by reserving
+an unswitched neighbor. Now $\lambda$ is integral and either
+$x$ itself is a sign in $\ker A_*$ or $x$ equals a failed
+row up to sign. Both are impossible, proving maximality.
+
+\paragraph{Exact counts.}
+At the first coordinate zero, each mixed triple deletes
+at most $16h$ rows since only four second-coordinate points
+are used. At other first coordinates the additional cost
+is at most
+\[
+           3\cdot8\cdot8K\,(p-1)\,O(p/q+q)=o(h).
+\]
+Indeed every mismatched unit uses $8K$ block positions
+per column, and $h\sim32K R_0$ with $p^2=o(R_0)$.
+This extra cost is divisible by four, as is the cost of
+any non-$D$ transitions at first coordinate zero. Those
+transitions occur only at ordinary cyclic differences,
+disjoint from all $D$ incidences in the three columns
+since they have the same cyclic index. At the latter
+incidences the odd triple intersection from~\cite{PI} is
+unchanged. Thus each triple deletes an odd number of rows,
+at most $17h$. Disjoint copies on the same columns have
+the same count since only coordinate equalities affect the
+failure test.
+
+Use at most three triples to meet the desired residue modulo
+four. The remaining target in units of four is between
+$9h/4$ and $64ah$. It can be attained by the whole-switch
+templates and available columns of~\cite{PI}. In that proof
+the lower bound $3h$ was only used to ensure a target larger
+than $2d^2+d$; here $d=N^{o(1)}$. Finally stack $A'$ in
+one of the $a$ Walsh slots and $A_*$ in all others.
+Maximality follows by kernel inclusion, proving
+Lemma~\ref{size}.
+
+\section{Application}
+
+Use~\cite{PI} through its upper endpoint, with sufficiently
+small exponent loss, and its unchanged large-two-part case.
+In the remaining range put $N=n/a$ as there and
+$Q=4/\sqrt{1-m/n}$. For Theorem~\ref{main} we have
+\[
+       n^{1/6+\epsilon_1}\le Q\le 4n^{105/598-\epsilon/2}
+\]
+for some fixed $\epsilon_1>0$ when $\epsilon$ is small.
+Thus $N=Q^{6-\delta}$ with $0\le\delta\le32/105-\epsilon_2$
+for some fixed $\epsilon_2>0$. The quotient proof in~\cite{EX}
+is uniform in this range: its harmonic cutoff parameter
+may be fixed sufficiently small in terms of $\epsilon_2$,
+and all prime-step margins there are uniform. Apply it
+with $h_*=d+B_0+B_1$, $a_*=-4B_0-1$ and the same two
+intervals. The resulting $p\asymp Q^{194/105}$ and prime
+$q\asymp Q^{16/105}$ have $q^2=o(p)$. All hypotheses of
+\cite{LC} follow as in~\cite{EX}. Since $4Q^2\le t\le16Q^2$,
+the width and deletion bounds of~\cite{PI} give
+$60ah\le a th-m\le256ah$. Lemma~\ref{size} proves
+Theorem~\ref{main}.
+
+This result is asymptotic and relies on the matrix and
+analytic inputs of the cited notes. No full construction
+at an unresolved order is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{SC} AIM 026, Stage XXXIV, Maximum,
+\texttt{Split\_cores.md}.
+\bibitem{CM} AIM 026, Stage XXXIV, Maximum,
+\texttt{Cubic\_masks.md}.
+\bibitem{LC} AIM 026, Stage XXXIV, Maximum,
+\texttt{Long\_coordinate.md}.
+\bibitem{EX} AIM 026, Stage XXXIV, Maximum,
+\texttt{Exponent\_194\_299.md}.
+\bibitem{PI} AIM 026, Stage XXXIV, General,
+\texttt{Power\_Interval.tex}.
+\bibitem{UC} AIM 026, Stage XXXIV, General,
+\texttt{Unequal\_Cores.tex}.
+\bibitem{AC} AIM 026, Stage XXXIV, General,
+\texttt{Auxiliary\_Cores.tex}.
+\bibitem{Weil} R. Lidl and H. Niederreiter,
+\emph{Finite Fields}, Theorem 5.41. Also stated in
+\url{https://link.springer.com/article/10.1007/s11139-024-00888-5}.
+\end{thebibliography}
+\end{document}

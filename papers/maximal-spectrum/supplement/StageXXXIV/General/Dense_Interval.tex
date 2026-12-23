@@ -1,0 +1,712 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Had}{\operatorname{Had}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathbf1}
+\title{Prescribing every maximal partial Hadamard size up to density one}
+\author{Puniru}
+\date{}
+\begin{document}
+\maketitle
+
+A sign matrix with orthogonal rows is maximal if there is no
+sign vector in its real kernel. Write $\Had(n)$ for the existence
+of a full Hadamard matrix of order $n$.
+
+\begin{theorem}\label{main}
+For every $\epsilon>0$, at every sufficiently large multiple
+$n$ of four, every integer
+\[
+                C\log\log n\le m\le(1-\epsilon)n
+\]
+is the number of rows of a maximal partial Hadamard matrix of
+width $n$. The constant $C$ is absolute.
+\end{theorem}
+
+The previous all-width interval~\cite{UI} handles
+$m<0.49n$. Here we give an independent construction for the
+whole upper range $0.49n\le m\le(1-\epsilon)n$.
+The full Hadamard conjecture is not assumed.
+Throughout we may take $0<\epsilon\le1/4$.
+
+\paragraph{Outline.}
+We use the binary masks and skew matrices of Young~\cite{Y}
+with many Walsh directions, and extend the two-tail obstruction
+of~\cite[Part III, p.~9]{S} to this setting. These give a maximal
+matrix whose size can be tuned to just above the desired one.
+Orthogonal reflections on four columns then invalidate a chosen
+number of rows. One must show that deleting the invalid rows
+does not allow an extra sign. Paired Walsh frequencies control
+odd denominators in a potential extension. Its remaining
+half-integer coefficients are controlled by the parity pattern
+of the reflected columns. The arithmetic of intersections of
+the binary masks supplies consecutive sizes. The reflections
+also fix the original kernel pointwise, allowing the construction
+to be used at widths with extra factors of two.
+
+\section{Ingredients for the square array}
+
+We recall the parts of~\cite[Sections 5--6]{Y} that we use,
+including the support information for the later reflections.
+For the moment let $N\equiv4\bmod8$ be large and put
+\[
+  k=\lfloor(\log_2(N/4))/64\rfloor,\qquad
+  g=2^k,\quad K=g^2 .
+\]
+The notation $W_a$ denotes the Walsh matrix of order $2^a$,
+with entries $(-1)^{x\cdot y}$, and $I_d$ is the identity
+of order $d$.
+
+\paragraph{Skew shifts.}
+Given a fixed number of lists of nonnegative integer lengths
+$l_i\le N$, let $q=1+2\sum_i l_i$. On $2q$ coordinates
+there are $o(k)$ commuting skew-symmetric matrices $U$,
+including a distinguished one of weight one, partitioning
+the square off the diagonal by their supports. All nonzero
+entries are signs. The nondistinguished matrices come in lists
+with $\sum_{U\text{ in list }i} UU^\top=4l_i I$.
+Every support depends only on the difference of the two
+indices modulo $2q$.
+
+Indeed Young's Lemma 5 gives $o(k)$ sign polynomials of
+total length $l_i$ in each list with
+$\sum_f f(z)f(z^{-1})=l_i$.
+The elementary input is that complementary sign pairs exist at
+lengths $2^a10^b$ by the Golay product. Irrational rotation by
+$\log_2 10$ shows these lengths have relative gaps tending
+to zero. Greedy subtraction from $\lfloor l_i/2\rfloor$ thus
+takes $o(k)$ pairs uniformly in $l_i\le N$, with a singleton
+word added for an odd remainder. Write $z$ for the shift
+with a negative wrap so $z^{2q}=-I$, and translate the word
+supports to partition $1,\ldots,(q-1)/2$. For each word use
+$f-f^\top$ and $z^q(f+f^\top)$, evaluating at this shift.
+Their Gram sum is $4ff^\top$. The four exponents
+$i,-i,q+i,q-i$ modulo $2q$ cover every nonzero shift except
+$q$, which supplies the distinguished matrix $z^q$.
+This proves the stated properties, including the row and
+column degrees of the supports.
+
+\paragraph{Binary masks.}
+Index $g$ positions by $\F_2^k$ with bits numbered from zero
+at the least significant end. Put
+\[
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ S_i=I_{2^{k-i-1}}\otimes J\otimes W_i,\qquad
+ C(a)=\sum_{i:\ a_i=1} S_i\quad(0\le a<g).
+\]
+Here $a_i$ are binary digits. The mask $C(a)$ is skew with
+Gram $aI$ and anticommutes with $W_k$. Indeed the $S_i$
+anticommute in pairs and have Gram $2^i I$.
+Its support consists of pairs with binary difference
+in
+\[
+  \mathcal S_a=\{x\ne0:\text{the highest set bit of }x
+                          \text{ is set in }a\}.
+\]
+In particular disjoint digit masks give anticommuting
+matrices on disjoint supports. For $0\le r<g$ write
+\[
+          A=C(r),\qquad B=I_g+C(g-1-r).
+\]
+They have complementary supports and $AB^\top+BA^\top=0$.
+Both $A W_k^\top$ and $B W_k^\top$ are symmetric.
+
+We use the following explicit form of the anticommuting
+Hadamard family in Young's Lemma 6 (from Kolpakov~\cite{Kp}).
+Given a consecutive run of $4f$ bits, there are $f+1$ symmetric
+Hadamard matrices of order $g$ anticommuting pairwise,
+commuting with $W_k$, and anticommuting with every $S_i$
+outside that run. They have Walsh tensor factors outside
+the run. This last property follows from the tensor products
+in the proof of that lemma. It matters in counting the
+intersections below.
+
+One consequence we will need also with a separate size
+parameter $n$ is that every integer $s\le n$ with
+$\nu_2(s)\ge c\log_2 n$ for fixed $c>0$ is a Hadamard
+order for sufficiently large $n$. Here $\nu_2$ is the
+exponent of two. This follows from~\cite[Theorem 1]{Kp}.
+It also follows directly from the preceding ingredients.
+Write $s=2q2^e$ for $q$ odd. Use a single list of length
+$(q-1)/2$ with $o(\log n)$ shifts including the distinguished
+one. For distinct shifts choose distinct anticommuting
+$H_U$ of order $2^e$ from a run of $4\lfloor e/4\rfloor$
+bits. Then
+\[
+                  I_{2q}\otimes W_e+\sum_U U\otimes H_U
+\]
+is Hadamard, since the first cross terms cancel by
+commutation with $W_e$ and skew-symmetry, and the rest by
+anticommutation. Its Gram scalar is $(1+1+2(q-1))2^e=s$.
+
+\section{The adjustable square array}
+
+Take $t=2^e$ a sufficiently large fixed power of two,
+to be chosen in terms of $\epsilon$. Index $t$ Walsh
+coordinates by $w\in\F_2^e$ with unit vectors
+$e_1,\ldots,e_e$, now numbered from one.
+Set $f_j(w)=(-1)^{j\cdot w}$, $Q_j=f_jf_j^\top$,
+$D=Q_0-2I_t$. Write $R$ for the permutation
+$w\mapsto w+e_1$.
+
+\paragraph{The low digits.}
+Write $N/4=g w'+r$ where $0\le r<g$, so $r$ is odd.
+Use Young's masks with the following freedom in the common
+mask. Let $c=24+(w'\bmod 8)$, so that bits 3 and 4 are
+both present. Partition the remaining bits of $g-1$ into
+$c_0,c_1$ containing disjoint consecutive runs of at least
+$k/3$ bits each, both in positions $5,\ldots,k-1$.
+Choose $0\le\ell<8g$ with
+\[
+                  r\ell\equiv (w'-c)/4\pmod {8g}.
+\]
+This is possible since $r$ is odd. Put
+\[
+ d_0=r+gc+4\ell gr,\qquad
+ B_0=g-r+gc_0+4\ell g(g-r)+K,\qquad B_1=gc_1 .
+\]
+Then $d_0\equiv N/4\bmod32K$, $g\mid B_1$, all three
+are $O(g^3)$, and their sum is $(2+4\ell)K$.
+Choose a positive integer $L$ and put
+\[
+ d=d_0+4K L,\qquad
+ d\equiv N/4\bmod Kt^2,\qquad
+                 \gcd\big(d,N(1+4\ell g)\big)=1 .         \tag{1}
+\]
+We may and do take $d=O(g^3)$. Indeed the congruence for $L$
+is one class modulo $t^2/4$. Along this progression avoid
+one class for each odd prime factor of $N(1+4\ell g)$.
+For $a$ such primes inclusion-exclusion gives at least
+$M2^{-a}-2^a$ admissible terms among the first $M$ positive
+terms. Take $M=2^{2a+1}=N^{o(1)}$, since $a!=O(N(1+4\ell g))$
+implies $a=o(\log N)$. As $d$ is automatically odd, this
+proves the claim. In particular $d>3$.
+
+\paragraph{Further multiplicities.}
+Take nonnegative integers $l_j\le N$, one per Walsh
+frequency. Use the skew shifts for lengths $\ell,L,l_j$,
+with
+\[
+ q=1+2(\ell+L+\sum_j l_j),\qquad h=2qK .
+\]
+There is a square sign matrix $S$ of order $th$, considered
+as $h$ by $h$ blocks of size $t$, with the following properties.
+Each block equals $\pm D,\pm RD$, or $\pm Q_j$.
+On vectors $a\otimes f_j$ it acts as
+$(M_j a)\otimes f_j$, with
+\begin{align}
+ M_j M_j^\top &= q_j I_h,\nonumber\\
+ q_0&=d(t-2)^2+t^2 B_0+4Kt^2 l_0,\nonumber\\
+ q_{e_1}&=4d+t^2 B_1+4Kt^2 l_{e_1},\nonumber\\
+ q_j&=4d+4Kt^2 l_j\quad(j\ne0,e_1).                     \tag{2}
+\end{align}
+For distinct $j,j'\ne0,e_1$ with $j_1=j'_1$ and
+$l_j=l_{j'}=l$,
+\[
+        (M_j-M_{j'})(M_j-M_{j'})^\top=8Kt^2l I_h .        \tag{3}
+\]
+All $M_j$ have even entries.
+
+\paragraph{Construction and verification.}
+Write $X=C(c), X_0=C(c_0), X_1=C(c_1)$.
+In each class $b\in\{0,1\}$ choose a separate family
+$H^b_U$ of pairwise anticommuting symmetric Hadamard matrices
+of order $g$, one per skew shift including $z^q$.
+Use the chosen run in $c_{1-b}$ shortened to a multiple of
+four. There are enough since the number needed is $o(k)$.
+Thus $H^b_U$ commutes with $W_k$ and anticommutes with
+$X,X_b$. For each frequency put
+\[
+ \lambda_j=t\mathbf1_{\{j=0\}}-2,\quad
+ T_j=\lambda_j A+t\mathbf1_{\{j=0\}} B,\quad
+ Y_j=\lambda_j X+t\mathbf1_{\{j=0\}} X_0+
+                     t\mathbf1_{\{j=e_1\}} X_1 .
+\]
+Use $b=j_1$ and give the identity shift the coefficient
+$I_g\otimes T_j+Y_j\otimes W_k$. In the following table
+the other coefficients are for the indicated skew shifts,
+so $M_j$ is the sum of each shift tensored with its coefficient.
+\[
+\begin{array}{c|c}
+ \text{shift}&\text{coefficient}\\ \hline
+ \ell\text{ list}&H^b_U\otimes T_j\\
+ L\text{ list}&\lambda_j H^b_U\otimes W_k\\
+ z^q&t\mathbf1_{\{j=0\}} H^b_U\otimes W_k\\
+ l_i\text{ list}&t\mathbf1_{\{j=i\}} H^b_U\otimes W_k
+\end{array}
+\]
+The disjoint masks give one sign block at every position.
+For example, the sites of $A$ in $T_j$ use $D$,
+those of $B$ use $Q_0$. At a skew site, unequal signs from
+$H^0_U,H^1_U$ are implemented by left multiplication by $R$,
+which acts by $(-1)^{j_1}$ on the $j$th frequency.
+Thus the stated block description holds.
+
+The two summands in the identity coefficient have zero
+symmetrized cross product since $T_j W_k^\top$ is symmetric
+and $Y_j$ is skew. The identity coefficient times the transpose
+of a skew-shift coefficient is symmetric. Indeed the two tensor
+products involved have first factors $H^b_U,Y_j H^b_U$,
+both symmetric, and second factors $T_j V^\top,W_k V^\top$,
+both symmetric for $V=T_j$ or $W_k$. Consequently the identity
+cross terms vanish. Different skew shifts have symmetric
+product with the transpose of one another, while their
+coefficient matrices have skew product with the transpose by
+anticommutation in the first factor and symmetry in the second.
+This cancels those terms too. The diagonal Gram scalars are
+therefore as in (2) by the disjoint masks and the list weights.
+For (3) the identity, $\ell$ and $L$ coefficients are common,
+as are the signs of the $H^b_U$. Only the $l_j,l_{j'}$ lists
+remain in the difference, with the same cancellations.
+
+
+\paragraph{Support of the $D$ blocks.}
+Let $\mathcal B$ be the binary matrix of $D,RD$ blocks
+of $S$, ignoring signs. Every row and column has $d$ ones,
+and
+\[
+                        \mathcal B\mathcal B^\top=I_h
+                                  \quad\text{over }\F_2 .    \tag{4}
+\]
+The degree follows from the construction. For (4) one
+can use $M_j/2\bmod2=\mathcal B$ with $j\ne0,e_1$ and (2).
+
+Write the block indices as $(a,b,c')$ with
+$a\in\Z/(2q)$ and $b,c'\in\F_2^k$.
+Let $\mathcal L,\mathcal D$ be the sets of first-coordinate
+differences of the $\ell,L$ shifts, of sizes $4\ell,4L$.
+The four disjoint sets of row-minus-column differences
+giving the neighbors in $\mathcal B$ are
+\[
+ \begin{array}{ccc}
+ 0&0&\mathcal S_r\\
+ 0&\mathcal S_c&\F_2^k\\
+ \mathcal L&\F_2^k&\mathcal S_r\\
+ \mathcal D&\F_2^k&\F_2^k .
+ \end{array}                                                    \tag{5}
+\]
+These follow from $A,X$, the $\ell$ list and the $L$ list,
+respectively. At each incident pair $(i,a')$ of block row
+and block column, write $\delta_{i a'}\in\{0,1\}$ for whether
+$R$ is used. The first two sets in (5) always have $\delta=0$.
+In the last two, for a fixed block row the value of $\delta$
+does not change when the block column is translated in $c'$,
+or when $b$ changes only in bits 3 and 4. This follows from
+the ratio of the two entries of $H^0_U,H^1_U$ at that site,
+since both have identical Walsh factors in those bits.
+A common translation of a collection of indices retains these
+comparison properties.
+
+\section{A tunable maximal matrix before reflections}
+
+Suppose $0.49\le\alpha\le1-\epsilon$ is the target density.
+We want to keep $th$ just above $\alpha N$.
+Use the two Walsh planes
+\[
+        C_0=\langle e_3,e_4\rangle,\qquad
+        C_1=\langle e_5,e_6\rangle
+\]
+and the subspace $K_0=\langle e_1,e_3,e_4,e_5,e_6\rangle$
+of size 32. On $C_0,C_1$ respectively fix the nonconstant
+sign characters $u_0=f_{e_3}|_{C_0}$ and
+$u_1=f_{e_5}|_{C_1}$.
+
+\paragraph{Choice of tails.}
+Let $\delta=\min(\epsilon^2/8,1/200)$ and
+$r_*=\lceil t(1-\alpha+2\delta)\rceil$.
+Choose $t$ large enough in terms of $\epsilon$.
+Take $r_*$ frequencies including $0,e_1$ for $\mathcal J$.
+We impose two conditions on this choice.
+\begin{itemize}
+\item For $j\in\mathcal J$, the restrictions $f_j|_{C_i}$
+are orthogonal to $u_i$ on their respective planes.
+\item All pairs $j,j+e_7$ with $j\in e_2+K_0$ lie outside
+$\mathcal J$.
+\end{itemize}
+The first condition leaves $9t/16$ choices by excluding
+one of four patterns on each of two disjoint bit pairs.
+The second removes at most 64 more frequencies.
+Both permit $0,e_1$, and $r_*\le0.525 t$ for large $t$.
+An integer $s_j$ for each $j\in\mathcal J$ will be the width
+of a section of columns called a tail.
+
+Put $s_*=(1-\alpha)N/r_*$. We take all $s_j$ in
+\[
+                     [s_*-2N^{3/4},s_*-N^{3/4}] .
+                                                               \tag{6}
+\]
+These widths must permit $q_j=N-t s_j$ in (2).
+Outside $\mathcal J$ take
+$l_j=(N-4d)/(4Kt^2)$, an integer by (1), so $q_j=N$.
+For the tails the necessary congruences modulo $4Kt$ are
+\[
+ s_0\equiv-(t-4)d-tB_0,\qquad s_{e_1}\equiv-tB_1,\qquad
+ s_j\equiv0\quad(j\ne0,e_1).
+\]
+For $s_0$ choose $s_0-1$ prime in the required odd class.
+This follows from Thorner and Zaman~\cite[Corollary 3.1
+and (3.2)]{TZ}. The modulus $4Kt$ is a growing power
+of two, so its radical is two and their condition excluding
+an exceptional zero holds. The interval has endpoint $x\asymp N$
+and length $H\asymp N^{3/4}$ with
+$H/\varphi(4Kt)\gg N^{3/4-1/32}\ge x^{7/12+\xi}$ for
+a small fixed $\xi>0$. Their relative error tends to zero.
+This supplies $\Had(s_0)$ by Paley since $4\mid s_0$.
+For each other tail choose any admissible width in (6).
+It is divisible by $g$, so $\Had(s_j)$ holds as well.
+All multiplicities determined by (2) are nonnegative integers
+at most $N$ for large $N$. To see the lower bound, writing
+$y=1-\alpha$ gives
+\[
+ \frac{y}{y+3\delta}\le \frac{t s_*}{N}
+                \le\frac{y}{y+2\delta},\qquad
+ \frac{y}{y+3\delta}-\alpha
+               =\frac{y^2-3\delta\alpha}{y+3\delta}>0 .
+\]
+Both gaps from $\alpha$ and from one are bounded below by
+positive constants depending only on $\epsilon$.
+Thus $q_j=N-t s_j\gg_\epsilon N$ on $\mathcal J$, while
+the initial terms of (2) are $O_t(g^3)$.
+
+The diagonal of $SS^\top$, using (2), gives
+\[
+              th=N-\sum_{j\in\mathcal J}s_j,\qquad
+           r_* N^{3/4}\le th-\alpha N\le2r_*N^{3/4}.       \tag{7}
+\]
+In particular $h\sim\alpha N/t$. The bounds above show
+$s_j>h$ and $q_j h>s_j^2$ for large $t$ followed by
+large $N$. For the second inequality one may use
+$q_j/N\ge 2\delta/(1+2\delta)$, $h\ge0.49N/t$ and
+$s_j<N/t$.
+
+\paragraph{The obstruction.}
+Choose $P_j$ consisting of $h$ rows of $H_{s_j}$ for
+each $j\in\mathcal J$, and form
+\[
+                       A_*=[\,S\mid(P_j\otimes f_j)_{j\in\mathcal J}\,].
+\]
+By (2) its row Gram is $NI_{th}$.
+For a vector $v=(v_{\rm c},(b_j)_{j\in\mathcal J})$
+in its kernel, where $v_{\rm c}$ denotes the first $th$
+coordinates, the equations on the Walsh directions give
+\begin{equation}\label{ker}
+ v_{\rm c}=\sum_{j\in\mathcal J} x_j\otimes f_j,\qquad
+                  M_j x_j=-P_j b_j .\tag{8}
+\end{equation}
+Indeed every other $M_j$ is invertible.
+If $v$ is a sign vector, the $x_j$ are dyadic rationals
+by Walsh inversion. Each $M_j/2$ is integral and invertible
+modulo two since $q_j/4$ is odd. As $P_j b_j/2$ is integral,
+$x_j$ has only odd denominators as well, hence is integral.
+The squared length in each Walsh block now says that exactly
+one coefficient at that block is nonzero and it is a sign.
+Since two rows of $P_j$ differ in $s_j/2$ positions, an even
+number, $P_j b_j/2$ is constant modulo two. The matrix
+$M_j/2$ and its transpose both fix the all-ones vector
+over $\F_2$ by orthogonality there. Thus each $x_j$ is
+constant modulo two. Some $x_j$ consists entirely of signs.
+But then
+\[
+                  q_j h=\|P_j b_j\|^2\le s_j^2,
+\]
+a contradiction. This proves maximality. The argument extends
+the two-tail obstruction in~\cite[Part III, p.~9]{S} by
+first using dyadic integrality to restrict the local signs.
+
+\section{Reflections and deletion}
+
+Select some block columns of the square section $S$.
+In each selected block $a'$ choose either plane $C_i$ and
+reflect its four coordinates by
+\[
+                            T_i=I_4-u_i u_i^\top/2 .
+\]
+Use the identity elsewhere, including all tails, and write
+$T$ for the resulting orthogonal involution.
+Assume each block row has fewer than $d$ selected neighbors
+in $\mathcal B$. By the first condition on $\mathcal J$,
+$T$ fixes every vector in $\ker A_*$ pointwise.
+
+The reflection maps any sign four-tuple having an even number
+of negatives to another sign four-tuple. Indeed its dot product
+with $u_i$ is $0$ or $\pm4$. With an odd number of negatives
+the dot product is $\pm2$ and the image has all entries even.
+Each $Q_j$ block has Walsh restrictions times signs and
+therefore passes the sign test. The $D$ blocks have just one
+exception to a constant pattern per row. Consequently the
+rows of $A_*T$ which fail the sign test are exactly the set $E$
+of all $(a,w)$ for which there is a selected block column $a'$
+such that
+\[
+             \mathcal B_{aa'}=1,\qquad
+                w+\delta_{aa'}e_1\in C_i
+              \quad(C_i\text{ used at }a').
+                                                               \tag{9}
+\]
+All these $w$ are in $K_0$. Delete the rows $E$ and call the
+remaining sign matrix $A'$. Its rows are orthogonal, and
+\begin{equation}\label{nested}
+                           \ker A_*\subseteq\ker A' .        \tag{10}
+\end{equation}
+
+\begin{lemma}\label{switch}
+The matrix $A'$ is maximal.
+\end{lemma}
+\begin{proof}
+Suppose a sign vector $y$ is perpendicular to all its rows,
+and set $x=Ty$. This vector is integral of squared norm $N$.
+It has sign entries except possibly for switched planes on
+which all four entries are even. Write
+\[
+      \lambda=A_*x/N,\qquad v=x-A_*^\top\lambda .
+\]
+Then $\lambda$ is supported on $E$, $\|\lambda\|^2\le1$
+and $v\in\ker A_*$. Every entry of $A_*x$ is even by
+parity of the total number of odd entries of $x$.
+
+\paragraph{Odd denominators.}
+For a block vector $z$ put
+$\widehat z_j(a)=\sum_w f_j(w) z(a,w)$ without normalization.
+For all $j\notin\mathcal J$ we have
+\[
+                         \widehat{x_{\rm c}}_j=M_j^\top
+                                                      \widehat\lambda_j
+\]
+by~\eqref{ker}. For $j\in e_2+K_0$ both $j$ and
+$j'=j+e_7$ are outside $\mathcal J$, have the same first bit,
+and $\widehat\lambda_j=\widehat\lambda_{j'}$ by the
+support of $\lambda$. Subtraction and (3) imply
+\[
+               2(N-4d)\widehat\lambda_j\in\Z^h .
+\]
+Since $N\lambda$ is integral and (1) holds, no odd divisor
+can occur in the denominators of these $\widehat\lambda_j$.
+The restrictions of these same frequencies to $K_0$ are
+all its Walsh characters. Inverting there only introduces
+powers of two. Hence $\lambda$ has dyadic entries. As
+$N\equiv4\bmod8$ and $N\lambda$ is even, we have
+\[
+                              \mu=2\lambda\in\Z^{th} .
+                                                               \tag{11}
+\]
+
+\paragraph{Parity on the square section.}
+Write $v_{\rm c}$ as in~\eqref{ker}. Its coefficients $x_j$
+are dyadic by (11). To avoid confusion, these $x_j$ are
+the coefficients of the residual $v$, while $x$ is the
+integer vector $Ty$. In the $j$th tail the residual is
+$b_j=x_{\mathrm{tail},j}-P_j^\top\widehat\lambda_j$.
+The original entries $x_{\mathrm{tail},j}$ are signs. Thus
+\[
+                  P_j b_j=P_j x_{\mathrm{tail},j}
+                                  -s_j\widehat\lambda_j
+                          \in2\Z^h
+\]
+because $4\mid s_j$. As in the obstruction above $M_j/2$
+is invertible modulo two, so all $x_j$ are integral.
+In particular $v_{\rm c}$ is constant modulo two in each block.
+
+Let $z(a',w)$ be the binary indicator of an even entry
+of $x_{\rm c}$ at that site. It is supported on the selected
+planes, and in each block is either zero or the indicator
+of the entire selected plane. We claim, over $\F_2$, that
+\[
+ z(a',w)=
+       \sum_{a:\,\mathcal B_{aa'}=1}
+                \mu(a,w+\delta_{aa'}e_1).                   \tag{12}
+\]
+In a fixed block column of $S$, each row restricts to a signed
+Walsh character except that a $D$ or $RD$ block has one entry
+of the opposite sign. Multiplied by $\mu(a,w_0)/2$ for
+that row $(a,w_0)$, the exceptional difference contributes
+precisely the corresponding summand of (12) modulo two.
+The remaining sum of signed characters with half-integral
+coefficients is integer valued since $x_{\rm c},v_{\rm c}$
+and the exceptional differences are integral. Its value
+modulo two is an affine function of $w$ over $\F_2$.
+Indeed subtract its value at zero and use
+$((-1)^{j\cdot w}-1)/2\equiv j\cdot w\bmod2$.
+Adding $v_{\rm c}$ and the constant one gives the stated
+claim up to such an affine function. Both sides are supported
+on $K_0$ in each block, since $K_0$ is stable under $e_1$.
+A nonzero affine function has support at least $t/2>32$,
+which proves (12).
+
+\paragraph{Eliminating possible signs.}
+If any $z(a',\cdot)$ is nonzero, its four ones lie in four
+distinct cosets of $\langle e_1\rangle$ since the plane does
+not contain $e_1$. By (12) there must be at least four odd
+entries of $\mu$ in those respective cosets. Since
+$\|\mu\|^2\le4$, there are exactly four entries, all signs,
+in distinct cosets. Pick the block row of one of them.
+By hypothesis there is an unselected neighbor $a''$.
+In (12) for $a''$ the chosen entry cannot be canceled,
+since all shifts by $e_1$ preserve the coset. This contradicts
+$z(a'',\cdot)=0$.
+
+It follows that $z=0$. For a pair $w,w+e_1$ add the two
+equations (12) across all block columns. They say that
+$\mathcal B^\top$ annihilates $\mu(\cdot,w)+
+\mu(\cdot,w+e_1)$ modulo two. By (4) those two vectors are
+equal modulo two. Substitution into (12) then shows that
+$\mathcal B^\top\mu(\cdot,w)=0$, hence $\mu$ is even.
+Now $\lambda$ is integral of squared norm at most one.
+If it vanishes, $x$ is a sign vector in $\ker A_*$, impossible.
+Otherwise it is a signed coordinate of $E$ and the whole norm
+of $x$ is used by the corresponding row of $A_*$. Thus
+$y=Tx$ is that row after reflection up to sign, impossible by
+the definition of $E$. This proves the lemma.
+\end{proof}
+
+\section{Obtaining every required deletion count}
+
+We give three local choices of block columns. Their sets of
+affected block rows have size at most $3d$. For counting
+intersections refer to (5). The bit vectors in the two
+$g$-index positions are denoted by $\varepsilon_i$ with
+$i$ starting at zero, as in the masks.
+
+\begin{enumerate}
+\item One block column, using $C_0$, deletes
+$D_1=4d$ rows.
+\item Two block columns differing by $\varepsilon_0$ in
+the last position only, using $C_0,C_1$, have
+\[
+                         I=d-(1+4\ell g)
+\]
+common block row neighbors. Indeed $\mathcal S_r$ contains
+$\varepsilon_0$ but not zero, and all its other points come
+in pairs differing by $\varepsilon_0$. In (5) this loses
+one point in the first set and $4\ell g$ in the third.
+The two values of $\delta_{aa'}$ agree at every common
+neighbor, so the translated planes intersect in one point.
+The deletion count is $D_2=8d-I$. By (1),
+$\gcd(d,D_2)=1$.
+\item Use three block columns with identical first and last
+positions, and middle positions differing from the first by
+$0,\varepsilon_4,\varepsilon_4+\varepsilon_3$.
+Use $C_0,C_0,C_1$, respectively. At common neighbors
+the values of $\delta_{aa'}$ again agree. Pairwise
+block-neighborhood intersections have even size by (4).
+The triple intersection has odd size. To see this, the
+third and fourth sets in (5) have unrestricted middle
+coordinate and hence give even contributions. With zero
+first-coordinate difference, consider the three designated
+middle positions. At each such position the two nonzero
+differences to the other positions belong to $\mathcal S_c$
+by the choice of bits 3 and 4 in $c$. Thus it contributes
+$r$ points. Every other position contributes zero or $g$.
+Since $r$ is odd the triple count is odd.
+In the common Walsh coordinates the triple intersection of
+the three translated planes has size one. Inclusion-exclusion
+therefore gives an odd deletion count $D_3\le12d$.
+\end{enumerate}
+These counts hold for common translations of each choice in
+$\Z/(2q)\times\F_2^k\times\F_2^k$, by (5) and the comparisons
+of $\delta$ following it. They give
+$\gcd(D_1,D_2,D_3)=1$ since $d$ is odd.
+
+Every integer $D_*\ge48d^2$ is a nonnegative integral
+combination of these three counts using at most
+$4d+D_* /(4d)$ terms. Indeed any residue modulo $D_1$
+can be reached by at most $D_1-1$ additions of $D_2,D_3$,
+by taking a shortest path in the finite cyclic group.
+This initial sum is at most $48d^2$ and one finishes with
+copies of $D_1$.
+
+For every $48d^2\le D_*\le N^{4/5}$ we can realize this
+combination with disjoint sets of affected block rows.
+After $u$ choices at most $3du$ block rows have been used.
+Each pair of a used row and a row in the next template rules
+out one common translation. The number of forbidden translations
+is at most $9d^2u=O(d^3+dN^{4/5})=o(h)$ by (1) and (7).
+A translation remains available. In particular no block column
+is selected twice. At most three selected neighbors meet any
+block row, fewer than $d$. Lemma~\ref{switch} now gives
+\[
+                       th-D_*\quad\text{rows at width }N
+                                                               \tag{13}
+\]
+together with the kernel inclusion~\eqref{nested}.
+
+\section{Returning to all widths}
+
+We first dispose of the highly divisible case.
+If $\nu_2(n)\ge(\log_2 n)/100$, put
+$L$ a power of two of size $(\log n)^{C'}$ up to a factor
+of two. Take $C'$ sufficiently large and choose
+$p\in[\log n,3\log n]$ prime not dividing $n$ by the prime
+number theorem. By~\cite[Theorem 1]{PR}, at width $L$ all
+counts in $[a,2a]$, $a=\lceil C_0\log p\rceil$ for a suitable
+constant $C_0$, are available with the same indicator of
+$p-2$ positions in their row spans modulo $p$. A full count
+$L$ is available with this property as well.
+The order $k_*=n/L$ is Hadamard by Section 1.
+As in~\cite{PR}, choose the largest $F$ with
+$FL+(k_*-F)a\le m$ and fill the remaining gap of less than
+$L$ in unit steps from the small counts. This works since
+$k_*a=o(n)$ and $k_*-F\ge(n-m)/L\ge\epsilon n/L$.
+Tensor each row of $H_{k_*}$ with the corresponding choice
+and stack. Orthogonality follows from the tensor product.
+Since $p\nmid k_*$ the row span modulo $p$ contains the
+indicator supported on the first $p-2$ positions of one
+slot. Its signed sums are nonzero modulo $p$, proving
+maximality.
+
+Otherwise write $n=aN$ where $a=2^{\nu_2(n)-2}$,
+so $N\equiv4\bmod8$, $a\le n^{1/100}$.
+Take $\alpha=m/n$ in the construction above. By (7) the
+integer $D_*=a th-m$ satisfies
+\[
+             48d^2\le D_*\le N^{4/5}
+\]
+for all sufficiently large $n$. Indeed it lies between
+$a r_* N^{3/4}$ and $2 a r_* N^{3/4}$ and $d=O(N^{3/64})$.
+Choose $A'$ as in (13). On the rows of $H_a$ use one copy
+of $A'$ and $a-1$ copies of $A_*$, tensoring and stacking
+as before. The row count is exactly $m$ and the rows are
+orthogonal at width $n$.
+
+If a perpendicular sign vector existed, write it in $a$
+blocks of length $N$. The signed block combination given
+by each row of $H_a$ lies in the kernel of its corresponding
+matrix, hence in $\ker A'$ by~\eqref{nested}. Since $H_a$
+is invertible over the reals, every block itself lies in
+$\ker A'$, contradicting Lemma~\ref{switch}.
+This proves Theorem~\ref{main}.
+
+\paragraph{Scope and dependencies.}
+The argument gives all integers in the displayed ranges
+without an arithmetic progression restriction. It does not
+yield a full Hadamard matrix at any presently unresolved
+order. In addition to the explicit dependencies below, the
+only asymptotic prime inputs are the prime number theorem
+and the indicated powerful-modulus estimate. No priority
+claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{UI} AIM 026, Stage XXXIV,
+\texttt{Universal\_Interval.tex}.
+\bibitem{PR} AIM 026, Stage XXXIV,
+\texttt{Prescribed\_Row\_Counts.tex}.
+\bibitem{Y} C. Young, \emph{An asymptotic form of the Hadamard
+conjecture}, preprint, Sections 5--6,
+\url{https://hexagonmath.org/pdf/2612.00752v1}.
+\bibitem{Kp} A. Kolpakov, \emph{Hadamard orders in short
+intervals}, preprint,
+\url{https://hexagonmath.org/pdf/2612.00445v2}.
+\bibitem{S} Eve (as credited in the manuscript), \emph{Partial Hadamard matrices at
+exact width}, Siora III, December 2026, in
+\url{https://maciejnowicki-hyperintelligence-eve.com/paper/25424272-neul-siora-i-vi-advances-toward-the-hadamard-conjecture-improved-symmetric-exponen/document/1/},
+aggregate page 39.
+\bibitem{TZ} J. Thorner and A. Zaman, \emph{Refinements to
+the prime number theorem for arithmetic progressions},
+\url{https://arxiv.org/abs/2108.10878}.
+\end{thebibliography}
+\end{document}
